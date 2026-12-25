@@ -1,0 +1,254 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/announcement-bar",
+	"version": "1.1.0",
+	"title": "Announcement Bar",
+	"category": "uplifters-site-builder-blocks-header-footer",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 24 24' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M3 9.5h3.5L15 5v14l-8.5-4.5H3z'></path><path d='M6.6 15.2 8 19.5h2.3l-1.4-4.3z'></path><path d='M17.3 8.3a5 5 0 0 1 0 7.4l-1.2-1.3a3.2 3.2 0 0 0 0-4.8z'></path></svg>",
+	"description": "A slim bar for a short message and an optional button. Visitors can dismiss it, and it can start and stop on a schedule.",
+	"keywords": [ "announcement", "banner", "notice", "top bar", "promo" ],
+	"example": { "attributes": { "preview": true }, "viewportWidth": 700 },
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"message": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonText": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"opensInNewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"dismissible": {
+			"type": "boolean",
+			"default": true
+		},
+		"dismissDays": {
+			"type": "number",
+			"default": 7
+		},
+		"sticky": {
+			"type": "boolean",
+			"default": false
+		},
+		"startDate": {
+			"type": "string",
+			"default": ""
+		},
+		"endDate": {
+			"type": "string",
+			"default": ""
+		},
+		"direction": {
+			"type": "object",
+			"default": {
+				"desktop": "row",
+				"tablet": "row",
+				"mobile": "row"
+			}
+		},
+		"contentAlign": {
+			"type": "object",
+			"default": {
+				"desktop": "center",
+				"tablet": "center",
+				"mobile": "center"
+			}
+		},
+		"gap": {
+			"type": "object",
+			"default": {
+				"desktop": 16,
+				"tablet": 12,
+				"mobile": 10
+			}
+		},
+		"paddingVertical": {
+			"type": "object",
+			"default": {
+				"desktop": 10,
+				"tablet": 10,
+				"mobile": 8
+			}
+		},
+		"paddingHorizontal": {
+			"type": "object",
+			"default": {
+				"desktop": 16,
+				"tablet": 16,
+				"mobile": 12
+			}
+		},
+		"fontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"fontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 15,
+				"tablet": 14,
+				"mobile": 13
+			}
+		},
+		"fontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "500",
+				"tablet": "500",
+				"mobile": "500"
+			}
+		},
+		"lineHeight": {
+			"type": "object",
+			"default": {
+				"desktop": 1.5,
+				"tablet": 1.5,
+				"mobile": 1.5
+			}
+		},
+		"backgroundColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#1e1e1e",
+				"tablet": "#1e1e1e",
+				"mobile": "#1e1e1e"
+			}
+		},
+		"textColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"linkColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"buttonFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 14,
+				"tablet": 13,
+				"mobile": 12
+			}
+		},
+		"buttonRadius": {
+			"type": "object",
+			"default": {
+				"desktop": 6,
+				"tablet": 6,
+				"mobile": 6
+			}
+		},
+		"buttonPaddingVertical": {
+			"type": "object",
+			"default": {
+				"desktop": 6,
+				"tablet": 6,
+				"mobile": 5
+			}
+		},
+		"buttonPaddingHorizontal": {
+			"type": "object",
+			"default": {
+				"desktop": 14,
+				"tablet": 12,
+				"mobile": 10
+			}
+		},
+		"buttonBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"buttonTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#1e1e1e",
+				"tablet": "#1e1e1e",
+				"mobile": "#1e1e1e"
+			}
+		},
+		"closeSize": {
+			"type": "object",
+			"default": {
+				"desktop": 18,
+				"tablet": 18,
+				"mobile": 16
+			}
+		},
+		"closeColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"borderWidth": {
+			"type": "object",
+			"default": {
+				"desktop": 0,
+				"tablet": 0,
+				"mobile": 0
+			}
+		},
+		"borderColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#000000",
+				"tablet": "#000000",
+				"mobile": "#000000"
+			}
+		},
+		"borderRadius": {
+			"type": "object",
+			"default": {
+				"desktop": 0,
+				"tablet": 0,
+				"mobile": 0
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"interactivity": true
+	}
+}

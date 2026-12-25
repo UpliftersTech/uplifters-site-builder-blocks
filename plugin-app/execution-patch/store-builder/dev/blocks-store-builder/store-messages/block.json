@@ -1,0 +1,203 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/store-messages",
+	"version": "1.1.0",
+	"title": "Store Messages",
+	"category": "uplifters-site-builder-blocks-store-cart",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2.5a2 2 0 0 0-1.6.8L8 14.333 6.1 11.8a2 2 0 0 0-1.6-.8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.5a1 1 0 0 1 .8.4l1.9 2.533a1 1 0 0 0 1.6 0l1.9-2.533a1 1 0 0 1 .8-.4H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z'></path><path d='M3 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M3 6a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 6m0 2.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5'></path></svg>",
+	"description": "Shows store messages such as 'Added to cart' and errors, in your design.",
+	"keywords": [ "notices", "messages", "alerts", "store" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 800
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"showIcons": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDismiss": {
+			"type": "boolean",
+			"default": true
+		},
+		"autoHide": {
+			"type": "number",
+			"default": 0
+		},
+		"successBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#f0fdf4",
+				"tablet": "#f0fdf4",
+				"mobile": "#f0fdf4"
+			}
+		},
+		"successTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#14532d",
+				"tablet": "#14532d",
+				"mobile": "#14532d"
+			}
+		},
+		"successBorderColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#86efac",
+				"tablet": "#86efac",
+				"mobile": "#86efac"
+			}
+		},
+		"successIconColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#16a34a",
+				"tablet": "#16a34a",
+				"mobile": "#16a34a"
+			}
+		},
+		"errorBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#fef2f2",
+				"tablet": "#fef2f2",
+				"mobile": "#fef2f2"
+			}
+		},
+		"errorTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#7f1d1d",
+				"tablet": "#7f1d1d",
+				"mobile": "#7f1d1d"
+			}
+		},
+		"errorBorderColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#fca5a5",
+				"tablet": "#fca5a5",
+				"mobile": "#fca5a5"
+			}
+		},
+		"errorIconColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#dc2626",
+				"tablet": "#dc2626",
+				"mobile": "#dc2626"
+			}
+		},
+		"infoBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#eff6ff",
+				"tablet": "#eff6ff",
+				"mobile": "#eff6ff"
+			}
+		},
+		"infoTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#1e3a8a",
+				"tablet": "#1e3a8a",
+				"mobile": "#1e3a8a"
+			}
+		},
+		"infoBorderColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#93c5fd",
+				"tablet": "#93c5fd",
+				"mobile": "#93c5fd"
+			}
+		},
+		"infoIconColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#2563eb",
+				"tablet": "#2563eb",
+				"mobile": "#2563eb"
+			}
+		},
+		"borderWidth": {
+			"type": "object",
+			"default": {
+				"desktop": 1,
+				"tablet": 1,
+				"mobile": 1
+			}
+		},
+		"radius": {
+			"type": "object",
+			"default": {
+				"desktop": 8,
+				"tablet": 8,
+				"mobile": 8
+			}
+		},
+		"paddingY": {
+			"type": "object",
+			"default": {
+				"desktop": 14,
+				"tablet": 14,
+				"mobile": 12
+			}
+		},
+		"paddingX": {
+			"type": "object",
+			"default": {
+				"desktop": 16,
+				"tablet": 16,
+				"mobile": 14
+			}
+		},
+		"gap": {
+			"type": "object",
+			"default": {
+				"desktop": 10,
+				"tablet": 10,
+				"mobile": 10
+			}
+		},
+		"fontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"fontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 15,
+				"tablet": 15,
+				"mobile": 14
+			}
+		},
+		"fontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "400",
+				"tablet": "400",
+				"mobile": "400"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"interactivity": true
+	}
+}

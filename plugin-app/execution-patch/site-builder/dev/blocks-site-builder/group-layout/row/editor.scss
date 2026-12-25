@@ -1,0 +1,649 @@
+/**
+ * Editor chrome for the Row of a Group Layout. Every block inside is one
+ * Column (../column/, which draws its own empty state and its sidebar); the
+ * row and column counts are in the Settings tabs, so the canvas carries no
+ * controls of its own besides the Row's drag/delete tab and every column's
+ * three-dot button:
+ * what is left is the row's dashed border, and the hover lines of the row and
+ * of the column under the pointer, the two colours every site-module layout
+ * uses.
+ *
+ * The per-instance values — grid tracks, gap, padding, margin, background —
+ * are inline in edit.js because they are attribute-driven, and the order of the
+ * columns is set on each of them by useChildOrder.
+ */
+
+$row: ".uplifters-site-builder-blocks-group-layout__row--editor";
+
+// Any site-module layout or Row inside this one.
+$nested: '[class*="-layout--editor"], .uplifters-site-builder-blocks-group-layout__row--editor';
+
+// The Row's own Group Layout while one of its canvas controls is active (its
+// tab, a Row's notch or a Column's three-dot button: ../edit.js).
+$active-layout: ".uplifters-site-builder-blocks-group-layout--editor.has-active-control";
+
+#{$row} {
+	// The layouts' magenta and aqua, as on the Group Layout (../editor.scss).
+	--group-layout-line: #d100d1;
+	--group-layout-block-line: #02d8e9;
+
+	position: relative;
+	display: grid;
+	align-items: stretch;
+	box-sizing: border-box;
+	min-width: 0;
+	border: 1px dashed #c3c4c7;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+/* Each column is one grid cell: it must not spill past its track. */
+#{$row} > * {
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 100%;
+	margin-top: 0;
+	margin-bottom: 0;
+	margin-block-start: 0;
+	margin-block-end: 0;
+}
+
+#{$row} > figure > img {
+	display: block;
+}
+
+/**
+ * A Row with a height of its own on the device being shown (.has-row-height,
+ * the height itself inline as the grid's row track): nothing leaves it, as on
+ * the Row Layout's rows with a height. Each column keeps the row's height and
+ * scrolls inside itself when its text is taller; an image — the column itself
+ * or a figure in it — shrinks into the column instead (the block's own
+ * object-fit, cover by default) with its caption kept below. The Row clips
+ * the rest, leaving 2px round the edge for its hover frame. The front end does
+ * the same (render.php), per device.
+ */
+$column: "#{$row}.has-row-height > :is([data-block], :has(> [data-block]))";
+
+#{$row}.has-row-height {
+	overflow: clip;
+	overflow-clip-margin: 2px;
+}
+
+#{$column} {
+	min-height: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	scrollbar-width: thin;
+}
+
+// The canvas's empty-Column box has a minimum height of its own.
+#{$row}.has-row-height > .uplifters-site-builder-blocks-group-layout__column.is-empty {
+	min-height: 0;
+}
+
+#{$column}:is(figure),
+#{$column} > figure {
+	display: flex;
+	flex-direction: column;
+	max-height: 100%;
+	min-height: 0;
+}
+
+#{$column}:is(figure) > a,
+#{$column} > figure > a {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+
+#{$column}:is(figure) > img,
+#{$column}:is(figure) > a > img,
+#{$column} > figure > img,
+#{$column} > figure > a > img {
+	flex: 0 1 auto;
+	min-height: 0;
+	object-fit: var(--uplifters-site-builder-blocks-image-single-object-fit, cover);
+}
+
+/*
+ * The canvas keeps an empty caption line under every image, which the front
+ * end does not print: left out unless the image is being edited, so the picture
+ * gets the same room as on the page.
+ */
+#{$column}:is(figure):not(.is-selected):not(:focus-within) > figcaption:has(> [data-rich-text-placeholder]),
+#{$column} > figure:not(.is-selected):not(:focus-within) > figcaption:has(> [data-rich-text-placeholder]) {
+	display: none;
+}
+
+/**
+ * Every column's width, as a small pill in the column's top-left corner (the
+ * middle would cover an empty column's plus), just inside its hover frame — the
+ * Column Layout's badges. All of them show together: while the pointer is over
+ * the Row — the innermost one, like its frame — and while a selected Column's
+ * Width accordion can be seen (the Column's .is-showing-widths, from
+ * column/edit.js), because its slider resizes a neighbour too.
+ *
+ * Each is placed in its column's grid track (grid-column inline from edit.js)
+ * and absolutely positioned, so the track is its containing block: it stays in
+ * the column's corner as a slider resizes it, and takes no cell of the grid. In
+ * the colour of the column's hover frame, the layouts' magenta, with white
+ * figures; never in the way of the pointer.
+ */
+#{$row} > .group-layout-row__width-badge {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 15;
+	display: flex;
+	align-items: flex-start;
+	justify-content: flex-start;
+	padding: 8px;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.1s, visibility 0.1s;
+}
+
+#{$row}:hover:not(:has(:is(#{$nested}):hover)) > .group-layout-row__width-badge,
+#{$row}:has(> .is-showing-widths) > .group-layout-row__width-badge {
+	opacity: 1;
+	visibility: visible;
+}
+
+/*
+ * A badge that would sit under the Group Layout's drag/delete tab or the Row's
+ * own (a column starting near the middle) moves right, past the tabs, by
+ * --group-layout-row-badge-shift-x, set by edit.js, only while the tabs show:
+ * along the column's top rather than down, out of a low Row.
+ */
+.uplifters-site-builder-blocks-group-layout--editor:hover:not(:has([class*="-layout--editor"]:hover)) > #{$row} > .group-layout-row__width-badge > .group-layout-row__width-badge-label {
+	margin-left: var(--group-layout-row-badge-shift-x, 0);
+}
+
+.group-layout-row__width-badge-label {
+	padding: 2px 8px;
+	border-radius: 10px;
+	background: var(--group-layout-line, #d100d1);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+	color: #fff;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	line-height: 16px;
+	white-space: nowrap;
+}
+
+/*
+ * Active and faded (../editor.scss explains both), as the column's three-dot
+ * button: the selected Column's badge (edit.js, .is-active) stays up without
+ * the pointer, clear. While another control of the layout is active, the other
+ * badges still show as they do, faded and a little blurred, each clear again
+ * with the pointer on its column's three-dot button (below, with the frames).
+ */
+#{$row} > .group-layout-row__width-badge.is-active {
+	opacity: 1;
+	visibility: visible;
+}
+
+#{$active-layout} > #{$row} > .group-layout-row__width-badge:not(.is-active) > .group-layout-row__width-badge-label {
+	filter: opacity(0.45) blur(0.8px);
+}
+
+/**
+ * Hovering marks two separate areas, each with a line of its own, both in the
+ * layouts' magenta:
+ *
+ * 1. The row — its whole box, gaps included — gets a 3px frame, an overlay on
+ *    its own edge so nothing shifts. Only the innermost hovered row or layout
+ *    does this, so a layout inside one of the columns draws its own instead.
+ * 2. The one column under the pointer gets a 2px frame, 3–5px inside its
+ *    edge, which leaves a gap to the row's even with no gap at all.
+ *    While the pointer is in a layout inside one of the columns there is
+ *    none: that layout frames itself.
+ *
+ * The column's frame is not the Column's own outline: a block filling the
+ * Column (an image) is drawn over its parent's outline. It is an element of
+ * the Row's (edit.js, .group-layout-row__column-frame) in the column's grid
+ * track, over the Column, never in the way of the pointer; matched to its
+ * Column by slot, as the three-dot buttons are (below).
+ */
+#{$row}:hover:not(:has(:is(#{$nested}):hover))::before,
+#{$row}:has(> .group-layout-row__row-controls.is-active)::before {
+	content: "";
+	position: absolute;
+	top: -1px;
+	right: -1px;
+	bottom: -1px;
+	left: -1px;
+	z-index: 10;
+	box-sizing: border-box;
+	border: 3px solid var(--group-layout-line);
+	pointer-events: none;
+}
+
+/*
+ * Active and faded (../editor.scss explains both). The selected Row's frame
+ * stays without the pointer, clear. While another control of the layout is
+ * active the frame still shows on hover, faded and a little blurred like the
+ * notch, and clear again with the pointer on the notch.
+ */
+#{$active-layout} > #{$row}:not(:has(> .group-layout-row__row-controls:is(.is-active, :hover)))::before {
+	filter: opacity(0.45) blur(0.8px);
+}
+
+#{$row} > .group-layout-row__column-frame {
+	position: absolute;
+	top: 3px;
+	right: 3px;
+	bottom: 3px;
+	left: 3px;
+	z-index: 14;
+	box-sizing: border-box;
+	border: 2px solid var(--group-layout-line, #d100d1);
+	visibility: hidden;
+	pointer-events: none;
+}
+
+/*
+ * The selected Column (edit.js, .is-active, with its three-dot button): the
+ * frame stays without the pointer, clear. The Column whose Column Styles is on
+ * show (its .is-styling-column, from column/edit.js): the same frame, dashed,
+ * whether hovered or not.
+ *
+ * While another control of the layout is active (../editor.scss explains
+ * active and faded) the other columns' frames still show on hover, faded and a
+ * little blurred, each clear again — its width badge too — with the pointer on
+ * its column's three-dot button.
+ */
+#{$row} > .group-layout-row__column-frame.is-active {
+	visibility: visible;
+}
+
+#{$active-layout} > #{$row} > .group-layout-row__column-frame:not(.is-active) {
+	filter: opacity(0.45) blur(0.8px);
+}
+
+@for $slot from 1 through 12 {
+	#{$row}:hover:not(:has(:is(#{$nested}):hover)):has(> [data-group-layout-column="#{$slot}"]:hover) > .group-layout-row__column-frame[data-slot="#{$slot}"],
+	#{$row}:has(> .group-layout-row__column-menu[data-slot="#{$slot}"]:hover) > .group-layout-row__column-frame[data-slot="#{$slot}"] {
+		visibility: visible;
+	}
+
+	#{$row}:has(> [data-group-layout-column="#{$slot}"].is-styling-column) > .group-layout-row__column-frame[data-slot="#{$slot}"] {
+		border-style: dashed;
+		visibility: visible;
+	}
+
+	#{$active-layout} > #{$row}:has(> .group-layout-row__column-menu[data-slot="#{$slot}"]:hover) > .group-layout-row__column-frame[data-slot="#{$slot}"],
+	#{$active-layout} > #{$row}:has(> .group-layout-row__column-menu[data-slot="#{$slot}"]:hover) > .group-layout-row__width-badge[data-slot="#{$slot}"] > .group-layout-row__width-badge-label {
+		filter: none;
+	}
+}
+
+/**
+ * The Row's own tab (RowControls, on every Row, the only one too): a waterdrop
+ * notch hanging from the middle of the Row's top border, inside it, while the
+ * pointer is over the Row — the innermost one, like its frame. Only something
+ * to click, which selects the Row: no dragging and no delete.
+ *
+ * Its top is the padding box's top, so it runs on from the Row's 2px frame;
+ * its sides flare out into that line at the top (::before / ::after, a concave
+ * quarter circle each) and round into one curve at the bottom, the drop. The
+ * layout's tab stands outside the layout, so the two never meet
+ * (--group-layout-row-tab-shift stays unset; edit.js still sets it if they ever
+ * overlap).
+ *
+ * A soft shadow sets it off from whatever is under it: a drop-shadow, so it
+ * follows the curves, clipped at the top so none falls on the line it hangs
+ * from (clip-path comes after the filter). Like the layout's, it shows at once
+ * and goes after a moment.
+ */
+#{$row} > .group-layout-row__row-controls {
+	// The flare at the top of each side, and the notch's colour.
+	--group-layout-row-tab-flare: 8px;
+	--group-layout-row-tab-color: var(--group-layout-line, #d100d1);
+
+	position: absolute;
+	top: 0;
+	left: 50%;
+	z-index: 21;
+	display: flex;
+	align-items: center;
+	max-width: none;
+	padding: 2px 4px;
+	border-radius: 0 0 50% 50% / 0 0 85% 85%;
+	background: var(--group-layout-row-tab-color);
+	opacity: 0;
+	visibility: hidden;
+	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+	clip-path: inset(0 -40px -12px -40px);
+	transform: translateX(calc(-50% + var(--group-layout-row-tab-shift, 0px)));
+	transition: opacity 0.1s linear 0.3s, visibility 0s linear 0.4s;
+}
+
+#{$row} > .group-layout-row__row-controls::before,
+#{$row} > .group-layout-row__row-controls::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	width: var(--group-layout-row-tab-flare);
+	height: var(--group-layout-row-tab-flare);
+	pointer-events: none;
+}
+
+#{$row} > .group-layout-row__row-controls::before {
+	right: 100%;
+	background: radial-gradient(circle at 0 100%, transparent calc(var(--group-layout-row-tab-flare) - 0.5px), var(--group-layout-row-tab-color) var(--group-layout-row-tab-flare));
+}
+
+#{$row} > .group-layout-row__row-controls::after {
+	left: 100%;
+	background: radial-gradient(circle at 100% 100%, transparent calc(var(--group-layout-row-tab-flare) - 0.5px), var(--group-layout-row-tab-color) var(--group-layout-row-tab-flare));
+}
+
+#{$row}:hover:not(:has(:is(#{$nested}):hover)) > .group-layout-row__row-controls {
+	opacity: 1;
+	visibility: visible;
+	transition-delay: 0s;
+}
+
+/*
+ * One 22 × 20 button with its three dots side by side drawn 1:1 (15 × 3,
+ * edit.js, rowTabDots) in the middle of the drop — 12px down from its top,
+ * clear of its narrowing round bottom, on whole pixels (the end of the button
+ * rather than its centre, which would fall between pixels) — white on the
+ * magenta: a 30 × 24 notch
+ * that hangs well down from the line. On hover the whole notch, flares
+ * included, turns the layouts' aqua with dark dots, like the layout tab's
+ * buttons.
+ */
+#{$row} > .group-layout-row__row-controls .group-layout-row__select.components-button {
+	justify-content: center;
+	width: 22px;
+	min-width: 22px;
+	align-items: flex-end;
+	height: 20px;
+	padding: 0 0 7px;
+	border-radius: 0;
+	background: transparent;
+	color: #fff;
+	cursor: pointer;
+}
+
+#{$row} > .group-layout-row__row-controls .group-layout-row__select.components-button svg {
+	width: 15px;
+	height: 3px;
+	fill: currentcolor;
+}
+
+#{$row} > .group-layout-row__row-controls:hover {
+	--group-layout-row-tab-color: var(--group-layout-block-line, #02d8e9);
+}
+
+#{$row} > .group-layout-row__row-controls:hover .group-layout-row__select.components-button:not(:disabled) {
+	background: transparent;
+	color: #1e1e1e;
+}
+
+/*
+ * Active and faded (../editor.scss explains both). The selected Row's notch
+ * stays down without the pointer, clear, on the Row's frame, in its own colour
+ * (aqua only under the pointer, as above). While another control of the
+ * layout is active, the notch still shows on hover, faded and a little
+ * blurred, until the pointer is on it.
+ */
+#{$row} > .group-layout-row__row-controls.is-active {
+	opacity: 1;
+	visibility: visible;
+	transition-delay: 0s;
+}
+
+#{$active-layout} > #{$row} > .group-layout-row__row-controls:not(.is-active):not(:hover) {
+	filter: opacity(0.45) blur(0.8px) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+/**
+ * Every column's three-dot button: a small magenta tab in the top-right corner of
+ * the column's hover line (5px inside its edge, 2px wide, so the line's outer
+ * edge is 3px in), shown with that line. It selects the Column and opens its
+ * Column Styles (edit.js).
+ *
+ * Placed in the column's grid track (grid-column / grid-row inline from
+ * edit.js) and absolutely positioned like the badges, so it takes no cell of
+ * the grid; only the button itself takes the pointer. The column is matched by
+ * its slot (data-group-layout-column, data-slot here). With the pointer on the
+ * button the column is no longer hovered, so the button keeps itself and the
+ * column's line (above) showing. Under one of the tabs it moves left along the
+ * line by --group-layout-row-menu-shift (edit.js, [data-beside-tab]), then
+ * hanging from the line like the tabs, both bottom corners rounded, since it
+ * is no longer in the corner.
+ */
+#{$row} > .group-layout-row__column-menu {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 16;
+	display: flex;
+	align-items: flex-start;
+	justify-content: flex-end;
+	padding: 3px;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.1s, visibility 0.1s;
+}
+
+@for $slot from 1 through 12 {
+	#{$row}:hover:not(:has(:is(#{$nested}):hover)):has(> [data-group-layout-column="#{$slot}"]:hover) > .group-layout-row__column-menu[data-slot="#{$slot}"] {
+		opacity: 1;
+		visibility: visible;
+	}
+}
+
+#{$row} > .group-layout-row__column-menu:hover {
+	opacity: 1;
+	visibility: visible;
+}
+
+/*
+ * 21 × 23, the size its dots — one above another, in the middle — are drawn for
+ * (edit.js, columnMenuDots), so they are shown 1:1. Moved onto whole pixels by
+ * --group-layout-row-menu-shift and --group-layout-row-menu-nudge (edit.js).
+ */
+.group-layout-row__column-menu .group-layout-row__column-menu-button.components-button {
+	justify-content: center;
+	box-sizing: border-box;
+	width: 21px;
+	min-width: 21px;
+	height: 23px;
+	margin-top: var(--group-layout-row-menu-nudge, 0);
+	margin-right: var(--group-layout-row-menu-shift, 0);
+	padding: 0;
+	border: 0;
+	border-radius: 0 0 0 5px;
+	background: var(--group-layout-line, #d100d1);
+	box-shadow: none;
+	color: #fff;
+	pointer-events: auto;
+	cursor: pointer;
+}
+
+.group-layout-row__column-menu[data-beside-tab] .group-layout-row__column-menu-button.components-button {
+	border-radius: 0 0 5px 5px;
+}
+
+/* Magenta with white dots; under the pointer it turns the layouts' aqua with
+ * dark dots (white is hard to see on the aqua), like the tabs. */
+.group-layout-row__column-menu .group-layout-row__column-menu-button.components-button:hover:not(:disabled),
+.group-layout-row__column-menu .group-layout-row__column-menu-button.components-button:focus:not(:disabled) {
+	background: var(--group-layout-block-line, #02d8e9);
+	color: #1e1e1e;
+	box-shadow: none;
+}
+
+.group-layout-row__column-menu .group-layout-row__column-menu-button.components-button svg {
+	display: block;
+	flex: 0 0 auto;
+	width: 21px;
+	height: 23px;
+	fill: currentcolor;
+}
+
+/*
+ * Active and faded (../editor.scss explains both). The selected Column's
+ * button stays up without the pointer, clear, on its line (above), in its own
+ * colour (aqua only under the pointer). While another control of the layout
+ * is active, the button still shows on hover, faded and a little blurred,
+ * until the pointer is on it.
+ */
+#{$row} > .group-layout-row__column-menu.is-active {
+	opacity: 1;
+	visibility: visible;
+}
+
+#{$active-layout} > #{$row} > .group-layout-row__column-menu:not(.is-active) > .group-layout-row__column-menu-button.components-button:not(:hover) {
+	filter: opacity(0.45) blur(0.8px);
+}
+
+/*
+ * Core's own hover outline (a 1.5px ::after with a white halo) is switched off
+ * for the row and for its columns: the two frames above are the hover lines,
+ * and core's would sit on top of the column's. Selected stays as it is, and
+ * blocks deeper inside a column keep core's.
+ */
+.is-outline-mode .block-editor-block-list__block#{$row}:not(.remove-outline).is-hovered:not(.is-selected)::after,
+.is-outline-mode #{$row} > .block-editor-block-list__block:not(.remove-outline).is-hovered:not(.is-selected)::after {
+	outline: none;
+	box-shadow: none;
+}
+
+/**
+ * Settings tab → Stacking and Size. Row Width and Row Height are accordions
+ * nested in it, so each is drawn as a framed box inside it instead of as a
+ * full-bleed row like its parent.
+ */
+.components-panel__body.group-layout-row-subpanel {
+	margin: 12px 0 0;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+}
+
+.components-panel__body.group-layout-row-subpanel.is-opened {
+	padding: 12px;
+}
+
+.components-panel__body.group-layout-row-subpanel > .components-panel__body-title {
+	margin: 0;
+}
+
+.components-panel__body.group-layout-row-subpanel.is-opened > .components-panel__body-title {
+	margin: -12px -12px 12px;
+}
+
+.components-panel__body.group-layout-row-subpanel .components-panel__body-toggle.components-button {
+	padding: 12px 40px 12px 12px;
+	font-size: 12px;
+}
+
+.components-panel__body.group-layout-row-subpanel .components-panel__body-toggle.components-button .components-panel__arrow {
+	right: 12px;
+}
+
+.group-layout-row-panel__note {
+	margin: 0;
+	font-size: 12px;
+	color: #757575;
+}
+
+.group-layout-row-panel__note--after {
+	margin: 12px 0 0;
+}
+
+/* Row Height, as on the C-R-G Layout's Row Heights. */
+.group-layout-row-panel__row-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 4px;
+}
+
+.group-layout-row-panel__row-name {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	font-size: 12px;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.group-layout-row-panel__row-head .group-layout-row-panel__auto,
+.group-layout-row-panel__row-head .group-layout-row-panel__auto .components-base-control__field {
+	flex: 0 0 auto;
+	margin: 0;
+}
+
+/*
+ * An Auto row's slider shows the height the row has now, faded: nothing is set
+ * yet. Moving it gives the row that height and brings it to full colour.
+ */
+.group-layout-row-panel__height.is-auto .components-range-control__root {
+	opacity: 0.55;
+	transition: opacity 0.1s;
+}
+
+.group-layout-row-panel__height.is-auto:hover .components-range-control__root,
+.group-layout-row-panel__height.is-auto:focus-within .components-range-control__root {
+	opacity: 1;
+}
+
+/**
+ * The Column whose Column Styles is on show has a dashed magenta line
+ * (../column/editor.scss, .is-styling-column) and its name in its top-right
+ * corner — this badge, placed in its grid track like the width badges, which
+ * sit in the top-left one — never in the way of the pointer. Every column has
+ * one, hidden; the Column's class shows its own.
+ */
+#{$row} > .group-layout-row__style-badge {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 15;
+	display: flex;
+	align-items: flex-start;
+	justify-content: flex-end;
+	// Left of the column's three-dot button, which shares the corner.
+	padding: 8px 32px 8px 8px;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+@for $slot from 1 through 12 {
+	#{$row}:has(> [data-group-layout-column="#{$slot}"].is-styling-column) > .group-layout-row__style-badge[data-slot="#{$slot}"] {
+		visibility: visible;
+	}
+}
+
+.uplifters-site-builder-blocks-group-layout--editor:hover:not(:has([class*="-layout--editor"]:hover)) > #{$row} > .group-layout-row__style-badge > .group-layout-row__style-badge-label {
+	margin-top: var(--group-layout-row-badge-shift, 0);
+}
+
+.group-layout-row__style-badge-label {
+	padding: 2px 8px;
+	border-radius: 10px;
+	background: #1e1e1e;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+	color: #fff;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 16px;
+	white-space: nowrap;
+}

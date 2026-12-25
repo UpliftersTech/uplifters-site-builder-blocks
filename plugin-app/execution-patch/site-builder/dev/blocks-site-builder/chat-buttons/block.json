@@ -1,0 +1,158 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/chat-buttons",
+	"version": "1.1.0",
+	"title": "Chat Buttons",
+	"category": "uplifters-site-builder-blocks-business",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 24 24' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2M6 9h12v2H6zm8 5H6v-2h8zm4-6H6V6h12z'></path></svg>",
+	"description": "Buttons that open a chat with you on WhatsApp, Messenger, Instagram, Telegram and more, or call or email you: floating in a corner or placed inline.",
+	"keywords": [ "chat", "whatsapp", "messenger", "telegram", "contact", "support", "call" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 500
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"channels": {
+			"type": "array",
+			"default": [
+				{ "type": "whatsapp", "value": "" }
+			]
+		},
+		"message": {
+			"type": "string",
+			"default": ""
+		},
+		"position": {
+			"type": "string",
+			"enum": [ "floating-right", "floating-left", "inline" ],
+			"default": "floating-right"
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"note": {
+			"type": "string",
+			"default": ""
+		},
+		"panelTitle": {
+			"type": "string",
+			"default": ""
+		},
+		"showNames": {
+			"type": "boolean",
+			"default": true
+		},
+		"showOn": {
+			"type": "object",
+			"default": {
+				"desktop": true,
+				"tablet": true,
+				"mobile": true
+			}
+		},
+		"shape": {
+			"type": "string",
+			"enum": [ "circle", "pill" ],
+			"default": "circle"
+		},
+		"colorScheme": {
+			"type": "string",
+			"enum": [ "brand", "custom" ],
+			"default": "brand"
+		},
+		"buttonSize": {
+			"type": "object",
+			"default": {
+				"desktop": 56,
+				"tablet": 56,
+				"mobile": 52
+			}
+		},
+		"offsetX": {
+			"type": "object",
+			"default": {
+				"desktop": 24,
+				"tablet": 20,
+				"mobile": 16
+			}
+		},
+		"offsetY": {
+			"type": "object",
+			"default": {
+				"desktop": 24,
+				"tablet": 20,
+				"mobile": 16
+			}
+		},
+		"bgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"iconColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"labelColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"labelBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"labelFontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"labelFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 15,
+				"tablet": 15,
+				"mobile": 14
+			}
+		},
+		"labelFontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "600",
+				"tablet": "600",
+				"mobile": "600"
+			}
+		}
+	},
+	"supports": {
+		"html": false
+	}
+}

@@ -1,0 +1,37 @@
+/**
+ * Editor-only styles for the BlockOnBackground block.
+ */
+
+.uplifters-site-builder-blocks-block-on-background__preview {
+	display: block;
+	width: 100%;
+	height: 128px;
+	margin-bottom: 8px;
+	border-radius: 8px;
+	object-fit: cover;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.uplifters-site-builder-blocks-block-on-background__media-button.components-button {
+	justify-content: center;
+	width: 100%;
+	margin-bottom: 8px;
+}
+
+// Which device a panel's settings set, as the other blocks show it.
+.uplifters-site-builder-blocks-block-on-background__device {
+	display: inline-flex;
+	align-items: center;
+	margin-bottom: 12px;
+	padding: 5px 10px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #1e1e1e;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+// Reset under a color or gradient picker: back to the larger device's.
+.uplifters-site-builder-blocks-block-on-background__reset.components-button {
+	margin-top: 8px;
+}

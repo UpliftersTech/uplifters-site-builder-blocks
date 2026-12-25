@@ -1,0 +1,11 @@
+﻿/**
+ * Editor chrome for the Footer Layout frame (layout-frame.js): a plain box
+ * around its Group Layout.
+ */
+
+.editor-styles-wrapper .uplifters-site-builder-blocks-footer-layout-editor {
+	display: block;
+	box-sizing: border-box;
+	min-width: 0;
+	position: relative;
+}

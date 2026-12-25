@@ -1,0 +1,15 @@
+/**
+ * Frontend styles for the Post Title block where it prints a title: in a
+ * template or a Query Loop. Its color, size and font come from render.php.
+ */
+.uplifters-site-builder-blocks-posts-title {
+	margin: 0;
+	font-weight: 700;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+}

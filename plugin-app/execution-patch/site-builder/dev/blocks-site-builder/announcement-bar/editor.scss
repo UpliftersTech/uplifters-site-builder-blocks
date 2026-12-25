@@ -1,0 +1,30 @@
+/**
+ * Announcement Bar: editor only. The canvas preview is styled inline in
+ * edit.js from the active device's values; these rules cover the preview's
+ * links and the schedule pickers in the sidebar.
+ */
+
+.uplifters-site-builder-blocks-announcement-bar-editor .uplifters-site-builder-blocks-announcement-bar__message a {
+	color: var(--uplifters-site-builder-blocks-announcement-bar-link, inherit);
+}
+
+.uplifters-site-builder-blocks-announcement-bar-editor .uplifters-site-builder-blocks-announcement-bar__button,
+.uplifters-site-builder-blocks-announcement-bar-editor .uplifters-site-builder-blocks-announcement-bar__dismiss {
+	cursor: default;
+}
+
+.uplifters-site-builder-blocks-announcement-bar-schedule__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.uplifters-site-builder-blocks-announcement-bar-schedule__label {
+	font-weight: 500;
+}
+
+.uplifters-site-builder-blocks-announcement-bar-schedule__popover .components-popover__content {
+	padding: 16px;
+}

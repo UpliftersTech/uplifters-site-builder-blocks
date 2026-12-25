@@ -1,0 +1,178 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-review-highlights--editor {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	&.alignfull {
+		padding-left: var(--wp--style--root--padding-left, 0px);
+		padding-right: var(--wp--style--root--padding-right, 0px);
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__summary {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 6px 14px;
+		margin: 0 0 28px;
+		text-align: center;
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__average {
+		font-weight: 800;
+		line-height: 1;
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__count {
+		font-size: 14px;
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__stars {
+		position: relative;
+		display: inline-block;
+		color: #d1d5db;
+		font-size: 16px;
+		letter-spacing: 2px;
+		line-height: 1;
+
+		&.is-large {
+			font-size: 22px;
+		}
+
+		&::before {
+			content: "\2605\2605\2605\2605\2605";
+		}
+
+		&::after {
+			content: "\2605\2605\2605\2605\2605";
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: var(--uplifters-site-builder-blocks-review-rating, 0%);
+			overflow: hidden;
+			color: var(--uplifters-site-builder-blocks-review-star, #f59e0b);
+			white-space: nowrap;
+		}
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__viewport {
+		position: relative;
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__list {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__item {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		min-width: 0;
+		margin: 0;
+		border: 1px solid;
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__text {
+		margin: 0;
+		line-height: 1.6;
+
+		p {
+			margin: 0;
+		}
+
+		p + p {
+			margin-top: 0.6em;
+		}
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 12px;
+		margin-top: auto;
+		font-size: 13px;
+		line-height: 1.4;
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__author {
+		font-weight: 700;
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__verified {
+		font-weight: 600;
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__product {
+		flex-basis: 100%;
+		font-weight: 600;
+		text-decoration: underline;
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__arrow {
+		position: absolute;
+		top: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		border: 1px solid rgba(17, 24, 39, 0.12);
+		border-radius: 50%;
+		box-shadow: 0 4px 12px rgba(17, 24, 39, 0.12);
+		font-size: 22px;
+		transform: translateY(-50%);
+
+		&.is-prev {
+			left: 8px;
+		}
+
+		&.is-next {
+			right: 8px;
+		}
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__controls {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+		margin-top: 18px;
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__pause {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 32px;
+		height: 32px;
+		border: 1px solid rgba(17, 24, 39, 0.2);
+		border-radius: 50%;
+		font-size: 10px;
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__dots {
+		display: flex;
+		gap: 8px;
+	}
+
+	.uplifters-site-builder-blocks-review-highlights__dot {
+		display: block;
+		height: 10px;
+		border-radius: 999px;
+	}
+}
+
+// The panel's help line, in the sidebar.
+.uplifters-site-builder-blocks-review-highlights__panel-help {
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+}

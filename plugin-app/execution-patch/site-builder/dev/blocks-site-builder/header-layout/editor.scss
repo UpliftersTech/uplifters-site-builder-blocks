@@ -1,0 +1,37 @@
+/**
+ * Editor chrome for the Header Layout frame (layout-frame.js). The frame is
+ * a plain box around its Group Layout; a header set to stay on screen gets
+ * the same sticky template part in the editor as on the site, and a dashed
+ * outline so it is plain that it sticks.
+ */
+
+.editor-styles-wrapper .uplifters-site-builder-blocks-header-layout-editor {
+	display: block;
+	box-sizing: border-box;
+	min-width: 0;
+	position: relative;
+}
+
+.editor-styles-wrapper :where(header, .wp-block-template-part, .wp-site-blocks > header):has(.uplifters-site-builder-blocks-header-layout-editor.is-uplifters-site-builder-blocks-sticky-top) {
+	position: sticky !important;
+	top: 0 !important;
+	z-index: 9999 !important;
+	overflow: visible !important;
+	transform: none !important;
+	contain: none !important;
+}
+
+.editor-styles-wrapper :where(header, .wp-block-template-part, .wp-site-blocks > header):has(.uplifters-site-builder-blocks-header-layout-editor.is-uplifters-site-builder-blocks-sticky-bottom) {
+	position: sticky !important;
+	bottom: 0 !important;
+	z-index: 9999 !important;
+	overflow: visible !important;
+	transform: none !important;
+	contain: none !important;
+}
+
+.editor-styles-wrapper .uplifters-site-builder-blocks-header-layout-editor.is-uplifters-site-builder-blocks-sticky-top,
+.editor-styles-wrapper .uplifters-site-builder-blocks-header-layout-editor.is-uplifters-site-builder-blocks-sticky-bottom {
+	outline: 1px dashed #7c3aed !important;
+	outline-offset: 2px !important;
+}

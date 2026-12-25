@@ -1,0 +1,172 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/free-shipping-bar",
+	"version": "1.1.0",
+	"title": "Free Shipping Bar",
+	"category": "uplifters-site-builder-blocks-store-promotions",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5zm1.294 7.456A2 2 0 0 1 4.732 11h5.536a2 2 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456M12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2'></path></svg>",
+	"description": "Shows how much more to spend to get free shipping.",
+	"keywords": [ "free shipping", "progress", "cart" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 700
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"source": {
+			"type": "string",
+			"enum": [ "woocommerce", "manual" ],
+			"default": "woocommerce"
+		},
+		"manualThreshold": {
+			"type": "number",
+			"default": 50
+		},
+		"message": {
+			"type": "string",
+			"default": ""
+		},
+		"successMessage": {
+			"type": "string",
+			"default": ""
+		},
+		"showIcon": {
+			"type": "boolean",
+			"default": true
+		},
+		"textAlign": {
+			"type": "object",
+			"default": {
+				"desktop": "center",
+				"tablet": "center",
+				"mobile": "center"
+			}
+		},
+		"barHeight": {
+			"type": "object",
+			"default": {
+				"desktop": 8,
+				"tablet": 8,
+				"mobile": 8
+			}
+		},
+		"barColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#16a34a",
+				"tablet": "#16a34a",
+				"mobile": "#16a34a"
+			}
+		},
+		"trackColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#e5e7eb",
+				"tablet": "#e5e7eb",
+				"mobile": "#e5e7eb"
+			}
+		},
+		"successColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#15803d",
+				"tablet": "#15803d",
+				"mobile": "#15803d"
+			}
+		},
+		"bgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "rgba(0,0,0,0)",
+				"tablet": "rgba(0,0,0,0)",
+				"mobile": "rgba(0,0,0,0)"
+			}
+		},
+		"borderColor": {
+			"type": "object",
+			"default": {
+				"desktop": "rgba(0,0,0,0)",
+				"tablet": "rgba(0,0,0,0)",
+				"mobile": "rgba(0,0,0,0)"
+			}
+		},
+		"radius": {
+			"type": "object",
+			"default": {
+				"desktop": 10,
+				"tablet": 10,
+				"mobile": 10
+			}
+		},
+		"padding": {
+			"type": "object",
+			"default": {
+				"desktop": 0,
+				"tablet": 0,
+				"mobile": 0
+			}
+		},
+		"textColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"iconColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#16a34a",
+				"tablet": "#16a34a",
+				"mobile": "#16a34a"
+			}
+		},
+		"iconSize": {
+			"type": "object",
+			"default": {
+				"desktop": 20,
+				"tablet": 20,
+				"mobile": 18
+			}
+		},
+		"fontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"fontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 15,
+				"tablet": 15,
+				"mobile": 14
+			}
+		},
+		"fontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "500",
+				"tablet": "500",
+				"mobile": "500"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"interactivity": true
+	}
+}

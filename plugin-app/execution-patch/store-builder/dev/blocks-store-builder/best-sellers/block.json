@@ -1,0 +1,183 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/best-sellers",
+	"version": "1.1.0",
+	"title": "Best Sellers",
+	"category": "uplifters-site-builder-blocks-store-showcase",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M2.5.5A.5.5 0 0 1 3 0h10a.5.5 0 0 1 .5.5q0 .807-.034 1.536a3 3 0 1 1-1.133 5.89c-.79 1.865-1.878 2.777-2.833 3.011v2.173l1.425.356c.194.048.377.135.537.255L13.3 15.1a.5.5 0 0 1-.3.9H3a.5.5 0 0 1-.3-.9l1.838-1.379c.16-.12.343-.207.537-.255L6.5 13.11v-2.173c-.955-.234-2.043-1.146-2.833-3.012a3 3 0 1 1-1.132-5.89A33 33 0 0 1 2.5.5m.099 2.54a2 2 0 0 0 .72 3.935c-.333-1.05-.588-2.346-.72-3.935m10.083 3.935a2 2 0 0 0 .72-3.935c-.133 1.59-.388 2.885-.72 3.935M3.504 1q.01.775.056 1.469c.13 2.028.457 3.546.87 4.667C5.294 9.48 6.484 10 7 10a.5.5 0 0 1 .5.5v2.61a1 1 0 0 1-.757.97l-1.426.356a.5.5 0 0 0-.179.085L4.5 15h7l-.638-.479a.5.5 0 0 0-.18-.085l-1.425-.356a1 1 0 0 1-.757-.97V10.5A.5.5 0 0 1 9 10c.516 0 1.706-.52 2.57-2.864.413-1.12.74-2.64.87-4.667q.045-.694.056-1.469z'></path></svg>",
+	"description": "Show the store's best-selling products with their rank.",
+	"keywords": [ "best sellers", "popular", "top", "trending" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 900
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"chooseOnInsert": {
+			"type": "boolean",
+			"default": false
+		},
+		"align": {
+			"type": "string",
+			"default": ""
+		},
+		"perPage": {
+			"type": "number",
+			"default": 8
+		},
+		"categoryIds": {
+			"type": "array",
+			"default": []
+		},
+		"hideOutOfStock": {
+			"type": "boolean",
+			"default": false
+		},
+		"showRank": {
+			"type": "boolean",
+			"default": true
+		},
+		"showBestSellerBadge": {
+			"type": "boolean",
+			"default": true
+		},
+		"showWishlist": {
+			"type": "boolean",
+			"default": false
+		},
+		"showWhatsApp": {
+			"type": "boolean",
+			"default": false
+		},
+		"layout": {
+			"type": "string",
+			"enum": [ "grid", "carousel", "list" ],
+			"default": "grid"
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"showHeading": {
+			"type": "boolean",
+			"default": true
+		},
+		"showViewAll": {
+			"type": "boolean",
+			"default": true
+		},
+		"viewAllText": {
+			"type": "string",
+			"default": ""
+		},
+		"viewAllUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"columns": {
+			"type": "object",
+			"default": {
+				"desktop": 4,
+				"tablet": 3,
+				"mobile": 2
+			}
+		},
+		"gap": {
+			"type": "object",
+			"default": {
+				"desktop": 24,
+				"tablet": 20,
+				"mobile": 12
+			}
+		},
+		"cardStyle": {
+			"type": "string",
+			"enum": [ "classic", "minimal", "boxed" ],
+			"default": "classic"
+		},
+		"rankStyle": {
+			"type": "string",
+			"enum": [ "circle", "pill", "square" ],
+			"default": "circle"
+		},
+		"rankBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"rankTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"badgeBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#f59e0b",
+				"tablet": "#f59e0b",
+				"mobile": "#f59e0b"
+			}
+		},
+		"badgeTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"headingFontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"headingFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 24,
+				"tablet": 22,
+				"mobile": 20
+			}
+		},
+		"headingFontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "700",
+				"tablet": "700",
+				"mobile": "700"
+			}
+		},
+		"headingColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"interactivity": true
+	}
+}

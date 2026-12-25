@@ -1,0 +1,122 @@
+// Editor canvas preview only. The site's CSS is generated in render.php,
+// keyed by the attributes; these rules give the preview the same structure,
+// and edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-single-product-gallery--editor {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.uplifters-site-builder-blocks-single-product-gallery__stage {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.uplifters-site-builder-blocks-single-product-gallery__frame {
+		display: block;
+		overflow: hidden;
+	}
+
+	.uplifters-site-builder-blocks-single-product-gallery__image {
+		display: block;
+		width: 100%;
+		object-fit: cover;
+	}
+
+	.uplifters-site-builder-blocks-single-product-gallery__placeholder {
+		display: block;
+		width: 100%;
+		height: 100%;
+		min-height: 120px;
+	}
+
+	.uplifters-site-builder-blocks-single-product-gallery__arrow {
+		position: absolute;
+		top: 50%;
+		z-index: 2;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		transform: translateY(-50%);
+		cursor: pointer;
+
+		&.is-prev {
+			left: 12px;
+		}
+
+		&.is-next {
+			right: 12px;
+		}
+
+		svg {
+			display: block;
+			width: 16px;
+			height: 16px;
+			fill: currentcolor;
+		}
+	}
+
+	&.is-arrow-circle .uplifters-site-builder-blocks-single-product-gallery__arrow {
+		border-radius: 50%;
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+	}
+
+	&.is-arrow-square .uplifters-site-builder-blocks-single-product-gallery__arrow {
+		border-radius: 6px;
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+	}
+
+	.uplifters-site-builder-blocks-single-product-gallery__thumbs {
+		display: flex;
+		margin: 0;
+		padding: 0 0 2px;
+		overflow-x: auto;
+		list-style: none;
+
+		> li {
+			flex: 0 0 auto;
+			margin: 0;
+		}
+	}
+
+	.uplifters-site-builder-blocks-single-product-gallery__thumb {
+		display: block;
+		width: 100%;
+		aspect-ratio: 1 / 1;
+		margin: 0;
+		padding: 0;
+		overflow: hidden;
+		border: 2px solid transparent;
+		background: none;
+		opacity: 0.75;
+		cursor: pointer;
+
+		&.is-active,
+		&:hover {
+			opacity: 1;
+		}
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	.uplifters-site-builder-blocks-single-product-gallery__note {
+		margin: 0;
+		color: #9ca3af;
+		font-size: 12px;
+	}
+}

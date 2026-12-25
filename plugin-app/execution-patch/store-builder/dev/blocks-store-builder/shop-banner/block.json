@@ -1,0 +1,119 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/shop-banner",
+	"version": "1.1.0",
+	"title": "Shop Banner",
+	"category": "uplifters-site-builder-blocks-store-shop",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0'></path><path d='M1.5 2A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2zm13 1a.5.5 0 0 1 .5.5v6l-3.775-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12v.54L1 12.5v-9a.5.5 0 0 1 .5-.5z'></path></svg>",
+	"description": "A simple header for the shop and category pages: the page's title, with its breadcrumb, description and product count.",
+	"keywords": [ "banner", "category", "archive", "title", "header" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 900
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"usesContext": [ "uplifters-site-builder-blocks/productSearch" ],
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		},
+		"showDescription": {
+			"type": "boolean",
+			"default": true
+		},
+		"showBreadcrumb": {
+			"type": "boolean",
+			"default": false
+		},
+		"showCount": {
+			"type": "boolean",
+			"default": true
+		},
+		"bgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#f3f4f6",
+				"tablet": "#f3f4f6",
+				"mobile": "#f3f4f6"
+			}
+		},
+		"textColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"contentAlign": {
+			"type": "object",
+			"default": {
+				"desktop": "left",
+				"tablet": "left",
+				"mobile": "left"
+			}
+		},
+		"padding": {
+			"type": "object",
+			"default": {
+				"desktop": 24,
+				"tablet": 20,
+				"mobile": 16
+			}
+		},
+		"titleFontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"titleFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 28,
+				"tablet": 24,
+				"mobile": 22
+			}
+		},
+		"titleFontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "700",
+				"tablet": "700",
+				"mobile": "700"
+			}
+		},
+		"descriptionFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 15,
+				"tablet": 15,
+				"mobile": 14
+			}
+		},
+		"metaFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 13,
+				"tablet": 13,
+				"mobile": 12
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	}
+}

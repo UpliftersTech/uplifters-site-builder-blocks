@@ -1,0 +1,110 @@
+// Editor canvas preview only. The site's CSS is generated in render.php for
+// <details> questions; the preview draws the same shapes with buttons, and
+// edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-product-faq--editor {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.uplifters-site-builder-blocks-product-faq__message {
+		margin: 12px 0 0;
+		color: #9ca3af;
+		font-size: 12px;
+
+		&:first-child {
+			margin-top: 0;
+		}
+	}
+
+	.uplifters-site-builder-blocks-product-faq__list {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.uplifters-site-builder-blocks-product-faq__item {
+		overflow: hidden;
+	}
+
+	.uplifters-site-builder-blocks-product-faq__question {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		width: 100%;
+		margin: 0;
+		padding: 16px 18px;
+		border: 0;
+		background: none;
+		line-height: 1.4;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.uplifters-site-builder-blocks-product-faq__text {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	.uplifters-site-builder-blocks-product-faq__icon {
+		position: relative;
+		display: inline-flex;
+		flex: 0 0 auto;
+		align-items: center;
+		justify-content: center;
+		width: 18px;
+		height: 18px;
+		opacity: 0.7;
+		transition: transform 0.25s ease;
+
+		svg {
+			display: block;
+			width: 14px;
+			height: 14px;
+			fill: currentcolor;
+		}
+	}
+
+	&.is-icon-chevron .is-open .uplifters-site-builder-blocks-product-faq__icon {
+		transform: rotate(180deg);
+	}
+
+	&.is-icon-plus .uplifters-site-builder-blocks-product-faq__icon {
+		&::before,
+		&::after {
+			content: "";
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 14px;
+			height: 2px;
+			margin: -1px 0 0 -7px;
+			border-radius: 1px;
+			background: currentcolor;
+			transition: transform 0.25s ease;
+		}
+
+		&::after {
+			transform: rotate(90deg);
+		}
+	}
+
+	&.is-icon-plus .is-open .uplifters-site-builder-blocks-product-faq__icon::after {
+		transform: rotate(0deg);
+	}
+
+	.uplifters-site-builder-blocks-product-faq__answer {
+		padding: 0 18px 16px;
+		line-height: 1.7;
+		overflow-wrap: break-word;
+
+		> :first-child {
+			margin-top: 0;
+		}
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+}

@@ -1,0 +1,92 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; these rules give the preview the same structure, and
+// edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-category-grid--editor {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	&.alignfull {
+		padding-left: var(--wp--style--root--padding-left, 0px);
+		padding-right: var(--wp--style--root--padding-right, 0px);
+	}
+
+	.uplifters-site-builder-blocks-category-grid__list {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-category-grid__item {
+		min-width: 0;
+		margin: 0;
+	}
+
+	.uplifters-site-builder-blocks-category-grid__tile {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		overflow: hidden;
+		border: 1px solid;
+	}
+
+	.uplifters-site-builder-blocks-category-grid__image {
+		position: relative;
+		display: block;
+		overflow: hidden;
+		background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 45%, #f5d0fe 100%);
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			margin: 0;
+			object-fit: cover;
+		}
+	}
+
+	.uplifters-site-builder-blocks-category-grid__text {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: 14px 16px;
+	}
+
+	&.is-name-overlay .uplifters-site-builder-blocks-category-grid__text {
+		position: absolute;
+		inset: 0;
+		justify-content: flex-end;
+		padding: 18px;
+	}
+
+	.uplifters-site-builder-blocks-category-grid__name {
+		line-height: 1.3;
+	}
+
+	.uplifters-site-builder-blocks-category-grid__count {
+		line-height: 1.4;
+	}
+}
+
+// Inspector: the hand-picked categories.
+.uplifters-site-builder-blocks-category-grid__term-list {
+	max-height: 220px;
+	overflow-y: auto;
+	padding: 8px;
+	border: 1px solid #e5e7eb;
+	border-radius: 4px;
+
+	.components-base-control,
+	.components-checkbox-control {
+		margin-bottom: 6px;
+	}
+}
+
+.uplifters-site-builder-blocks-category-grid__term-empty {
+	margin: 0;
+	color: #6b7280;
+}

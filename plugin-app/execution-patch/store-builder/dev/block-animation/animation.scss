@@ -1,0 +1,19 @@
+// Entrance animations of the store module's blocks (BlockAnimation). The start
+// state applies only under the class animation-view.js puts on <html>, so
+// without the script every block shows. Only opacity and transform move.
+.uplifters-site-builder-blocks-animation-ready .uplifters-site-builder-blocks-animate {
+	transition-property: opacity, transform;
+	transition-duration: var(--uplifters-site-builder-blocks-animation-duration, 600ms);
+	transition-timing-function: var(--uplifters-site-builder-blocks-animation-easing, ease-out);
+	transition-delay: var(--uplifters-site-builder-blocks-animation-delay, 0ms);
+
+	&:not(.is-in) {
+		opacity: 0;
+		transform: var(--uplifters-site-builder-blocks-animation-from, none);
+	}
+
+	&.is-instant {
+		transition: none;
+	}
+}
+

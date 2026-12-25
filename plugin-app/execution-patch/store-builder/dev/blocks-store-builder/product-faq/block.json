@@ -1,0 +1,112 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/product-faq",
+	"version": "1.1.0",
+	"title": "Product FAQ",
+	"category": "uplifters-site-builder-blocks-store-product",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16'></path><path d='M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286m1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94'></path></svg>",
+	"description": "Store-written questions and answers in an accordion, per product or category.",
+	"keywords": [ "faq", "questions", "accordion" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 600
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"source": {
+			"type": "string",
+			"enum": [ "both", "product", "category" ],
+			"default": "both"
+		},
+		"firstOpen": {
+			"type": "boolean",
+			"default": false
+		},
+		"faqSchema": {
+			"type": "boolean",
+			"default": false
+		},
+		"iconStyle": {
+			"type": "string",
+			"enum": [ "chevron", "plus" ],
+			"default": "chevron"
+		},
+		"borderWidth": {
+			"type": "object",
+			"default": {
+				"desktop": 1,
+				"tablet": 1,
+				"mobile": 1
+			}
+		},
+		"borderColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#e5e7eb",
+				"tablet": "#e5e7eb",
+				"mobile": "#e5e7eb"
+			}
+		},
+		"itemBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"radius": {
+			"type": "object",
+			"default": {
+				"desktop": 10,
+				"tablet": 10,
+				"mobile": 8
+			}
+		},
+		"questionFontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"questionFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 16,
+				"tablet": 16,
+				"mobile": 15
+			}
+		},
+		"questionFontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "600",
+				"tablet": "600",
+				"mobile": "600"
+			}
+		},
+		"questionColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		}
+	},
+	"supports": {
+		"html": false
+	}
+}

@@ -1,0 +1,159 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/sort-products",
+	"version": "1.1.0",
+	"title": "Sort Products",
+	"category": "uplifters-site-builder-blocks-store-shop",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M3.5 2.5a.5.5 0 0 0-1 0v8.793l-1.146-1.147a.5.5 0 0 0-.708.708l2 1.999.007.007a.497.497 0 0 0 .7-.006l2-2a.5.5 0 0 0-.707-.708L3.5 11.293zm3.5 1a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5M7.5 6a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1z'></path></svg>",
+	"description": "Let shoppers sort the product list.",
+	"keywords": [ "sort", "order", "catalog", "shop" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 420
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"display": {
+			"type": "string",
+			"enum": [ "dropdown", "buttons" ],
+			"default": "dropdown"
+		},
+		"options": {
+			"type": "array",
+			"default": [
+				{
+					"value": "menu_order",
+					"label": "",
+					"show": true
+				},
+				{
+					"value": "popularity",
+					"label": "",
+					"show": true
+				},
+				{
+					"value": "rating",
+					"label": "",
+					"show": true
+				},
+				{
+					"value": "date",
+					"label": "",
+					"show": true
+				},
+				{
+					"value": "price",
+					"label": "",
+					"show": true
+				},
+				{
+					"value": "price-desc",
+					"label": "",
+					"show": true
+				}
+			]
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"showLabel": {
+			"type": "boolean",
+			"default": true
+		},
+		"alignment": {
+			"type": "object",
+			"default": {
+				"desktop": "right",
+				"tablet": "right",
+				"mobile": "left"
+			}
+		},
+		"textColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"fieldBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"fieldBorderColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#d1d5db",
+				"tablet": "#d1d5db",
+				"mobile": "#d1d5db"
+			}
+		},
+		"activeBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"activeTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"radius": {
+			"type": "object",
+			"default": {
+				"desktop": 8,
+				"tablet": 8,
+				"mobile": 8
+			}
+		},
+		"gap": {
+			"type": "object",
+			"default": {
+				"desktop": 8,
+				"tablet": 8,
+				"mobile": 8
+			}
+		},
+		"fontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"fontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 14,
+				"tablet": 14,
+				"mobile": 14
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"interactivity": true
+	}
+}

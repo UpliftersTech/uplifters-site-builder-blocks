@@ -1,0 +1,110 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/single-product-gallery",
+	"version": "1.1.0",
+	"title": "Single Product Gallery",
+	"category": "uplifters-site-builder-blocks-store-product",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M4.502 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3'></path><path d='M14.002 13a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2V5A2 2 0 0 1 2 3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-1.998 2M14 2H4a1 1 0 0 0-1 1h9.002a2 2 0 0 1 2 2v7A1 1 0 0 0 15 11V3a1 1 0 0 0-1-1M2.002 4a1 1 0 0 0-1 1v8l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71a.5.5 0 0 1 .577-.094l1.777 1.947V5a1 1 0 0 0-1-1z'></path></svg>",
+	"description": "Product images with thumbnails, lightbox and zoom that follow the chosen variation.",
+	"keywords": [ "gallery", "images", "zoom" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 600
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"thumbsVisible": {
+			"type": "object",
+			"default": {
+				"desktop": 5,
+				"tablet": 5,
+				"mobile": 4
+			}
+		},
+		"lightbox": {
+			"type": "boolean",
+			"default": true
+		},
+		"zoom": {
+			"type": "string",
+			"enum": [ "hover", "off" ],
+			"default": "hover"
+		},
+		"imageRatio": {
+			"type": "object",
+			"default": {
+				"desktop": "1/1",
+				"tablet": "1/1",
+				"mobile": "1/1"
+			}
+		},
+		"thumbSize": {
+			"type": "object",
+			"default": {
+				"desktop": 80,
+				"tablet": 72,
+				"mobile": 64
+			}
+		},
+		"thumbGap": {
+			"type": "object",
+			"default": {
+				"desktop": 10,
+				"tablet": 10,
+				"mobile": 8
+			}
+		},
+		"thumbRadius": {
+			"type": "object",
+			"default": {
+				"desktop": 8,
+				"tablet": 8,
+				"mobile": 6
+			}
+		},
+		"activeBorderColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"arrowStyle": {
+			"type": "string",
+			"enum": [ "circle", "square", "plain" ],
+			"default": "circle"
+		},
+		"arrowBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"arrowColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"interactivity": true
+	}
+}

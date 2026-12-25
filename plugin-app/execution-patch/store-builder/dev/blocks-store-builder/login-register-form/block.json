@@ -1,0 +1,260 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/login-register-form",
+	"version": "1.1.0",
+	"title": "Login / Register Form",
+	"category": "uplifters-site-builder-blocks-store-cart",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M6 3.5a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-2a.5.5 0 0 0-1 0v2A1.5 1.5 0 0 0 6.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-8A1.5 1.5 0 0 0 5 3.5v2a.5.5 0 0 0 1 0z'></path><path d='M11.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H1.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z'></path></svg>",
+	"description": "Styled WooCommerce login and registration form with a redirect after login.",
+	"keywords": [ "login", "register", "account" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 900
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"layout": {
+			"type": "string",
+			"enum": [ "side", "stacked", "tabs" ],
+			"default": "side"
+		},
+		"redirect": {
+			"type": "string",
+			"enum": [ "account", "shop", "custom" ],
+			"default": "account"
+		},
+		"redirectUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"showPasswordToggle": {
+			"type": "boolean",
+			"default": true
+		},
+		"loggedInView": {
+			"type": "string",
+			"enum": [ "greeting", "hide" ],
+			"default": "greeting"
+		},
+		"maxWidth": {
+			"type": "object",
+			"default": {
+				"desktop": 960,
+				"tablet": 960,
+				"mobile": 480
+			}
+		},
+		"gap": {
+			"type": "object",
+			"default": {
+				"desktop": 32,
+				"tablet": 24,
+				"mobile": 20
+			}
+		},
+		"cardBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"cardBorderColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#e5e7eb",
+				"tablet": "#e5e7eb",
+				"mobile": "#e5e7eb"
+			}
+		},
+		"cardBorderWidth": {
+			"type": "object",
+			"default": {
+				"desktop": 1,
+				"tablet": 1,
+				"mobile": 1
+			}
+		},
+		"cardRadius": {
+			"type": "object",
+			"default": {
+				"desktop": 12,
+				"tablet": 12,
+				"mobile": 12
+			}
+		},
+		"cardPadding": {
+			"type": "object",
+			"default": {
+				"desktop": 32,
+				"tablet": 28,
+				"mobile": 20
+			}
+		},
+		"cardShadow": {
+			"type": "string",
+			"enum": [ "none", "soft", "strong" ],
+			"default": "soft"
+		},
+		"headingColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"textColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#374151",
+				"tablet": "#374151",
+				"mobile": "#374151"
+			}
+		},
+		"linkColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"inputBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"inputTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"inputBorderColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#d1d5db",
+				"tablet": "#d1d5db",
+				"mobile": "#d1d5db"
+			}
+		},
+		"inputFocusColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"inputRadius": {
+			"type": "object",
+			"default": {
+				"desktop": 8,
+				"tablet": 8,
+				"mobile": 8
+			}
+		},
+		"buttonBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"buttonTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"buttonRadius": {
+			"type": "object",
+			"default": {
+				"desktop": 8,
+				"tablet": 8,
+				"mobile": 8
+			}
+		},
+		"tabTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#6b7280",
+				"tablet": "#6b7280",
+				"mobile": "#6b7280"
+			}
+		},
+		"tabActiveColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"headingFontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"headingFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 22,
+				"tablet": 20,
+				"mobile": 20
+			}
+		},
+		"headingFontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "700",
+				"tablet": "700",
+				"mobile": "700"
+			}
+		},
+		"fontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"fontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 15,
+				"tablet": 15,
+				"mobile": 14
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"interactivity": true
+	}
+}

@@ -1,0 +1,434 @@
+/**
+ * Editor chrome for a Column of a Group Layout's Row. Its hover line (solid,
+ * or dashed while it is being styled), its three-dot button and its badges are
+ * the Row's (row/editor.scss): they sit in the Column's grid track, over it.
+ * What is here: the empty Column with its plus, the clip of its rounded
+ * corners, a Column with a height of its own, and its sidebar (Settings →
+ * Mobile Stack, Column Count, Width and Height; Styles → Column Styles).
+ *
+ * The look itself — background, corners, shadow — is inline from edit.js,
+ * because it is attribute-driven.
+ */
+
+$column: ".uplifters-site-builder-blocks-group-layout__column--editor";
+
+#{$column} {
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+/*
+ * The blocks inside start and end flush with the Column, as on the front end
+ * (render.php): only the space between them is theirs.
+ */
+#{$column} > :first-child {
+	margin-top: 0;
+	margin-block-start: 0;
+}
+
+#{$column} > :last-child {
+	margin-bottom: 0;
+	margin-block-end: 0;
+}
+
+#{$column} > figure {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+#{$column} > figure > img {
+	display: block;
+}
+
+/*
+ * "Round the content too": what is inside is clipped to the corners. Of no
+ * weight (:where), so a Row with a height keeps its columns scrolling.
+ */
+:where(#{$column}.has-clip) {
+	overflow: hidden;
+	overflow: clip;
+}
+
+/**
+ * A Column with a height of its own on the device being shown (Settings →
+ * Column Height, the height inline): it keeps that height at the top of its
+ * Row's track instead of stretching to it; text taller than it scrolls inside
+ * it and an image shrinks into it, its caption kept below. render.php does the
+ * same on the front end, per device.
+ */
+#{$column}.has-column-height {
+	align-self: start;
+	min-height: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	scrollbar-width: thin;
+}
+
+#{$column}.has-column-height.is-empty {
+	min-height: 0;
+}
+
+#{$column}.has-column-height > figure {
+	display: flex;
+	flex-direction: column;
+	max-height: 100%;
+	min-height: 0;
+}
+
+#{$column}.has-column-height > figure > a {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+
+#{$column}.has-column-height > figure > img,
+#{$column}.has-column-height > figure > a > img {
+	flex: 0 1 auto;
+	min-height: 0;
+	object-fit: var(--uplifters-site-builder-blocks-image-single-object-fit, cover);
+}
+
+/**
+ * A Column with no block in it yet: a dashed cell with a plus in the middle,
+ * which opens the inserter for it. A block dragged over it lands in it.
+ */
+#{$column}.is-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 96px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 6px;
+	background: #f9f9f9;
+}
+
+#{$column}.is-empty > .block-editor-inserter {
+	margin: 0;
+}
+
+#{$column} .group-layout-column__add.components-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	min-width: 56px;
+	padding: 0;
+	border-radius: 8px;
+	color: #1e1e1e;
+}
+
+#{$column} .group-layout-column__add.components-button:hover {
+	color: var(--wp-admin-theme-color, #3858e9);
+}
+
+#{$column} .group-layout-column__add.components-button svg {
+	width: 44px;
+	height: 44px;
+}
+
+/*
+ * The Column whose Column Styles is on show carries .is-styling-column (from
+ * edit.js): the Row draws its line dashed and its name in its top-right corner
+ * (row/editor.scss), over whatever the Column holds.
+ */
+
+/**
+ * While a Column's Column Styles is on show, a click on a column picks it
+ * (edit.js, useCanvasColumnPicking; the Row carries data-group-layout-picking
+ * meanwhile): the pointer says so. The plus of an empty column keeps its own.
+ */
+[data-group-layout-picking] > #{$column},
+[data-group-layout-picking] > #{$column} *:not(.group-layout-column__add, .group-layout-column__add *) {
+	cursor: pointer;
+}
+
+/*
+ * A Column holding one block: core's hover outline on that block would sit on
+ * the Column's edge, outside the Column's own magenta line, as a second line
+ * for the same box, so it is switched off; a Column with more blocks keeps it,
+ * to tell them apart.
+ */
+.is-outline-mode #{$column} > .block-editor-block-list__block:only-child:not(.remove-outline).is-hovered:not(.is-selected)::after {
+	outline: none;
+	box-shadow: none;
+}
+
+/**
+ * The sidebar: Column Styles. The Row's columns in the order the device shows
+ * them, each drawn with its own look, to go to another one; this column's
+ * name with "copy to all" and "remove"; then its background, corners and
+ * shadow.
+ */
+.group-layout-column-panel__note {
+	margin: 0;
+	font-size: 12px;
+	color: #757575;
+}
+
+.group-layout-column-panel__note--after {
+	margin: 12px 0 0;
+}
+
+/*
+ * Settings → Column Width: the Row's columns as a bar, a segment each, this
+ * column's in the theme colour; then "Width (%)" with its Fit toggle and the
+ * slider. Column Height has the same head line, with Auto.
+ */
+.group-layout-column-panel__bar {
+	display: flex;
+	gap: 2px;
+	margin: 0 0 12px;
+	overflow: hidden;
+	border-radius: 4px;
+	background: #e0e0e0;
+}
+
+.group-layout-column-panel__bar-segment {
+	min-width: 0;
+	padding: 6px 4px;
+	overflow: hidden;
+	background: #949494;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-align: center;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.group-layout-column-panel__bar-segment.is-current {
+	background: var(--wp-admin-theme-color, #3858e9);
+}
+
+.group-layout-column-panel__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 4px;
+}
+
+.group-layout-column-panel__head-name {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.group-layout-column-panel__head .group-layout-column-panel__head-toggle,
+.group-layout-column-panel__head .group-layout-column-panel__head-toggle .components-base-control__field {
+	flex: 0 0 auto;
+	margin: 0;
+}
+
+// An Auto column's slider shows the height it has now, faded: nothing is set
+// yet. Moving it gives the column that height.
+.group-layout-column-panel__height.is-auto .components-range-control__root {
+	opacity: 0.55;
+	transition: opacity 0.1s;
+}
+
+.group-layout-column-panel__height.is-auto:hover .components-range-control__root,
+.group-layout-column-panel__height.is-auto:focus-within .components-range-control__root {
+	opacity: 1;
+}
+
+.group-layout-column-panel__picker {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
+	gap: 6px;
+	margin: 12px 0 8px;
+}
+
+.group-layout-column-panel__picker .group-layout-column-panel__pick.components-button {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 48px;
+	min-width: 0;
+	padding: 6px;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	background: #f6f7f7;
+	box-shadow: none;
+}
+
+.group-layout-column-panel__picker .group-layout-column-panel__pick.components-button:hover {
+	border-color: var(--wp-admin-theme-color, #3858e9);
+}
+
+.group-layout-column-panel__picker .group-layout-column-panel__pick.components-button.is-active {
+	border-color: var(--wp-admin-theme-color, #3858e9);
+	background: #fff;
+	box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #3858e9);
+}
+
+// The column as it looks: its background, corners and shadow, in small.
+.group-layout-column-panel__pick-swatch {
+	position: absolute;
+	inset: 6px;
+	border-radius: 2px;
+	background: #fff;
+}
+
+// No background yet: a light check pattern, the usual sign for "none".
+.group-layout-column-panel__pick-swatch.is-empty {
+	background-color: #fff;
+	background-image:
+		linear-gradient(45deg, #e6e6e6 25%, transparent 25%, transparent 75%, #e6e6e6 75%),
+		linear-gradient(45deg, #e6e6e6 25%, transparent 25%, transparent 75%, #e6e6e6 75%);
+	background-position: 0 0, 4px 4px;
+	background-size: 8px 8px;
+}
+
+.group-layout-column-panel__pick-number {
+	position: relative;
+	min-width: 18px;
+	padding: 1px 5px;
+	border-radius: 9px;
+	background: rgba(30, 30, 30, 0.82);
+	color: #fff;
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	line-height: 16px;
+	text-align: center;
+}
+
+.group-layout-column-panel__pick.is-active .group-layout-column-panel__pick-number {
+	background: var(--wp-admin-theme-color, #3858e9);
+}
+
+.group-layout-column-panel__picked {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin: 12px 0;
+	padding: 0 0 12px;
+	border-bottom: 1px solid #f0f0f0;
+}
+
+.group-layout-column-panel__picker + .group-layout-column-panel__picked {
+	margin-top: 0;
+}
+
+.group-layout-column-panel__picked-name {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: baseline;
+	gap: 6px;
+	min-width: 0;
+	overflow: hidden;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.group-layout-column-panel__picked-type {
+	overflow: hidden;
+	color: #757575;
+	font-size: 12px;
+	font-weight: 400;
+	text-overflow: ellipsis;
+}
+
+.group-layout-column-panel__picked .group-layout-column-panel__picked-action.components-button {
+	flex: 0 0 auto;
+	width: 30px;
+	height: 30px;
+	min-width: 30px;
+	padding: 0;
+}
+
+.group-layout-column-panel__style-group {
+	margin: 0 0 16px;
+	padding: 0 0 16px;
+	border-bottom: 1px solid #f0f0f0;
+}
+
+.group-layout-column-panel__style-group:last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+.group-layout-column-panel__style-label {
+	margin: 0 0 8px;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.group-layout-column-panel__style-group .group-layout-column-panel__clip {
+	margin-top: 12px;
+}
+
+// On tablet and mobile: where an inherited value comes from, or the way back.
+.group-layout-column-panel__inherit-note {
+	margin: 8px 0 0;
+	color: #757575;
+	font-size: 12px;
+	font-style: italic;
+}
+
+.group-layout-column-panel__style-group .group-layout-column-panel__inherit-reset.components-button {
+	height: auto;
+	margin: 8px 0 0;
+	padding: 0;
+	font-size: 12px;
+	gap: 2px;
+}
+
+/*
+ * Shadow: an accordion nested in Column Styles, drawn as a framed box inside
+ * it (as the Row's Stacking and Size draws its nested ones), with range bars only
+ * (Horizontal, Vertical, Blur, Spread), then its color.
+ */
+.components-panel__body.group-layout-column-subpanel {
+	margin: 0;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+}
+
+.components-panel__body.group-layout-column-subpanel.is-opened {
+	padding: 12px;
+}
+
+.components-panel__body.group-layout-column-subpanel > .components-panel__body-title {
+	margin: 0;
+}
+
+.components-panel__body.group-layout-column-subpanel.is-opened > .components-panel__body-title {
+	margin: -12px -12px 12px;
+}
+
+.components-panel__body.group-layout-column-subpanel .components-panel__body-toggle.components-button {
+	padding: 12px 40px 12px 12px;
+	font-size: 12px;
+}
+
+.components-panel__body.group-layout-column-subpanel .components-panel__body-toggle.components-button .components-panel__arrow {
+	right: 12px;
+}
+
+.group-layout-column-panel__shadow-custom {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.group-layout-column-panel__shadow-custom .group-layout-column-panel__style-label {
+	margin: 4px 0 0;
+}
+
+// Under the range bars, "Same as …" / "Back to …" keep to the left, the
+// column's gap standing in for their own margin.
+.group-layout-column-panel__shadow-custom > .group-layout-column-panel__inherit-note,
+.group-layout-column-panel__style-group .group-layout-column-panel__shadow-custom > .group-layout-column-panel__inherit-reset.components-button {
+	align-self: flex-start;
+	margin-top: 0;
+}

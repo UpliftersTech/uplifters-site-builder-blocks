@@ -1,0 +1,61 @@
+// Editor canvas preview only. The site's CSS is generated in render.php,
+// keyed by the attributes; these rules give the preview the same structure,
+// and edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-sale-countdown--editor {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.uplifters-site-builder-blocks-sale-countdown__label {
+		margin: 0;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	.uplifters-site-builder-blocks-sale-countdown__units {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-sale-countdown__unit {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		min-width: 3.4em;
+		margin: 0;
+		padding: 0.5em 0.4em;
+		text-align: center;
+	}
+
+	.uplifters-site-builder-blocks-sale-countdown__number {
+		line-height: 1.1;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.uplifters-site-builder-blocks-sale-countdown__name {
+		margin-top: 2px;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	.uplifters-site-builder-blocks-sale-countdown__text {
+		margin: 0;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.uplifters-site-builder-blocks-sale-countdown__note {
+		margin: 0;
+		color: #9ca3af;
+		font-size: 12px;
+	}
+}

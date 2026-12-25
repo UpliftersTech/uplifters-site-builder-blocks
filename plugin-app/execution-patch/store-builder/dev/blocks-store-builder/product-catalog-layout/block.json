@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/product-catalog-layout",
+	"version": "1.1.0",
+	"title": "Product Catalog Layout",
+	"category": "uplifters-site-builder-blocks-store-shop",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M1 1.5h14v3H1zM1 6h4v8.5H1zM6.5 6H10v3.5H6.5zM11.5 6H15v3.5h-3.5zM6.5 11H10v3.5H6.5zM11.5 11H15v3.5h-3.5z'></path></svg>",
+	"description": "The first layer of the Uplifters Product Catalog template: the page's content width, the space around it and its background. Everything on the page is in the Group Layout inside it.",
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"allowedBlocks": [ "uplifters-site-builder-blocks/group-layout" ],
+	"attributes": {
+		"contentWidth": {
+			"type": "number",
+			"default": 1280
+		},
+		"padding": {
+			"type": "object",
+			"default": {
+				"desktop": 40,
+				"tablet": 32,
+				"mobile": 24
+			}
+		},
+		"sidePadding": {
+			"type": "object",
+			"default": {
+				"desktop": "",
+				"tablet": "",
+				"mobile": ""
+			}
+		},
+		"backgroundColor": {
+			"type": "object",
+			"default": {
+				"desktop": "",
+				"tablet": "",
+				"mobile": ""
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"inserter": false,
+		"reusable": false
+	}
+}

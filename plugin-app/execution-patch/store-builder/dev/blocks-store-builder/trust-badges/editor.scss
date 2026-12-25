@@ -1,0 +1,61 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-trust-badges--editor {
+	display: flex;
+
+	.uplifters-site-builder-blocks-trust-badges__badges,
+	.uplifters-site-builder-blocks-trust-badges__payments {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-trust-badges__badge {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+		line-height: 1.3;
+
+		svg {
+			flex: none;
+			fill: currentcolor;
+		}
+	}
+
+	.uplifters-site-builder-blocks-trust-badges__payments-wrap {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 12px;
+	}
+
+	.uplifters-site-builder-blocks-trust-badges__payments {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.uplifters-site-builder-blocks-trust-badges__payment {
+		display: flex;
+		margin: 0;
+	}
+
+	.uplifters-site-builder-blocks-trust-badges__note {
+		margin: 0;
+		color: #757575;
+		font-size: 13px;
+	}
+}
+
+.uplifters-site-builder-blocks-trust-badges__badge-control {
+	margin-bottom: 14px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.uplifters-site-builder-blocks-trust-badges__badge-move {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}

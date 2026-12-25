@@ -1,0 +1,44 @@
+// Editor canvas preview only. The site's CSS is generated in render.php,
+// keyed by the attributes; these rules give the preview the same structure,
+// and edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-product-badges--editor {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.uplifters-site-builder-blocks-product-badges__list {
+		position: absolute;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.uplifters-site-builder-blocks-product-badges__label {
+		display: inline-flex;
+		align-items: center;
+		line-height: 1.2;
+		white-space: nowrap;
+	}
+
+	// Stands in for the product image the badges sit over on the site.
+	.uplifters-site-builder-blocks-product-badges__stage {
+		position: relative;
+		width: 100%;
+		max-width: 320px;
+		aspect-ratio: 4 / 3;
+		border-radius: 6px;
+		background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+	}
+
+	.uplifters-site-builder-blocks-product-badges__note {
+		margin: 0;
+		color: #9ca3af;
+		font-size: 12px;
+	}
+}

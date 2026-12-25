@@ -1,0 +1,201 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/shop-by-price",
+	"version": "1.1.0",
+	"title": "Shop by Price",
+	"category": "uplifters-site-builder-blocks-store-showcase",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M1 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1zm7 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4'></path><path d='M0 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm3 0a2 2 0 0 1-2 2v4a2 2 0 0 1 2 2h10a2 2 0 0 1 2-2V7a2 2 0 0 1-2-2z'></path></svg>",
+	"description": "Price-range tiles that open the shop filtered to that price.",
+	"keywords": [ "price", "range", "filter" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 900
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		},
+		"ranges": {
+			"type": "array",
+			"default": [
+				{
+					"min": 0,
+					"max": 25,
+					"label": "",
+					"imageId": 0,
+					"imageUrl": "",
+					"color": ""
+				},
+				{
+					"min": 25,
+					"max": 50,
+					"label": "",
+					"imageId": 0,
+					"imageUrl": "",
+					"color": ""
+				},
+				{
+					"min": 50,
+					"max": 100,
+					"label": "",
+					"imageId": 0,
+					"imageUrl": "",
+					"color": ""
+				},
+				{
+					"min": 100,
+					"max": "",
+					"label": "",
+					"imageId": 0,
+					"imageUrl": "",
+					"color": ""
+				}
+			]
+		},
+		"showCounts": {
+			"type": "boolean",
+			"default": false
+		},
+		"linkTarget": {
+			"type": "string",
+			"enum": [ "shop", "category" ],
+			"default": "shop"
+		},
+		"categoryId": {
+			"type": "number",
+			"default": 0
+		},
+		"hoverEffect": {
+			"type": "string",
+			"enum": [ "lift", "zoom", "none" ],
+			"default": "lift"
+		},
+		"columns": {
+			"type": "object",
+			"default": {
+				"desktop": 4,
+				"tablet": 2,
+				"mobile": 2
+			}
+		},
+		"gap": {
+			"type": "object",
+			"default": {
+				"desktop": 16,
+				"tablet": 14,
+				"mobile": 12
+			}
+		},
+		"tileHeight": {
+			"type": "object",
+			"default": {
+				"desktop": 140,
+				"tablet": 120,
+				"mobile": 100
+			}
+		},
+		"tileBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#f3f4f6",
+				"tablet": "#f3f4f6",
+				"mobile": "#f3f4f6"
+			}
+		},
+		"tileBorderColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#e5e7eb",
+				"tablet": "#e5e7eb",
+				"mobile": "#e5e7eb"
+			}
+		},
+		"tileRadius": {
+			"type": "object",
+			"default": {
+				"desktop": 12,
+				"tablet": 12,
+				"mobile": 10
+			}
+		},
+		"labelFontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"labelFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 20,
+				"tablet": 18,
+				"mobile": 16
+			}
+		},
+		"labelFontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "700",
+				"tablet": "700",
+				"mobile": "700"
+			}
+		},
+		"labelColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"imageTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"shadeColor": {
+			"type": "object",
+			"default": {
+				"desktop": "rgba(17,24,39,0.45)",
+				"tablet": "rgba(17,24,39,0.45)",
+				"mobile": "rgba(17,24,39,0.45)"
+			}
+		},
+		"countFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 13,
+				"tablet": 13,
+				"mobile": 12
+			}
+		},
+		"countColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#4b5563",
+				"tablet": "#4b5563",
+				"mobile": "#4b5563"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	}
+}

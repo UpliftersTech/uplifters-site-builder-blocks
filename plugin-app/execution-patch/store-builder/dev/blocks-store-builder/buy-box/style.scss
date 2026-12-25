@@ -1,0 +1,382 @@
+/**
+ * Buy Box structure, for the site and the editor preview alike.
+ *
+ * Unlike most blocks here, the structure lives in this stylesheet rather
+ * than in render.php: one form serves every product type (options as
+ * dropdowns or swatches, a quantity stepper, a grouped list) in three button
+ * sizes, three swatch shapes and three stepper styles, so each is written
+ * once below and switched by the classes render.php puts on the block
+ * (is-type-*, is-size-*, is-shape-*, is-stepper-*) or edit.js puts on the
+ * preview. Every value that comes from a setting is a custom property, set
+ * per device by render.php (keyed by the style attributes) and inline by
+ * edit.js. Without them the defaults below apply.
+ */
+
+$p: '.uplifters-site-builder-blocks-buy-box';
+$v: --uplifters-site-builder-blocks-buy-box;
+
+#{$p} {
+	box-sizing: border-box;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	&.is-size-small {
+		#{$v}-control: 38px;
+		#{$v}-button-padding: 0 16px;
+		#{$v}-button-font: 14px;
+	}
+
+	&.is-size-large {
+		#{$v}-control: 54px;
+		#{$v}-button-padding: 0 32px;
+		#{$v}-button-font: 17px;
+	}
+
+	#{$p}__form {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		margin: 0;
+	}
+
+	#{$p}__options {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 14px;
+	}
+
+	#{$p}__field {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		min-width: 0;
+		max-width: 100%;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	#{$p}__label {
+		padding: 0;
+		color: var(#{$v}-label-color, #111827);
+		font-family: var(#{$v}-label-font, inherit);
+		font-size: var(#{$v}-label-size, 14px);
+		font-weight: var(#{$v}-label-weight, 600);
+		line-height: 1.4;
+	}
+
+	#{$p}__select {
+		min-width: 220px;
+		max-width: 100%;
+		min-height: 42px;
+		padding: 0 36px 0 12px;
+		border: 1px solid #d1d5db;
+		border-radius: 8px;
+		background-color: #fff;
+		color: #111827;
+		font: inherit;
+	}
+
+	// Swatches: a native radio group, each radio inside its swatch's <label>.
+	#{$p}__swatches {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(#{$v}-swatch-gap, 8px);
+	}
+
+	#{$p}__swatch {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: var(#{$v}-swatch-size, 32px);
+		height: var(#{$v}-swatch-size, 32px);
+		margin: 0;
+		padding: 3px;
+		border: 1px solid #d1d5db;
+		border-radius: 50%;
+		background: #fff;
+		color: #111827;
+		line-height: 1;
+		cursor: pointer;
+		transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+
+		&.is-label {
+			padding: 0 12px;
+			border-radius: 999px;
+			font-size: var(#{$v}-swatch-text, 14px);
+			font-weight: var(#{$v}-swatch-weight, 500);
+		}
+
+		&.is-color,
+		&.is-image {
+			width: var(#{$v}-swatch-size, 32px);
+		}
+
+		&:hover,
+		&:has(:checked) {
+			border-color: var(#{$v}-swatch-selected, #111827);
+		}
+
+		&:has(:checked) {
+			box-shadow: 0 0 0 1px var(#{$v}-swatch-selected, #111827);
+		}
+
+		&:has(:focus-visible) {
+			outline: 2px solid var(#{$v}-swatch-selected, #111827);
+			outline-offset: 2px;
+		}
+
+		// An option that makes no variation with the rest of the choice.
+		&.is-unavailable {
+			opacity: 0.35;
+			cursor: not-allowed;
+
+			&:hover {
+				border-color: #d1d5db;
+			}
+		}
+	}
+
+	&.is-shape-rounded #{$p}__swatch {
+		border-radius: 8px;
+	}
+
+	&.is-shape-square #{$p}__swatch {
+		border-radius: 2px;
+	}
+
+	// Visually hidden, still focusable and reachable with the arrow keys.
+	#{$p}__radio {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: 0;
+		padding: 0;
+		overflow: hidden;
+		opacity: 0;
+		clip-path: inset(50%);
+	}
+
+	#{$p}__swatch-color,
+	#{$p}__swatch-image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border-radius: inherit;
+	}
+
+	#{$p}__swatch-image {
+		object-fit: cover;
+	}
+
+	#{$p}__clear {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-size: 13px;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+
+	#{$p}__stock,
+	#{$p}__hint,
+	#{$p}__notice,
+	#{$p}__error {
+		margin: 0;
+		font-size: 14px;
+		line-height: 1.5;
+	}
+
+	#{$p}__stock.is-out-of-stock,
+	#{$p}__error {
+		color: #b91c1c;
+	}
+
+	#{$p}__hint {
+		color: #6b7280;
+		font-size: 13px;
+	}
+
+	#{$p}__notice {
+		color: #15803d;
+	}
+
+	#{$p}__stock[hidden],
+	#{$p}__hint[hidden],
+	#{$p}__notice[hidden],
+	#{$p}__error[hidden],
+	#{$p}__clear[hidden] {
+		display: none;
+	}
+
+	// Quantity and button: Inline, Stacked or Full-width button.
+	#{$p}__actions {
+		display: flex;
+		flex-direction: var(#{$v}-direction, row);
+		flex-wrap: wrap;
+		align-items: var(#{$v}-align, center);
+		gap: 12px;
+	}
+
+	#{$p}__quantity {
+		display: inline-flex;
+		flex: 0 0 auto;
+		align-items: stretch;
+		height: var(#{$v}-control, 46px);
+		border: 1px solid var(#{$v}-stepper-border, #d1d5db);
+		border-radius: 8px;
+		overflow: hidden;
+		background: #fff;
+	}
+
+	&.is-stepper-rounded #{$p}__quantity {
+		border-radius: 999px;
+	}
+
+	&.is-stepper-minimal #{$p}__quantity {
+		gap: 4px;
+		border: 0;
+		background: none;
+		overflow: visible;
+
+		#{$p}__step {
+			border: 1px solid var(#{$v}-stepper-border, #d1d5db);
+			border-radius: 50%;
+		}
+	}
+
+	#{$p}__step {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(#{$v}-control, 46px);
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		cursor: pointer;
+
+		svg {
+			width: 18px;
+			height: 18px;
+			fill: currentcolor;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: -4px;
+		}
+	}
+
+	#{$p}__qty {
+		width: 52px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: center;
+		appearance: textfield;
+
+		&::-webkit-inner-spin-button,
+		&::-webkit-outer-spin-button {
+			margin: 0;
+			appearance: none;
+		}
+	}
+
+	#{$p}__button {
+		display: inline-flex;
+		flex: var(#{$v}-grow, 0) 1 auto;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		min-height: var(#{$v}-control, 46px);
+		margin: 0;
+		padding: var(#{$v}-button-padding, 0 24px);
+		border: 0;
+		border-radius: var(#{$v}-button-radius, 8px);
+		background-color: var(#{$v}-button-bg, #111827);
+		color: var(#{$v}-button-color, #fff);
+		font-size: var(#{$v}-button-font, 15px);
+		font-weight: 600;
+		line-height: 1.2;
+		text-decoration: none;
+		cursor: pointer;
+		transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(#{$v}-button-hover-bg, #374151);
+			color: var(#{$v}-button-hover-color, #fff);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(#{$v}-button-bg, #111827);
+			outline-offset: 2px;
+		}
+
+		&[aria-disabled="true"] {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+
+		&.is-loading {
+			cursor: progress;
+		}
+	}
+
+	// Grouped: one row per child product.
+	#{$p}__group {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	#{$p}__child {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		margin: 0;
+		padding: 12px 0;
+		border-bottom: 1px solid #e5e7eb;
+	}
+
+	#{$p}__child-info {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	#{$p}__child-name {
+		color: inherit;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	#{$p}__child-stock {
+		color: #6b7280;
+		font-size: 13px;
+	}
+
+	#{$p}__child-link {
+		color: inherit;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+}
+

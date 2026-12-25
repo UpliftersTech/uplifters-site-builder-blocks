@@ -1,0 +1,247 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; these rules give the preview the same structure, and
+// edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-order-confirmation--editor {
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	line-height: 1.55;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__notice {
+		margin: 0;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__columns {
+		display: grid;
+		align-items: start;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__column {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__panel {
+		padding: 20px 22px;
+		border: 1px solid;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__panel-title {
+		margin: 0 0 14px;
+		font-size: 1.15em;
+		line-height: 1.3;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__status {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__status-icon {
+		display: flex;
+		flex: 0 0 auto;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		color: #fff;
+
+		svg {
+			width: 22px;
+			height: 22px;
+			fill: currentcolor;
+		}
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__heading {
+		margin: 0;
+		line-height: 1.25;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__overview {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		gap: 14px 20px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		li {
+			margin: 0;
+		}
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__label {
+		display: block;
+		font-size: 0.8em;
+		letter-spacing: 0.05em;
+		opacity: 0.7;
+		text-transform: uppercase;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__value {
+		display: block;
+		font-weight: 600;
+		word-break: break-word;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__steps {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__step {
+		position: relative;
+		display: flex;
+		gap: 12px;
+		margin: 0;
+	}
+
+	&.is-steps-timeline .uplifters-site-builder-blocks-order-confirmation__step:not(:last-child)::after {
+		content: "";
+		position: absolute;
+		top: 32px;
+		bottom: -14px;
+		left: 14px;
+		width: 2px;
+		background: currentcolor;
+		opacity: 0.2;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__step-mark {
+		display: flex;
+		flex: 0 0 auto;
+		align-items: center;
+		justify-content: center;
+		width: 30px;
+		height: 30px;
+		border: 2px solid;
+		border-radius: 50%;
+		font-size: 14px;
+		font-weight: 700;
+
+		svg {
+			width: 16px;
+			height: 16px;
+			fill: currentcolor;
+		}
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__step-title {
+		display: block;
+		font-weight: 700;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__step-text {
+		display: block;
+		font-size: 0.93em;
+		opacity: 0.85;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__track {
+		display: inline-block;
+		margin-top: 14px;
+		font-weight: 600;
+		text-decoration: underline;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__items {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__item {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		margin: 0;
+		padding: 10px 0;
+		border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__item-name {
+		font-weight: 600;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__item-meta {
+		display: block;
+		font-size: 0.88em;
+		opacity: 0.8;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__item-total {
+		flex: 0 0 auto;
+		font-weight: 600;
+		text-align: right;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__totals {
+		width: 100%;
+		margin: 12px 0 0;
+		border-collapse: collapse;
+
+		th,
+		td {
+			padding: 6px 0;
+			border: 0;
+			font-weight: 400;
+			text-align: left;
+		}
+
+		td {
+			text-align: right;
+		}
+
+		tr:last-child th,
+		tr:last-child td {
+			padding-top: 10px;
+			border-top: 1px solid rgba(17, 24, 39, 0.12);
+			font-weight: 700;
+		}
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__addresses {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+		gap: 16px;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__address {
+		margin: 0;
+		font-style: normal;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__support {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-order-confirmation__link {
+		font-weight: 600;
+		text-decoration: underline;
+	}
+}
+
+// Inspector: one box per step.
+.uplifters-site-builder-blocks-order-confirmation__step-edit {
+	margin-bottom: 12px;
+	padding: 12px;
+	border: 1px solid #e5e7eb;
+	border-radius: 4px;
+}

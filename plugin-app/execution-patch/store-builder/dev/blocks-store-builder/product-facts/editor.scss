@@ -1,0 +1,45 @@
+// Editor canvas preview only. The site's CSS is generated in render.php,
+// keyed by the attributes; these rules give the preview the same structure,
+// and edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-product-facts--editor {
+	display: flex;
+	flex-wrap: wrap;
+	box-sizing: border-box;
+	line-height: 1.5;
+
+	.uplifters-site-builder-blocks-product-facts__part {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 6px;
+	}
+
+	.uplifters-site-builder-blocks-product-facts__note {
+		margin: 0;
+		color: #9ca3af;
+		font-size: 12px;
+	}
+}
+
+// Inspector: one row per part.
+.uplifters-site-builder-blocks-product-facts__setting-row {
+	margin-bottom: 12px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.uplifters-site-builder-blocks-product-facts__setting-head {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+
+	> :first-child {
+		flex: 1 1 auto;
+		margin-bottom: 0;
+	}
+
+	.components-base-control__field,
+	.components-toggle-control {
+		margin-bottom: 0;
+	}
+}

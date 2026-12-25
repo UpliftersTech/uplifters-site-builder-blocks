@@ -1,0 +1,112 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/product-review-list",
+	"version": "1.1.0",
+	"title": "Product Review List",
+	"category": "uplifters-site-builder-blocks-store-product",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2.5a2 2 0 0 0-1.6.8L8 14.333 6.1 11.8a2 2 0 0 0-1.6-.8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.5a1 1 0 0 1 .8.4l1.9 2.533a1 1 0 0 0 1.6 0l1.9-2.533a1 1 0 0 1 .8-.4H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z'></path><path d='M7.066 4.76A1.665 1.665 0 0 0 4 5.668a1.667 1.667 0 0 0 2.561 1.406c-.131.389-.375.804-.777 1.22a.417.417 0 1 0 .6.58c1.486-1.54 1.293-3.214.682-4.112zm4 0A1.665 1.665 0 0 0 8 5.668a1.667 1.667 0 0 0 2.561 1.406c-.131.389-.375.804-.777 1.22a.417.417 0 1 0 .6.58c1.486-1.54 1.293-3.214.682-4.112z'></path></svg>",
+	"description": "Styled review list with a rating summary and star breakdown.",
+	"keywords": [ "reviews", "rating", "stars" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 700
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"showSummary": {
+			"type": "boolean",
+			"default": true
+		},
+		"perPage": {
+			"type": "number",
+			"default": 5
+		},
+		"loadMode": {
+			"type": "string",
+			"enum": [ "pagination", "load-more" ],
+			"default": "pagination"
+		},
+		"showVerified": {
+			"type": "boolean",
+			"default": true
+		},
+		"showWriteReview": {
+			"type": "boolean",
+			"default": true
+		},
+		"cardStyle": {
+			"type": "string",
+			"enum": [ "boxed", "divided", "plain" ],
+			"default": "boxed"
+		},
+		"starColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#f59e0b",
+				"tablet": "#f59e0b",
+				"mobile": "#f59e0b"
+			}
+		},
+		"barColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#f59e0b",
+				"tablet": "#f59e0b",
+				"mobile": "#f59e0b"
+			}
+		},
+		"barTrackColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#f3f4f6",
+				"tablet": "#f3f4f6",
+				"mobile": "#f3f4f6"
+			}
+		},
+		"fontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"fontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 15,
+				"tablet": 15,
+				"mobile": 14
+			}
+		},
+		"authorColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"textColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#4b5563",
+				"tablet": "#4b5563",
+				"mobile": "#4b5563"
+			}
+		}
+	},
+	"supports": {
+		"html": false
+	}
+}

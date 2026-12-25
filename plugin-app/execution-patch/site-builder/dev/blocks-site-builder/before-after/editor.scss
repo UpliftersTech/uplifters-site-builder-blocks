@@ -1,0 +1,113 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-before-after--editor {
+	box-sizing: border-box;
+
+	.uplifters-site-builder-blocks-before-after__frame {
+		position: relative;
+		overflow: hidden;
+		background: #e5e7eb;
+		user-select: none;
+		touch-action: none;
+	}
+
+	.uplifters-site-builder-blocks-before-after__after,
+	.uplifters-site-builder-blocks-before-after__before {
+		position: absolute;
+		inset: 0;
+	}
+
+	.uplifters-site-builder-blocks-before-after__image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		margin: 0;
+		object-fit: cover;
+		pointer-events: none;
+	}
+
+	.uplifters-site-builder-blocks-before-after__label {
+		position: absolute;
+		z-index: 2;
+		padding: 5px 10px;
+		border-radius: 999px;
+		font-weight: 600;
+		line-height: 1.2;
+		pointer-events: none;
+
+		&.is-before {
+			top: 12px;
+			left: 12px;
+		}
+
+		&.is-after {
+			top: 12px;
+			right: 12px;
+		}
+	}
+
+	&.is-up .uplifters-site-builder-blocks-before-after__label.is-after {
+		top: auto;
+		right: auto;
+		bottom: 12px;
+		left: 12px;
+	}
+
+	.uplifters-site-builder-blocks-before-after__divider {
+		position: absolute;
+		z-index: 3;
+		pointer-events: none;
+	}
+
+	&.is-side .uplifters-site-builder-blocks-before-after__divider {
+		top: 0;
+		bottom: 0;
+	}
+
+	&.is-up .uplifters-site-builder-blocks-before-after__divider {
+		left: 0;
+		right: 0;
+	}
+
+	.uplifters-site-builder-blocks-before-after__handle {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50%;
+		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+		transform: translate(-50%, -50%);
+
+		svg {
+			width: 55%;
+			height: 55%;
+			fill: currentcolor;
+		}
+	}
+}
+
+// The Photos panel: each photo's thumbnail over its buttons.
+.uplifters-site-builder-blocks-before-after__help {
+	margin: 0 0 12px;
+	color: #50575e;
+	font-size: 12px;
+}
+
+.uplifters-site-builder-blocks-before-after__picker {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 8px;
+
+	img,
+	svg {
+		display: block;
+		width: 100%;
+		height: 120px;
+		object-fit: cover;
+		border-radius: 4px;
+	}
+}

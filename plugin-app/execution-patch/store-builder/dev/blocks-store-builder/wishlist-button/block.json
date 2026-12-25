@@ -1,0 +1,137 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/wishlist-button",
+	"version": "1.1.0",
+	"title": "Wishlist Button",
+	"category": "uplifters-site-builder-blocks-store-product",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314'></path></svg>",
+	"description": "A heart button that saves the product to the shopper's wishlist.",
+	"keywords": [ "wishlist", "favorites", "save", "heart" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 500
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"buttonStyle": {
+			"type": "string",
+			"enum": [ "icon", "icon-text" ],
+			"default": "icon-text"
+		},
+		"addText": {
+			"type": "string",
+			"default": ""
+		},
+		"savedText": {
+			"type": "string",
+			"default": ""
+		},
+		"showConfirmation": {
+			"type": "boolean",
+			"default": true
+		},
+		"alignment": {
+			"type": "object",
+			"default": {
+				"desktop": "left",
+				"tablet": "left",
+				"mobile": "left"
+			}
+		},
+		"iconSize": {
+			"type": "object",
+			"default": {
+				"desktop": 20,
+				"tablet": 20,
+				"mobile": 20
+			}
+		},
+		"iconColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"savedColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#dc2626",
+				"tablet": "#dc2626",
+				"mobile": "#dc2626"
+			}
+		},
+		"textColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"bgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "rgba(0,0,0,0)",
+				"tablet": "rgba(0,0,0,0)",
+				"mobile": "rgba(0,0,0,0)"
+			}
+		},
+		"borderColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#d1d5db",
+				"tablet": "#d1d5db",
+				"mobile": "#d1d5db"
+			}
+		},
+		"radius": {
+			"type": "object",
+			"default": {
+				"desktop": 999,
+				"tablet": 999,
+				"mobile": 999
+			}
+		},
+		"fontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"fontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 15,
+				"tablet": 15,
+				"mobile": 14
+			}
+		},
+		"fontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "600",
+				"tablet": "600",
+				"mobile": "600"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"interactivity": true
+	}
+}

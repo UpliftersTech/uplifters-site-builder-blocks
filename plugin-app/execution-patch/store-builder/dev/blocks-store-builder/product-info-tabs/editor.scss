@@ -1,0 +1,228 @@
+// Editor canvas preview only. The site's CSS is generated in render.php
+// (an accordion of <details>, and .is-tabs once view.js has run); the
+// preview draws the same shapes with buttons, and edit.js sets the
+// attribute-driven values inline.
+.uplifters-site-builder-blocks-product-info-tabs--editor {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.uplifters-site-builder-blocks-product-info-tabs__note {
+		margin: 12px 0 0;
+		color: #9ca3af;
+		font-size: 12px;
+
+		&:first-child {
+			margin-top: 0;
+		}
+	}
+
+	// Accordion.
+	.uplifters-site-builder-blocks-product-info-tabs__group {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.uplifters-site-builder-blocks-product-info-tabs__item {
+		overflow: hidden;
+	}
+
+	.uplifters-site-builder-blocks-product-info-tabs__title {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		width: 100%;
+		margin: 0;
+		padding: 14px 20px;
+		border: 0;
+		background: none;
+		line-height: 1.35;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.uplifters-site-builder-blocks-product-info-tabs__icon {
+		position: relative;
+		display: inline-flex;
+		flex: 0 0 auto;
+		align-items: center;
+		justify-content: center;
+		width: 16px;
+		height: 16px;
+		transition: transform 0.25s ease;
+
+		svg {
+			display: block;
+			width: 14px;
+			height: 14px;
+			fill: currentcolor;
+		}
+	}
+
+	&.is-icon-chevron .is-open .uplifters-site-builder-blocks-product-info-tabs__icon {
+		transform: rotate(180deg);
+	}
+
+	&.is-icon-plus .uplifters-site-builder-blocks-product-info-tabs__icon {
+		&::before,
+		&::after {
+			content: "";
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 14px;
+			height: 2px;
+			margin: -1px 0 0 -7px;
+			border-radius: 1px;
+			background: currentcolor;
+			transition: transform 0.25s ease;
+		}
+
+		&::after {
+			transform: rotate(90deg);
+		}
+	}
+
+	&.is-icon-plus .is-open .uplifters-site-builder-blocks-product-info-tabs__icon::after {
+		transform: rotate(0deg);
+	}
+
+	.uplifters-site-builder-blocks-product-info-tabs__panel {
+		padding: 0 20px 20px;
+		line-height: 1.7;
+		overflow-wrap: break-word;
+
+		> :first-child {
+			margin-top: 0;
+		}
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		th,
+		td {
+			padding: 12px 16px 12px 0;
+			border-bottom: 1px solid #e5e7eb;
+			text-align: left;
+			vertical-align: top;
+		}
+
+		th {
+			width: 30%;
+			font-weight: 600;
+		}
+	}
+
+	// Tabs.
+	&.is-tabs {
+		.uplifters-site-builder-blocks-product-info-tabs__tabs {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: flex-end;
+			gap: 8px;
+		}
+
+		.uplifters-site-builder-blocks-product-info-tabs__tab {
+			position: relative;
+			margin: 0;
+			border: 0;
+			background: none;
+			line-height: 1.35;
+			white-space: nowrap;
+			cursor: pointer;
+		}
+
+		.uplifters-site-builder-blocks-product-info-tabs__panel {
+			padding: 24px 0 0;
+		}
+	}
+
+	&.is-tabs.is-tab-style-underline {
+		.uplifters-site-builder-blocks-product-info-tabs__tabs {
+			gap: 0 28px;
+		}
+
+		.uplifters-site-builder-blocks-product-info-tabs__tab {
+			padding: 14px 2px;
+			border-bottom: 2px solid transparent;
+		}
+	}
+
+	&.is-tabs.is-tab-style-pills .uplifters-site-builder-blocks-product-info-tabs__tab {
+		padding: 10px 20px;
+		border-radius: 999px;
+	}
+
+	&.is-tabs.is-tab-style-boxed {
+		.uplifters-site-builder-blocks-product-info-tabs__tab {
+			padding: 12px 20px;
+			border-style: solid;
+			border-bottom-width: 0;
+
+			&[aria-selected="true"] {
+				z-index: 1;
+			}
+		}
+
+		.uplifters-site-builder-blocks-product-info-tabs__panel {
+			padding: 24px;
+		}
+	}
+
+	.uplifters-site-builder-blocks-product-info-tabs__reviews {
+		display: flex;
+		flex-direction: column;
+		margin: 0 0 16px;
+		padding: 0;
+		list-style: none;
+
+		li {
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+			padding: 12px 0;
+			border-bottom: 1px solid #e5e7eb;
+		}
+	}
+
+	.uplifters-site-builder-blocks-product-info-tabs__stars {
+		color: #f59e0b;
+		letter-spacing: 1px;
+	}
+}
+
+// Inspector: one row per tab in the Tabs setting.
+.uplifters-site-builder-blocks-product-info-tabs__setting-row {
+	margin-bottom: 12px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #e0e0e0;
+
+	&:last-child {
+		border-bottom: 0;
+	}
+}
+
+.uplifters-site-builder-blocks-product-info-tabs__setting-head {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+
+	> :first-child {
+		flex: 1 1 auto;
+		margin-bottom: 0;
+	}
+
+	.components-base-control__field {
+		margin-bottom: 0;
+	}
+}

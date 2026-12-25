@@ -1,0 +1,94 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; these rules give the preview the same structure, and
+// edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-brands-grid--editor {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	&.alignfull {
+		padding-left: var(--wp--style--root--padding-left, 0px);
+		padding-right: var(--wp--style--root--padding-right, 0px);
+	}
+
+	.uplifters-site-builder-blocks-brands-grid__list {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-brands-grid__item {
+		min-width: 0;
+		margin: 0;
+	}
+
+	.uplifters-site-builder-blocks-brands-grid__link {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		height: 100%;
+		border: 1px solid;
+		text-align: center;
+	}
+
+	.uplifters-site-builder-blocks-brands-grid__logo {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+
+		img {
+			display: block;
+			width: auto;
+			max-width: 100%;
+			height: 100%;
+			margin: 0;
+			object-fit: contain;
+		}
+	}
+
+	&.is-grayscale .uplifters-site-builder-blocks-brands-grid__logo img {
+		filter: grayscale(1);
+		opacity: 0.75;
+	}
+
+	.uplifters-site-builder-blocks-brands-grid__fallback {
+		font-weight: 700;
+		line-height: 1.2;
+		word-break: break-word;
+	}
+
+	.uplifters-site-builder-blocks-brands-grid__name {
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	.uplifters-site-builder-blocks-brands-grid__count {
+		font-size: 12px;
+		line-height: 1.3;
+	}
+}
+
+// Inspector: the hand-picked brands.
+.uplifters-site-builder-blocks-brands-grid__term-list {
+	max-height: 220px;
+	overflow-y: auto;
+	padding: 8px;
+	border: 1px solid #e5e7eb;
+	border-radius: 4px;
+
+	.components-base-control,
+	.components-checkbox-control {
+		margin-bottom: 6px;
+	}
+}
+
+.uplifters-site-builder-blocks-brands-grid__term-empty {
+	margin: 0;
+	color: #6b7280;
+}

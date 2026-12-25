@@ -1,0 +1,59 @@
+/**
+ * A page template's frame in the editor (page-frame.js). Its width, the space
+ * around it and its color are inline there; with no space set for the sides,
+ * it has the theme's own, as on the site (page-frame.php).
+ */
+
+$frame: ".uplifters-site-builder-blocks-page-frame";
+
+#{$frame} {
+	box-sizing: border-box;
+	display: flow-root;
+	padding: 0 var(--wp--style--root--padding-right, 20px) 0 var(--wp--style--root--padding-left, 20px);
+
+	> .uplifters-site-builder-blocks-group-layout--editor {
+		max-width: var(--uplifters-site-builder-blocks-page-frame-width);
+		margin-inline: auto;
+	}
+}
+
+// A colored page meets the header and the footer. Both classes, as the theme's
+// space between the parts of a page counts as much as one.
+#{$frame}#{$frame}--colored {
+	margin-block: 0;
+
+	+ * {
+		margin-block-start: 0;
+	}
+}
+
+// The canvas should read like the finished page, so the layout blocks' own
+// working marks stay out of the way here: their dashed outlines go, and the
+// add, move and resize buttons of a Column Layout show only while it is the
+// selected block. Everything stays reachable through the List View and by
+// clicking the layer.
+#{$frame} {
+	> .uplifters-site-builder-blocks-group-layout--editor,
+	.column-layout--editor {
+		min-height: 0;
+		border: 0;
+	}
+
+	.row-layout--editor {
+		border: 0;
+	}
+
+	.column-layout__column-controls,
+	.column-layout__add-column,
+	.column-layout__resize-handle {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.column-layout--editor.is-selected > .column-layout__column-controls,
+	.column-layout--editor.is-selected > .column-layout__add-column,
+	.column-layout--editor.is-selected > .column-layout__resize-handle {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}

@@ -1,0 +1,139 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/opening-hours",
+	"version": "1.1.0",
+	"title": "Opening Hours",
+	"category": "uplifters-site-builder-blocks-business",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z'></path><path d='M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0'></path></svg>",
+	"description": "Your opening hours, day by day, with today marked and whether you are open now, in your site's time zone.",
+	"keywords": [
+		"hours",
+		"opening",
+		"open now",
+		"schedule",
+		"business hours"
+	],
+	"example": {
+		"attributes": {
+			"preview": true
+		},
+		"viewportWidth": 600
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"days": {
+			"type": "array",
+			"default": [
+				{ "open": "09:00", "close": "18:00", "closed": false },
+				{ "open": "09:00", "close": "18:00", "closed": false },
+				{ "open": "09:00", "close": "18:00", "closed": false },
+				{ "open": "09:00", "close": "18:00", "closed": false },
+				{ "open": "09:00", "close": "18:00", "closed": false },
+				{ "open": "10:00", "close": "16:00", "closed": false },
+				{ "open": "10:00", "close": "16:00", "closed": true }
+			]
+		},
+		"groupDays": {
+			"type": "boolean",
+			"default": true
+		},
+		"showStatus": {
+			"type": "boolean",
+			"default": true
+		},
+		"highlightToday": {
+			"type": "boolean",
+			"default": true
+		},
+		"timeFormat": {
+			"type": "string",
+			"default": "site"
+		},
+		"openNowText": {
+			"type": "string",
+			"default": ""
+		},
+		"closedNowText": {
+			"type": "string",
+			"default": ""
+		},
+		"closedText": {
+			"type": "string",
+			"default": ""
+		},
+		"note": {
+			"type": "string",
+			"default": ""
+		},
+		"maxWidth": {
+			"type": "object",
+			"default": { "desktop": 560, "tablet": 560, "mobile": 560 }
+		},
+		"alignment": {
+			"type": "object",
+			"default": { "desktop": "left", "tablet": "left", "mobile": "left" }
+		},
+		"rowPadding": {
+			"type": "object",
+			"default": { "desktop": 10, "tablet": 10, "mobile": 9 }
+		},
+		"radius": {
+			"type": "object",
+			"default": { "desktop": 8, "tablet": 8, "mobile": 8 }
+		},
+		"textColor": {
+			"type": "object",
+			"default": { "desktop": "#111827", "tablet": "#111827", "mobile": "#111827" }
+		},
+		"mutedColor": {
+			"type": "object",
+			"default": { "desktop": "#6b7280", "tablet": "#6b7280", "mobile": "#6b7280" }
+		},
+		"dividerColor": {
+			"type": "object",
+			"default": { "desktop": "#e5e7eb", "tablet": "#e5e7eb", "mobile": "#e5e7eb" }
+		},
+		"todayBgColor": {
+			"type": "object",
+			"default": { "desktop": "#eff6ff", "tablet": "#eff6ff", "mobile": "#eff6ff" }
+		},
+		"todayTextColor": {
+			"type": "object",
+			"default": { "desktop": "#1d4ed8", "tablet": "#1d4ed8", "mobile": "#1d4ed8" }
+		},
+		"openColor": {
+			"type": "object",
+			"default": { "desktop": "#16a34a", "tablet": "#16a34a", "mobile": "#16a34a" }
+		},
+		"closedColor": {
+			"type": "object",
+			"default": { "desktop": "#dc2626", "tablet": "#dc2626", "mobile": "#dc2626" }
+		},
+		"fontFamily": {
+			"type": "object",
+			"default": { "desktop": "inherit", "tablet": "inherit", "mobile": "inherit" }
+		},
+		"fontSize": {
+			"type": "object",
+			"default": { "desktop": 16, "tablet": 16, "mobile": 15 }
+		},
+		"statusFontSize": {
+			"type": "object",
+			"default": { "desktop": 15, "tablet": 15, "mobile": 14 }
+		}
+	},
+	"supports": {
+		"html": false,
+		"interactivity": true
+	}
+}

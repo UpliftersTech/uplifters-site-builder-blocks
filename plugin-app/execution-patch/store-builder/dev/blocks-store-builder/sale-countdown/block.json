@@ -1,0 +1,125 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/sale-countdown",
+	"version": "1.1.0",
+	"title": "Sale Countdown",
+	"category": "uplifters-site-builder-blocks-store-product",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M8.5 5.6a.5.5 0 1 0-1 0v2.9h-3a.5.5 0 0 0 0 1H8a.5.5 0 0 0 .5-.5z'></path><path d='M6.5 1A.5.5 0 0 1 7 .5h2a.5.5 0 0 1 0 1v.57c1.36.196 2.594.78 3.584 1.64l.012-.013.354-.354-.354-.353a.5.5 0 0 1 .707-.708l1.414 1.415a.5.5 0 1 1-.707.707l-.353-.354-.354.354-.013.012A7 7 0 1 1 7 2.071V1.5a.5.5 0 0 1-.5-.5M8 3a6 6 0 1 0 .001 12A6 6 0 0 0 8 3'></path></svg>",
+	"description": "Countdown to the end of a product's scheduled sale.",
+	"keywords": [ "countdown", "sale", "timer" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 400
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"format": {
+			"type": "string",
+			"enum": [ "boxes", "text" ],
+			"default": "boxes"
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"hideBeyondDays": {
+			"type": "number",
+			"default": 0
+		},
+		"boxBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#fef2f2",
+				"tablet": "#fef2f2",
+				"mobile": "#fef2f2"
+			}
+		},
+		"boxRadius": {
+			"type": "object",
+			"default": {
+				"desktop": 8,
+				"tablet": 8,
+				"mobile": 8
+			}
+		},
+		"numberFontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"numberFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 22,
+				"tablet": 20,
+				"mobile": 18
+			}
+		},
+		"numberFontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "700",
+				"tablet": "700",
+				"mobile": "700"
+			}
+		},
+		"labelFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 14,
+				"tablet": 14,
+				"mobile": 13
+			}
+		},
+		"unitFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 11,
+				"tablet": 11,
+				"mobile": 10
+			}
+		},
+		"labelColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#dc2626",
+				"tablet": "#dc2626",
+				"mobile": "#dc2626"
+			}
+		},
+		"numberColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"unitColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#6b7280",
+				"tablet": "#6b7280",
+				"mobile": "#6b7280"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"interactivity": true
+	}
+}

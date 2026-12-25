@@ -1,0 +1,177 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-order-tracking--editor {
+	box-sizing: border-box;
+	border: 1px solid;
+	line-height: 1.55;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__heading {
+		margin: 0 0 8px;
+		line-height: 1.3;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__intro {
+		margin: 0 0 20px;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__message {
+		margin: 0 0 16px;
+		padding: 10px 14px;
+		border-left: 3px solid;
+		border-radius: 6px;
+		font-weight: 500;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__form {
+		display: grid;
+		gap: 14px;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__fields {
+		display: grid;
+		gap: 14px;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__field {
+		display: grid;
+		gap: 6px;
+		margin: 0;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__label {
+		font-weight: 600;
+		font-size: 0.93em;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__input {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 10px 12px;
+		border: 1px solid;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		justify-self: start;
+		min-height: 46px;
+		padding: 0 26px;
+		font-weight: 700;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__result-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		margin: 0 0 6px;
+
+		h3 {
+			margin: 0;
+			font-size: 1.15em;
+			line-height: 1.3;
+		}
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__status {
+		display: inline-flex;
+		align-items: center;
+		padding: 3px 10px;
+		border-radius: 999px;
+		font-size: 0.85em;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__meta {
+		margin: 0 0 18px;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__subheading {
+		margin: 18px 0 8px;
+		font-size: 0.85em;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__items,
+	.uplifters-site-builder-blocks-order-tracking__orders {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		li {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 6px 16px;
+			margin: 0;
+			padding: 12px 0;
+			border-bottom: 1px solid;
+		}
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__item-name,
+	.uplifters-site-builder-blocks-order-tracking__order-link {
+		font-weight: 600;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__item-meta {
+		margin: 4px 0 0;
+		font-size: 0.9em;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__order-info {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px 12px;
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__totals {
+		width: 100%;
+		margin: 12px 0 0;
+		border-collapse: collapse;
+
+		th,
+		td {
+			padding: 6px 0;
+			border: 0;
+			text-align: left;
+			font-weight: 400;
+		}
+
+		td {
+			text-align: right;
+		}
+
+		tr:last-child th,
+		tr:last-child td {
+			padding-top: 10px;
+			border-top: 1px solid;
+			font-weight: 700;
+		}
+	}
+
+	.uplifters-site-builder-blocks-order-tracking__again {
+		display: inline-block;
+		margin: 20px 0 0;
+		font-weight: 600;
+		text-decoration: underline;
+	}
+}
+
+.uplifters-site-builder-blocks-order-tracking__panel-help {
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+}

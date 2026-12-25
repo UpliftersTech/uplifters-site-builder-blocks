@@ -1,0 +1,8 @@
+/**
+ * Single Post Layout, on the site and in the editor: the page starts right under
+ * the header, without the space the theme leaves there. The rest of its CSS comes
+ * from its settings (PageFrame).
+ */
+.uplifters-site-builder-blocks-posts-layout.wp-block-uplifters-site-builder-blocks-posts-layout {
+	margin: 0;
+}

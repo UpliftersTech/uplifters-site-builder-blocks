@@ -1,0 +1,155 @@
+// Editor canvas preview only. The site's CSS is generated in render.php,
+// keyed by the attributes; these rules give the preview the same structure,
+// and edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-related-upsells--editor {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	// Same as render.php: full width keeps the theme's side padding.
+	&.alignfull {
+		padding-left: var(--wp--style--root--padding-left, 0px);
+		padding-right: var(--wp--style--root--padding-right, 0px);
+	}
+
+	.uplifters-site-builder-blocks-related-upsells__heading {
+		margin: 0 0 0.9em;
+		font-weight: 700;
+		line-height: 1.25;
+	}
+
+	.uplifters-site-builder-blocks-related-upsells__editor-note {
+		margin: 0 0 12px;
+		color: #6b7280;
+		font-size: 12px;
+	}
+
+	.uplifters-site-builder-blocks-related-upsells__list {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-related-upsells__item {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border-width: 1px;
+		border-style: solid;
+		overflow: hidden;
+		// Spacing grows with the card, as in render.php.
+		container-type: inline-size;
+	}
+
+	.uplifters-site-builder-blocks-related-upsells__media {
+		position: relative;
+	}
+
+	.uplifters-site-builder-blocks-related-upsells__image {
+		display: block;
+		overflow: hidden;
+		background: #f3f4f6;
+
+		img {
+			display: block;
+			width: 100%;
+			margin: 0;
+			object-fit: cover;
+		}
+	}
+
+	.uplifters-site-builder-blocks-related-upsells__image-placeholder {
+		width: 100%;
+		height: 100%;
+		min-height: 120px;
+		background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 45%, #f5d0fe 100%);
+	}
+
+	.uplifters-site-builder-blocks-related-upsells__badge {
+		z-index: 1;
+		display: inline-block;
+		padding: 4px 10px;
+		border-radius: 4px;
+		font-size: 12px;
+		font-weight: 600;
+		line-height: 1.4;
+		white-space: nowrap;
+	}
+
+	.uplifters-site-builder-blocks-related-upsells__body {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		gap: 8px;
+		gap: clamp(8px, 1.6cqi, 14px);
+		padding: 16px;
+		padding: clamp(16px, 4cqi, 32px);
+	}
+
+	.uplifters-site-builder-blocks-related-upsells__title {
+		margin: 0;
+		font-weight: 600;
+		line-height: 1.35;
+		word-break: break-word;
+	}
+
+	.uplifters-site-builder-blocks-related-upsells__stars {
+		position: relative;
+		display: inline-block;
+		color: #d1d5db;
+		font-size: 14px;
+		letter-spacing: 2px;
+		line-height: 1;
+
+		&::before {
+			content: "\2605\2605\2605\2605\2605";
+		}
+
+		&::after {
+			content: "\2605\2605\2605\2605\2605";
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: var(--uplifters-site-builder-blocks-product-rating, 0%);
+			overflow: hidden;
+			color: var(--uplifters-site-builder-blocks-product-rating-color, #f59e0b);
+			white-space: nowrap;
+		}
+	}
+
+	.uplifters-site-builder-blocks-related-upsells__price {
+		font-weight: 600;
+		line-height: 1.4;
+
+		del {
+			margin-right: 6px;
+			font-weight: 400;
+			opacity: 0.6;
+		}
+
+		ins {
+			text-decoration: none;
+		}
+	}
+
+	.uplifters-site-builder-blocks-related-upsells__actions {
+		margin-top: auto;
+		padding-top: 4px;
+	}
+
+	.uplifters-site-builder-blocks-related-upsells__button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 10px 18px;
+		padding: clamp(10px, 1.6cqi, 16px) clamp(18px, 3.2cqi, 32px);
+		font-weight: 600;
+		line-height: 1.2;
+	}
+}

@@ -1,0 +1,122 @@
+/**
+ * Frontend and editor shared styles for the ScrollToTop block.
+ *
+ * Only structural CSS lives here. All responsive (desktop/tablet/mobile)
+ * values are generated per block instance in render.php and attached with
+ * wp_add_inline_style() through BlocksDynamicStyle, so no raw <style> tag is
+ * printed and each instance keeps its own variant values.
+ */
+
+.uplifters-site-builder-blocks-scroll-to-top-wrapper {
+	--uplifters-site-builder-blocks-scroll-to-top-offset-x: 32px;
+	--uplifters-site-builder-blocks-scroll-to-top-offset-y: 32px;
+
+	position: fixed;
+	z-index: 999;
+	line-height: 0;
+	opacity: 1;
+	transition: opacity 200ms ease;
+}
+
+.uplifters-site-builder-blocks-scroll-to-top-wrapper.is-hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.uplifters-site-builder-blocks-scroll-to-top-wrapper--bottom-right {
+	right: var(--uplifters-site-builder-blocks-scroll-to-top-offset-x);
+	bottom: var(--uplifters-site-builder-blocks-scroll-to-top-offset-y);
+}
+
+.uplifters-site-builder-blocks-scroll-to-top-wrapper--bottom-left {
+	left: var(--uplifters-site-builder-blocks-scroll-to-top-offset-x);
+	bottom: var(--uplifters-site-builder-blocks-scroll-to-top-offset-y);
+}
+
+.uplifters-site-builder-blocks-scroll-to-top-wrapper--top-right {
+	right: var(--uplifters-site-builder-blocks-scroll-to-top-offset-x);
+	top: var(--uplifters-site-builder-blocks-scroll-to-top-offset-y);
+}
+
+.uplifters-site-builder-blocks-scroll-to-top-wrapper--top-left {
+	left: var(--uplifters-site-builder-blocks-scroll-to-top-offset-x);
+	top: var(--uplifters-site-builder-blocks-scroll-to-top-offset-y);
+}
+
+.uplifters-site-builder-blocks-scroll-to-top {
+	--uplifters-site-builder-blocks-scroll-to-top-size: 64px;
+	--uplifters-site-builder-blocks-scroll-to-top-outline-width: 2px;
+	--uplifters-site-builder-blocks-scroll-to-top-outline-color: #111827;
+	--uplifters-site-builder-blocks-scroll-to-top-background-color: #2563eb;
+	--uplifters-site-builder-blocks-scroll-to-top-arrow-color: #fff;
+	--uplifters-site-builder-blocks-scroll-to-top-arrow-size: 22px;
+
+	/**
+	 * Hover values fall back to the resting values, so a variant that was
+	 * never given its own hover color simply keeps the same color.
+	 */
+	--uplifters-site-builder-blocks-scroll-to-top-hover-background-color: var(--uplifters-site-builder-blocks-scroll-to-top-background-color);
+	--uplifters-site-builder-blocks-scroll-to-top-hover-outline-color: var(--uplifters-site-builder-blocks-scroll-to-top-outline-color);
+	--uplifters-site-builder-blocks-scroll-to-top-hover-arrow-color: var(--uplifters-site-builder-blocks-scroll-to-top-arrow-color);
+	--uplifters-site-builder-blocks-scroll-to-top-hover-lift: -6px;
+	--uplifters-site-builder-blocks-scroll-to-top-hover-duration: 220ms;
+
+	position: relative;
+	display: block;
+	box-sizing: border-box;
+	width: var(--uplifters-site-builder-blocks-scroll-to-top-size);
+	height: var(--uplifters-site-builder-blocks-scroll-to-top-size);
+	padding: 0;
+	cursor: pointer;
+	appearance: none;
+	-webkit-appearance: none;
+	background: var(--uplifters-site-builder-blocks-scroll-to-top-background-color);
+	border: var(--uplifters-site-builder-blocks-scroll-to-top-outline-width) solid var(--uplifters-site-builder-blocks-scroll-to-top-outline-color);
+	border-radius: 50%;
+	transform: translateY(0);
+	transition:
+		transform var(--uplifters-site-builder-blocks-scroll-to-top-hover-duration) ease,
+		background-color var(--uplifters-site-builder-blocks-scroll-to-top-hover-duration) ease,
+		border-color var(--uplifters-site-builder-blocks-scroll-to-top-hover-duration) ease;
+}
+
+.uplifters-site-builder-blocks-scroll-to-top:hover,
+.uplifters-site-builder-blocks-scroll-to-top:focus-visible {
+	transform: translateY(var(--uplifters-site-builder-blocks-scroll-to-top-hover-lift));
+	background: var(--uplifters-site-builder-blocks-scroll-to-top-hover-background-color);
+	border-color: var(--uplifters-site-builder-blocks-scroll-to-top-hover-outline-color);
+}
+
+.uplifters-site-builder-blocks-scroll-to-top:active {
+	transform: translateY(0);
+}
+
+.uplifters-site-builder-blocks-scroll-to-top:focus-visible {
+	outline: 2px solid var(--uplifters-site-builder-blocks-scroll-to-top-hover-outline-color);
+	outline-offset: 3px;
+}
+
+.uplifters-site-builder-blocks-scroll-to-top__icon {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--uplifters-site-builder-blocks-scroll-to-top-arrow-color);
+	pointer-events: none;
+	transition: color var(--uplifters-site-builder-blocks-scroll-to-top-hover-duration) ease;
+}
+
+.uplifters-site-builder-blocks-scroll-to-top:hover .uplifters-site-builder-blocks-scroll-to-top__icon,
+.uplifters-site-builder-blocks-scroll-to-top:focus-visible .uplifters-site-builder-blocks-scroll-to-top__icon {
+	color: var(--uplifters-site-builder-blocks-scroll-to-top-hover-arrow-color);
+}
+
+.uplifters-site-builder-blocks-scroll-to-top__icon-svg {
+	display: block;
+	width: var(--uplifters-site-builder-blocks-scroll-to-top-arrow-size);
+	height: var(--uplifters-site-builder-blocks-scroll-to-top-arrow-size);
+	max-width: 100%;
+	max-height: 100%;
+}
+

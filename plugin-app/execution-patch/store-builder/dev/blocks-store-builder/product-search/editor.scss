@@ -1,0 +1,118 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-product-search--editor {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	max-width: 100%;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.uplifters-site-builder-blocks-product-search__toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 40px;
+		min-height: 40px;
+
+		svg {
+			fill: currentcolor;
+		}
+	}
+
+	.uplifters-site-builder-blocks-product-search__form {
+		position: relative;
+		display: flex;
+		max-width: 100%;
+	}
+
+	.uplifters-site-builder-blocks-product-search__input {
+		display: flex;
+		flex: 1 1 auto;
+		align-items: center;
+		min-width: 0;
+		padding: 0 16px;
+		border: 1px solid;
+	}
+
+	.uplifters-site-builder-blocks-product-search__submit {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		margin-left: -1px;
+		padding: 0 16px;
+		font-weight: 600;
+
+		svg {
+			fill: currentcolor;
+		}
+	}
+
+	.uplifters-site-builder-blocks-product-search__results {
+		position: absolute;
+		top: calc(100% + 6px);
+		left: 0;
+		z-index: 20;
+		max-width: calc(100vw - 32px);
+		border-radius: 10px;
+	}
+
+	.uplifters-site-builder-blocks-product-search__list {
+		margin: 0;
+		padding: 6px;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-product-search__option {
+		margin: 0;
+		border-radius: 8px;
+	}
+
+	.uplifters-site-builder-blocks-product-search__option-row {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 8px 10px;
+	}
+
+	.uplifters-site-builder-blocks-product-search__thumb {
+		flex: none;
+		width: 44px;
+		height: 44px;
+		border-radius: 6px;
+		background: rgba(17, 24, 39, 0.08);
+	}
+
+	.uplifters-site-builder-blocks-product-search__option-name {
+		display: block;
+
+		mark {
+			padding: 0;
+			background: none;
+			color: inherit;
+			font-weight: 700;
+		}
+	}
+
+	.uplifters-site-builder-blocks-product-search__option-price {
+		display: block;
+		margin-top: 2px;
+		font-size: 0.9em;
+
+		del {
+			margin-right: 6px;
+			opacity: 0.7;
+		}
+	}
+
+	.uplifters-site-builder-blocks-product-search__all {
+		display: block;
+		padding: 12px 16px;
+		border-top: 1px solid rgba(17, 24, 39, 0.08);
+		font-weight: 600;
+	}
+}

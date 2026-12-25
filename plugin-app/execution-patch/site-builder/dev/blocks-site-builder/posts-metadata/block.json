@@ -1,0 +1,142 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/posts-metadata",
+	"title": "Post Metadata",
+	"category": "uplifters-site-builder-blocks-post",
+	"keywords": ["post", "author", "date", "categories", "meta"],
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 24 24' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path fill='none' d='M0 0h24v24H0z'></path><path d='M19 5v14H5V5zm0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2'></path><path d='M14 17H7v-2h7zm3-4H7v-2h10zm0-4H7V7h10z'></path></svg>",
+	"description": "Display the current post’s author, category, and publication date.",
+	"version": "1.1.0",
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 700
+	},
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"showAuthor": {
+			"type": "object",
+			"default": {
+				"desktop": true,
+				"tablet": true,
+				"mobile": true
+			}
+		},
+		"showCategory": {
+			"type": "object",
+			"default": {
+				"desktop": true,
+				"tablet": true,
+				"mobile": true
+			}
+		},
+		"showDate": {
+			"type": "object",
+			"default": {
+				"desktop": true,
+				"tablet": true,
+				"mobile": true
+			}
+		},
+		"linkAuthor": {
+			"type": "boolean",
+			"default": false
+		},
+		"linkCategory": {
+			"type": "boolean",
+			"default": false
+		},
+		"dateFormat": {
+			"type": "string",
+			"default": "d-m-Y"
+		},
+		"uppercase": {
+			"type": "object",
+			"default": {
+				"desktop": false,
+				"tablet": false,
+				"mobile": false
+			}
+		},
+		"textColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"textOpacity": {
+			"type": "object",
+			"default": {
+				"desktop": 1,
+				"tablet": 1,
+				"mobile": 1
+			}
+		},
+		"fontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "default",
+				"tablet": "default",
+				"mobile": "default"
+			}
+		},
+		"fontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 16,
+				"tablet": 15,
+				"mobile": 14
+			}
+		},
+		"fontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "500",
+				"tablet": "500",
+				"mobile": "500"
+			}
+		},
+		"textAlign": {
+			"type": "object",
+			"default": {
+				"desktop": "left",
+				"tablet": "left",
+				"mobile": "left"
+			}
+		},
+		"metaGap": {
+			"type": "object",
+			"default": {
+				"desktop": 8,
+				"tablet": 7,
+				"mobile": 6
+			}
+		},
+		"postId": {
+			"type": "number"
+		},
+		"postTypeEndpoint": {
+			"type": "string",
+			"default": "posts"
+		}
+	},
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+
+	"supports": {
+		"html": false
+		
+	}
+}

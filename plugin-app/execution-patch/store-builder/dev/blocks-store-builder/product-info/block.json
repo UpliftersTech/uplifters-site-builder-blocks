@@ -1,0 +1,191 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/product-info",
+	"version": "1.1.0",
+	"title": "Product Info",
+	"category": "uplifters-site-builder-blocks-store-product",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M6 4.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-1 0a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0'></path><path d='M2 1h4.586a1 1 0 0 1 .707.293l7 7a1 1 0 0 1 0 1.414l-4.586 4.586a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 1 6.586V2a1 1 0 0 1 1-1m0 5.586 7 7L13.586 9l-7-7H2z'></path></svg>",
+	"description": "Price, rating, short description and SKU for the current product, styled your way.",
+	"keywords": [ "price", "rating", "sku", "summary", "product" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 400
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"parts": {
+			"type": "array",
+			"default": [
+				{
+					"key": "title",
+					"show": true
+				},
+				{
+					"key": "price",
+					"show": true
+				},
+				{
+					"key": "rating",
+					"show": true
+				},
+				{
+					"key": "description",
+					"show": true
+				},
+				{
+					"key": "sku",
+					"show": true
+				},
+				{
+					"key": "stock",
+					"show": true
+				}
+			]
+		},
+		"showSavings": {
+			"type": "boolean",
+			"default": true
+		},
+		"ratingStyle": {
+			"type": "string",
+			"enum": [ "stars", "stars-count", "large" ],
+			"default": "stars-count"
+		},
+		"clampLines": {
+			"type": "number",
+			"default": 0
+		},
+		"priceColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"salePriceColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#dc2626",
+				"tablet": "#dc2626",
+				"mobile": "#dc2626"
+			}
+		},
+		"regularPriceColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#9ca3af",
+				"tablet": "#9ca3af",
+				"mobile": "#9ca3af"
+			}
+		},
+		"savingsBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#fee2e2",
+				"tablet": "#fee2e2",
+				"mobile": "#fee2e2"
+			}
+		},
+		"savingsTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#b91c1c",
+				"tablet": "#b91c1c",
+				"mobile": "#b91c1c"
+			}
+		},
+		"titleColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"titleFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 32,
+				"tablet": 28,
+				"mobile": 24
+			}
+		},
+		"priceFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 24,
+				"tablet": 22,
+				"mobile": 20
+			}
+		},
+		"starColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#f59e0b",
+				"tablet": "#f59e0b",
+				"mobile": "#f59e0b"
+			}
+		},
+		"starSize": {
+			"type": "object",
+			"default": {
+				"desktop": 16,
+				"tablet": 16,
+				"mobile": 16
+			}
+		},
+		"skuStyle": {
+			"type": "string",
+			"enum": [ "plain", "badge" ],
+			"default": "plain"
+		},
+		"skuBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#f3f4f6",
+				"tablet": "#f3f4f6",
+				"mobile": "#f3f4f6"
+			}
+		},
+		"skuTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#4b5563",
+				"tablet": "#4b5563",
+				"mobile": "#4b5563"
+			}
+		},
+		"textColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#4b5563",
+				"tablet": "#4b5563",
+				"mobile": "#4b5563"
+			}
+		},
+		"gap": {
+			"type": "object",
+			"default": {
+				"desktop": 12,
+				"tablet": 12,
+				"mobile": 12
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"interactivity": true
+	}
+}

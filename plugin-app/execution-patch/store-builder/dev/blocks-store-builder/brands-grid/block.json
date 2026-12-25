@@ -1,0 +1,144 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/brands-grid",
+	"version": "1.1.0",
+	"title": "Brands Grid",
+	"category": "uplifters-site-builder-blocks-store-showcase",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M9.669.864 8 0 6.331.864l-1.858.282-.842 1.68-1.337 1.32L2.6 6l-.306 1.854 1.337 1.32.842 1.68 1.858.282L8 12l1.669-.864 1.858-.282.842-1.68 1.337-1.32L13.4 6l.306-1.854-1.337-1.32-.842-1.68zm1.196 1.193.684 1.365 1.086 1.072L12.387 6l.248 1.506-1.086 1.072-.684 1.365-1.51.229L8 10.874l-1.355-.702-1.51-.229-.684-1.365-1.086-1.072L3.614 6l-.25-1.506 1.087-1.072.684-1.365 1.51-.229L8 1.126l1.356.702z'></path><path d='M4 11.794V16l4-1 4 1v-4.206l-2.018.306L8 13.126 6.018 12.1z'></path></svg>",
+	"description": "Grid of brand logos that link to each brand's products.",
+	"keywords": [ "brands", "logos", "grid" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 900
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		},
+		"source": {
+			"type": "string",
+			"enum": [ "all", "with-products", "picked" ],
+			"default": "with-products"
+		},
+		"selectedIds": {
+			"type": "array",
+			"default": []
+		},
+		"orderBy": {
+			"type": "string",
+			"enum": [ "name", "count" ],
+			"default": "name"
+		},
+		"perPage": {
+			"type": "number",
+			"default": 12
+		},
+		"showNames": {
+			"type": "boolean",
+			"default": false
+		},
+		"showCounts": {
+			"type": "boolean",
+			"default": false
+		},
+		"grayscale": {
+			"type": "boolean",
+			"default": false
+		},
+		"columns": {
+			"type": "object",
+			"default": {
+				"desktop": 6,
+				"tablet": 4,
+				"mobile": 3
+			}
+		},
+		"gap": {
+			"type": "object",
+			"default": {
+				"desktop": 16,
+				"tablet": 14,
+				"mobile": 12
+			}
+		},
+		"logoHeight": {
+			"type": "object",
+			"default": {
+				"desktop": 56,
+				"tablet": 48,
+				"mobile": 40
+			}
+		},
+		"cardBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"cardBorderColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#e5e7eb",
+				"tablet": "#e5e7eb",
+				"mobile": "#e5e7eb"
+			}
+		},
+		"cardRadius": {
+			"type": "object",
+			"default": {
+				"desktop": 10,
+				"tablet": 10,
+				"mobile": 8
+			}
+		},
+		"cardPadding": {
+			"type": "object",
+			"default": {
+				"desktop": 20,
+				"tablet": 16,
+				"mobile": 12
+			}
+		},
+		"nameFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 15,
+				"tablet": 14,
+				"mobile": 13
+			}
+		},
+		"nameColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"countColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#6b7280",
+				"tablet": "#6b7280",
+				"mobile": "#6b7280"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	}
+}

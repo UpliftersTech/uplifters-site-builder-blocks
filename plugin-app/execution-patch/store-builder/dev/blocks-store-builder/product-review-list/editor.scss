@@ -1,0 +1,214 @@
+// Editor canvas preview only. The site's CSS is generated in render.php,
+// keyed by the attributes; these rules give the preview the same structure,
+// and edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-product-review-list--editor {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	line-height: 1.6;
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__summary {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 16px 32px;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__average {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__score {
+		margin: 0;
+		font-size: 2.6em;
+		font-weight: 700;
+		line-height: 1;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__based {
+		margin: 0;
+		font-size: 0.9em;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__bars {
+		display: flex;
+		flex: 1 1 240px;
+		flex-direction: column;
+		gap: 6px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__bar-row {
+		display: grid;
+		grid-template-columns: 4.5em 1fr 2.5em;
+		align-items: center;
+		gap: 10px;
+		margin: 0;
+		font-size: 0.9em;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__bar {
+		display: block;
+		height: 8px;
+		overflow: hidden;
+		border-radius: 999px;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__bar-fill {
+		display: block;
+		height: 100%;
+		border-radius: inherit;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__bar-count {
+		text-align: right;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__stars {
+		position: relative;
+		display: inline-block;
+		width: max-content;
+		line-height: 1;
+		letter-spacing: 2px;
+
+		&::before {
+			content: "\2605\2605\2605\2605\2605";
+			opacity: 0.25;
+		}
+
+		&::after {
+			content: "\2605\2605\2605\2605\2605";
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: var(--uplifters-site-builder-blocks-product-rating, 0%);
+			overflow: hidden;
+			white-space: nowrap;
+		}
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__list {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__review {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		margin: 0;
+	}
+
+	&.is-card-boxed {
+		.uplifters-site-builder-blocks-product-review-list__list {
+			gap: 14px;
+		}
+
+		.uplifters-site-builder-blocks-product-review-list__review {
+			padding: 18px 20px;
+			border: 1px solid rgba(17, 24, 39, 0.12);
+			border-radius: 12px;
+		}
+	}
+
+	&.is-card-divided .uplifters-site-builder-blocks-product-review-list__review {
+		padding: 18px 0;
+		border-bottom: 1px solid rgba(17, 24, 39, 0.12);
+
+		&:first-child {
+			border-top: 1px solid rgba(17, 24, 39, 0.12);
+		}
+	}
+
+	&.is-card-plain .uplifters-site-builder-blocks-product-review-list__list {
+		gap: 24px;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 10px;
+		margin: 0;
+		font-size: 0.9em;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__author {
+		font-weight: 600;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__verified {
+		padding: 0.1em 0.5em;
+		border-radius: 999px;
+		background: rgba(22, 163, 74, 0.12);
+		color: #15803d;
+		font-size: 0.85em;
+		font-weight: 600;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__text > :first-child {
+		margin-top: 0;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__text > :last-child {
+		margin-bottom: 0;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__empty {
+		margin: 0;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__more,
+	.uplifters-site-builder-blocks-product-review-list__write {
+		display: inline-flex;
+		align-items: center;
+		align-self: flex-start;
+		padding: 0.6em 1.2em;
+		border: 1px solid currentcolor;
+		border-radius: 6px;
+		font-weight: 600;
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__pages {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		span {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 2.2em;
+			height: 2.2em;
+			padding: 0 0.6em;
+			border: 1px solid rgba(17, 24, 39, 0.2);
+			border-radius: 6px;
+		}
+
+		[aria-current="page"] {
+			border-color: currentcolor;
+			font-weight: 700;
+		}
+	}
+
+	.uplifters-site-builder-blocks-product-review-list__note {
+		margin: 0;
+		color: #9ca3af;
+		font-size: 12px;
+	}
+}

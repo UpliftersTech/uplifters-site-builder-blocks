@@ -1,0 +1,198 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/coupon-banner",
+	"version": "1.1.0",
+	"title": "Coupon Banner",
+	"category": "uplifters-site-builder-blocks-store-promotions",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M6 4.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-1 0a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0'></path><path d='M2 1h4.586a1 1 0 0 1 .707.293l7 7a1 1 0 0 1 0 1.414l-4.586 4.586a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 1 6.586V2a1 1 0 0 1 1-1m0 5.586 7 7L13.586 9l-7-7H2z'></path></svg>",
+	"description": "Shows a coupon code with a one-click copy button.",
+	"keywords": [ "coupon", "discount", "code" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 700
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"couponCode": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"description": {
+			"type": "string",
+			"default": ""
+		},
+		"showDescription": {
+			"type": "boolean",
+			"default": true
+		},
+		"showExpiry": {
+			"type": "boolean",
+			"default": true
+		},
+		"copyText": {
+			"type": "string",
+			"default": ""
+		},
+		"layout": {
+			"type": "string",
+			"enum": [ "ticket", "inline" ],
+			"default": "ticket"
+		},
+		"borderStyle": {
+			"type": "string",
+			"enum": [ "dashed", "solid", "none" ],
+			"default": "dashed"
+		},
+		"buttonStyle": {
+			"type": "string",
+			"enum": [ "filled", "outline" ],
+			"default": "filled"
+		},
+		"textAlign": {
+			"type": "object",
+			"default": {
+				"desktop": "center",
+				"tablet": "center",
+				"mobile": "center"
+			}
+		},
+		"bgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#fff7ed",
+				"tablet": "#fff7ed",
+				"mobile": "#fff7ed"
+			}
+		},
+		"borderColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#fb923c",
+				"tablet": "#fb923c",
+				"mobile": "#fb923c"
+			}
+		},
+		"textColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"mutedColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#6b7280",
+				"tablet": "#6b7280",
+				"mobile": "#6b7280"
+			}
+		},
+		"codeColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#c2410c",
+				"tablet": "#c2410c",
+				"mobile": "#c2410c"
+			}
+		},
+		"codeBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"buttonBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ea580c",
+				"tablet": "#ea580c",
+				"mobile": "#ea580c"
+			}
+		},
+		"buttonTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"radius": {
+			"type": "object",
+			"default": {
+				"desktop": 14,
+				"tablet": 14,
+				"mobile": 12
+			}
+		},
+		"padding": {
+			"type": "object",
+			"default": {
+				"desktop": 28,
+				"tablet": 24,
+				"mobile": 18
+			}
+		},
+		"titleFontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"titleFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 22,
+				"tablet": 20,
+				"mobile": 18
+			}
+		},
+		"titleFontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "700",
+				"tablet": "700",
+				"mobile": "700"
+			}
+		},
+		"textFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 15,
+				"tablet": 15,
+				"mobile": 14
+			}
+		},
+		"codeFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 22,
+				"tablet": 20,
+				"mobile": 18
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"interactivity": true
+	}
+}

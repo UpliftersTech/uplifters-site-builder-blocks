@@ -1,0 +1,15 @@
+/**
+ * Frontend styles for the Post Featured Image block where it prints an image:
+ * in a template or a Query Loop. Its background, corners and shadow come from
+ * render.php.
+ */
+.uplifters-site-builder-blocks-posts-featured-image {
+	margin: 0;
+	overflow: hidden;
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+}

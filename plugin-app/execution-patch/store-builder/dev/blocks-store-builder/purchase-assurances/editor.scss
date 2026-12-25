@@ -1,0 +1,103 @@
+// Editor canvas preview only. The site's CSS is generated in render.php,
+// keyed by the attributes; these rules give the preview the same structure,
+// and edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-purchase-assurances--editor {
+	display: flex;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	&.is-layout-list {
+		flex-direction: column;
+		gap: 8px;
+
+		.uplifters-site-builder-blocks-purchase-assurances__item {
+			padding: 12px 14px;
+		}
+	}
+
+	&.is-layout-row {
+		flex-wrap: wrap;
+		gap: 12px;
+
+		.uplifters-site-builder-blocks-purchase-assurances__item {
+			flex: 1 1 160px;
+			padding: 14px 16px;
+		}
+	}
+
+	&.is-layout-chips {
+		flex-wrap: wrap;
+		gap: 8px;
+
+		.uplifters-site-builder-blocks-purchase-assurances__item {
+			padding: 6px 12px;
+		}
+
+		.uplifters-site-builder-blocks-purchase-assurances__head {
+			gap: 6px;
+		}
+	}
+
+	.uplifters-site-builder-blocks-purchase-assurances__item {
+		min-width: 0;
+		margin: 0;
+		line-height: 1.4;
+	}
+
+	.uplifters-site-builder-blocks-purchase-assurances__head {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.uplifters-site-builder-blocks-purchase-assurances__icon {
+		display: block;
+		flex: 0 0 auto;
+		fill: currentcolor;
+	}
+
+	.uplifters-site-builder-blocks-purchase-assurances__chevron {
+		flex: 0 0 auto;
+		width: 7px;
+		height: 7px;
+		margin-left: auto;
+		border-right: 2px solid currentcolor;
+		border-bottom: 2px solid currentcolor;
+		opacity: 0.5;
+		transform: rotate(45deg);
+	}
+
+	.uplifters-site-builder-blocks-purchase-assurances__detail {
+		margin: 6px 0 0;
+	}
+}
+
+// Inspector: one row per promise.
+.uplifters-site-builder-blocks-purchase-assurances__setting-item {
+	margin-bottom: 12px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #e0e0e0;
+
+	.components-button.is-destructive {
+		margin-top: 4px;
+	}
+}
+
+.uplifters-site-builder-blocks-purchase-assurances__setting-head {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin-bottom: 8px;
+
+	> .components-button.is-link {
+		flex: 1 1 auto;
+		text-align: left;
+		text-decoration: none;
+	}
+}

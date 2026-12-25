@@ -1,0 +1,166 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/cart-drawer",
+	"version": "1.1.0",
+	"title": "Cart Drawer",
+	"category": "uplifters-site-builder-blocks-store-parts",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l.84 4.479 9.144-.459L13.89 4zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2'></path></svg>",
+	"description": "A cart icon with item count and subtotal that opens a cart drawer.",
+	"keywords": [ "cart", "side cart", "mini cart", "basket", "header", "drawer" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 420
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"icon": {
+			"type": "string",
+			"enum": [ "cart", "bag", "basket", "custom" ],
+			"default": "cart"
+		},
+		"customIcon": {
+			"type": "string",
+			"default": ""
+		},
+		"showCount": {
+			"type": "boolean",
+			"default": true
+		},
+		"badgeStyle": {
+			"type": "string",
+			"enum": [ "dot", "number", "pill" ],
+			"default": "number"
+		},
+		"showSubtotal": {
+			"type": "boolean",
+			"default": false
+		},
+		"onClick": {
+			"type": "string",
+			"enum": [ "drawer", "cart" ],
+			"default": "drawer"
+		},
+		"hideCountWhenEmpty": {
+			"type": "boolean",
+			"default": true
+		},
+		"iconSize": {
+			"type": "object",
+			"default": {
+				"desktop": 24,
+				"tablet": 24,
+				"mobile": 24
+			}
+		},
+		"iconColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"badgeBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#dc2626",
+				"tablet": "#dc2626",
+				"mobile": "#dc2626"
+			}
+		},
+		"badgeTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"subtotalColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"subtotalFontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"subtotalFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 14,
+				"tablet": 14,
+				"mobile": 14
+			}
+		},
+		"subtotalFontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "600",
+				"tablet": "600",
+				"mobile": "600"
+			}
+		},
+		"drawerWidth": {
+			"type": "object",
+			"default": {
+				"desktop": 420,
+				"tablet": 420,
+				"mobile": 360
+			}
+		},
+		"drawerBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"drawerTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"buttonBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"buttonTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"interactivity": true
+	}
+}

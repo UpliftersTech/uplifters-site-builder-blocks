@@ -1,0 +1,169 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/mobile-bottom-navigation",
+	"version": "1.1.0",
+	"title": "Mobile Bottom Navigation",
+	"category": "uplifters-site-builder-blocks-store-parts",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M3.5 11a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3.5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm4.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z'></path><path d='M14 1a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zM2 14h12a1 1 0 0 0 1-1V5H1v8a1 1 0 0 0 1 1M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1z'></path></svg>",
+	"description": "App-style navigation bar fixed to the bottom of the screen on phones.",
+	"keywords": [ "mobile", "bottom bar", "navigation" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 420
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				{
+					"type": "home",
+					"label": "",
+					"icon": "",
+					"url": ""
+				},
+				{
+					"type": "shop",
+					"label": "",
+					"icon": "",
+					"url": ""
+				},
+				{
+					"type": "search",
+					"label": "",
+					"icon": "",
+					"url": ""
+				},
+				{
+					"type": "cart",
+					"label": "",
+					"icon": "",
+					"url": ""
+				},
+				{
+					"type": "account",
+					"label": "",
+					"icon": "",
+					"url": ""
+				}
+			]
+		},
+		"showLabels": {
+			"type": "boolean",
+			"default": true
+		},
+		"showOn": {
+			"type": "string",
+			"enum": [ "phone", "phone-tablet" ],
+			"default": "phone"
+		},
+		"height": {
+			"type": "object",
+			"default": {
+				"desktop": 60,
+				"tablet": 60,
+				"mobile": 60
+			}
+		},
+		"bgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"borderColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#e5e7eb",
+				"tablet": "#e5e7eb",
+				"mobile": "#e5e7eb"
+			}
+		},
+		"shadow": {
+			"type": "string",
+			"enum": [ "none", "soft", "strong" ],
+			"default": "soft"
+		},
+		"iconSize": {
+			"type": "object",
+			"default": {
+				"desktop": 22,
+				"tablet": 22,
+				"mobile": 22
+			}
+		},
+		"iconColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#6b7280",
+				"tablet": "#6b7280",
+				"mobile": "#6b7280"
+			}
+		},
+		"labelColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#6b7280",
+				"tablet": "#6b7280",
+				"mobile": "#6b7280"
+			}
+		},
+		"activeColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"badgeBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#dc2626",
+				"tablet": "#dc2626",
+				"mobile": "#dc2626"
+			}
+		},
+		"badgeTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"fontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"fontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 11,
+				"tablet": 11,
+				"mobile": 11
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"interactivity": true
+	}
+}

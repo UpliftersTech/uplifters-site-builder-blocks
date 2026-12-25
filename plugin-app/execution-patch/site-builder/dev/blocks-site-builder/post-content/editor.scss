@@ -1,0 +1,38 @@
+/**
+ * The canvas placeholder of the Post Content block.
+ */
+.uplifters-site-builder-blocks-post-content-placeholder {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	box-sizing: border-box;
+	padding: 24px;
+	border: 1px dashed #8c8f94;
+	border-radius: 8px;
+	color: #50575e;
+	font-size: 14px;
+
+	p {
+		margin: 0;
+	}
+
+	.uplifters-site-builder-blocks-post-content-placeholder-label {
+		color: #1e1e1e;
+		font-weight: 600;
+	}
+
+	.uplifters-site-builder-blocks-post-content-placeholder-link {
+		text-decoration: underline;
+	}
+
+	> span {
+		display: block;
+		height: 10px;
+		border-radius: 5px;
+		background: #e0e0e0;
+	}
+
+	> span:last-child {
+		width: 60%;
+	}
+}

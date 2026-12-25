@@ -1,0 +1,52 @@
+// Editor canvas only. The canvas should read like the finished section, so the
+// layout blocks' own working marks stay out of the way here: their dashed
+// outlines go, and their add, move and resize buttons show only while that
+// layer is the selected block. Everything stays reachable through the List View
+// and by clicking the layer.
+.uplifters-site-builder-blocks-best-sellers-layout--editor {
+	box-sizing: border-box;
+
+	// Same as render.php: full width keeps the theme's side padding.
+	&.alignfull {
+		padding-left: var(--wp--style--root--padding-left, 0px);
+		padding-right: var(--wp--style--root--padding-right, 0px);
+	}
+
+	> .uplifters-site-builder-blocks-group-layout--editor {
+		min-height: 0;
+		border: 0;
+
+		// The header row, as in render.php.
+		> .column-layout--editor {
+			min-height: 0;
+			border: 0;
+			border-bottom: var(--uplifters-site-builder-blocks-heading-line, 1px solid #e5e7eb);
+
+			> .wp-block {
+				align-self: center;
+				padding-bottom: var(--uplifters-site-builder-blocks-heading-line-space, 16px);
+			}
+		}
+	}
+
+	.column-layout__column-controls,
+	.column-layout__add-column,
+	.column-layout__resize-handle {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.column-layout--editor.is-selected > .column-layout__column-controls,
+	.column-layout--editor.is-selected > .column-layout__add-column,
+	.column-layout--editor.is-selected > .column-layout__resize-handle {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	// Row layouts lose their dashed outline here too, like the column layouts
+	// above. (Their move, delete and count controls are in the sidebar and on
+	// hover, so there is nothing else to hide.)
+	.row-layout--editor {
+		border: 0;
+	}
+}

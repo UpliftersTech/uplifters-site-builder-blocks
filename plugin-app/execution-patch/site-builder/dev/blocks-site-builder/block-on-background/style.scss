@@ -1,0 +1,166 @@
+/**
+ * Frontend and editor shared styles for the BlockOnBackground block.
+ *
+ * Height, width and padding are set per device. render.php puts the
+ * desktop values in the plain custom properties (--…-height) and a value of
+ * the tablet or mobile's own in --…-height-tablet / --…-height-mobile; a
+ * device with none of its own takes the next larger device's, through the
+ * var() fallbacks below.
+ *
+ * Background color, gradient and overlay are set per device as well:
+ * render.php sets the plain --…-bg-color, --…-bg-gradient and --…-overlay in a
+ * rule of the block's own, at the same widths as below.
+ *
+ * The editor sets only the plain properties, to the device being previewed,
+ * so the canvas shows that device at any width.
+ *
+ * Without a width of its own, the block is as wide as the page lets it be,
+ * 1200px at most, and at Full width as wide as the page. A width a person set
+ * wins over the page's: the theme's text width, Wide width and Full width, and
+ * the layout around it (has-width, or has-width-tablet and has-width-mobile
+ * where only a smaller device has one). It never grows past the space it
+ * stands in.
+ */
+
+@mixin own-width($width) {
+	max-width: $width !important;
+
+	// Full width: the theme pulls the block past the page's side padding. It
+	// is centered instead as soon as it is narrower than the page. A group
+	// with a padding of its own pulls by that padding, which stays.
+	.has-global-padding:not([style*="padding"]) > &.alignfull {
+		width: auto;
+		margin-right: max(-1 * var(--wp--style--root--padding-right, 0px), (100% - #{$width}) / 2) !important;
+		margin-left: max(-1 * var(--wp--style--root--padding-left, 0px), (100% - #{$width}) / 2) !important;
+	}
+}
+
+.wp-block-uplifters-site-builder-blocks-block-on-background,
+.uplifters-site-builder-blocks-block-on-background {
+	--uplifters-site-builder-blocks-block-on-background-height: 400px;
+	--uplifters-site-builder-blocks-block-on-background-width: 1200px;
+	--uplifters-site-builder-blocks-block-on-background-padding-top: 20px;
+	--uplifters-site-builder-blocks-block-on-background-padding-bottom: 20px;
+	--uplifters-site-builder-blocks-block-on-background-padding-left: 20px;
+	--uplifters-site-builder-blocks-block-on-background-padding-right: 20px;
+	--uplifters-site-builder-blocks-block-on-background-bg-color: transparent;
+	--uplifters-site-builder-blocks-block-on-background-bg-image: none;
+	--uplifters-site-builder-blocks-block-on-background-bg-gradient: none;
+	--uplifters-site-builder-blocks-block-on-background-overlay: rgba(0, 0, 0, 0);
+	--uplifters-site-builder-blocks-block-on-background-radius: 12px;
+
+	// Not inherited from a Block on Background around this one: unset here,
+	// so a device with no value of its own falls back as described above.
+	--uplifters-site-builder-blocks-block-on-background-height-tablet: initial;
+	--uplifters-site-builder-blocks-block-on-background-height-mobile: initial;
+	--uplifters-site-builder-blocks-block-on-background-width-tablet: initial;
+	--uplifters-site-builder-blocks-block-on-background-width-mobile: initial;
+	--uplifters-site-builder-blocks-block-on-background-padding-top-tablet: initial;
+	--uplifters-site-builder-blocks-block-on-background-padding-top-mobile: initial;
+	--uplifters-site-builder-blocks-block-on-background-padding-bottom-tablet: initial;
+	--uplifters-site-builder-blocks-block-on-background-padding-bottom-mobile: initial;
+	--uplifters-site-builder-blocks-block-on-background-padding-left-tablet: initial;
+	--uplifters-site-builder-blocks-block-on-background-padding-left-mobile: initial;
+	--uplifters-site-builder-blocks-block-on-background-padding-right-tablet: initial;
+	--uplifters-site-builder-blocks-block-on-background-padding-right-mobile: initial;
+
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--uplifters-site-builder-blocks-block-on-background-width);
+	margin-right: auto;
+	margin-left: auto;
+	min-height: var(--uplifters-site-builder-blocks-block-on-background-height);
+	padding: var(--uplifters-site-builder-blocks-block-on-background-padding-top)
+		var(--uplifters-site-builder-blocks-block-on-background-padding-right)
+		var(--uplifters-site-builder-blocks-block-on-background-padding-bottom)
+		var(--uplifters-site-builder-blocks-block-on-background-padding-left);
+	overflow: hidden;
+	border-radius: var(--uplifters-site-builder-blocks-block-on-background-radius);
+	background-color: var(--uplifters-site-builder-blocks-block-on-background-bg-color);
+	background-image: var(--uplifters-site-builder-blocks-block-on-background-bg-gradient),
+		var(--uplifters-site-builder-blocks-block-on-background-bg-image);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: cover;
+
+	&.alignfull {
+		width: auto;
+		max-width: none;
+	}
+
+	&.has-width {
+		@include own-width(var(--uplifters-site-builder-blocks-block-on-background-width));
+	}
+
+	@media (max-width: 1024px) {
+		&.has-width,
+		&.has-width-tablet {
+			@include own-width(var(--uplifters-site-builder-blocks-block-on-background-width-tablet, var(--uplifters-site-builder-blocks-block-on-background-width)));
+		}
+
+		max-width: var(
+			--uplifters-site-builder-blocks-block-on-background-width-tablet,
+			var(--uplifters-site-builder-blocks-block-on-background-width)
+		);
+		min-height: var(
+			--uplifters-site-builder-blocks-block-on-background-height-tablet,
+			var(--uplifters-site-builder-blocks-block-on-background-height)
+		);
+		padding:
+			var(--uplifters-site-builder-blocks-block-on-background-padding-top-tablet, var(--uplifters-site-builder-blocks-block-on-background-padding-top))
+			var(--uplifters-site-builder-blocks-block-on-background-padding-right-tablet, var(--uplifters-site-builder-blocks-block-on-background-padding-right))
+			var(--uplifters-site-builder-blocks-block-on-background-padding-bottom-tablet, var(--uplifters-site-builder-blocks-block-on-background-padding-bottom))
+			var(--uplifters-site-builder-blocks-block-on-background-padding-left-tablet, var(--uplifters-site-builder-blocks-block-on-background-padding-left));
+	}
+
+	@media (max-width: 767px) {
+		&.has-width,
+		&.has-width-tablet,
+		&.has-width-mobile {
+			@include own-width(var(--uplifters-site-builder-blocks-block-on-background-width-mobile, var(--uplifters-site-builder-blocks-block-on-background-width-tablet, var(--uplifters-site-builder-blocks-block-on-background-width))));
+		}
+
+		max-width: var(
+			--uplifters-site-builder-blocks-block-on-background-width-mobile,
+			var(
+				--uplifters-site-builder-blocks-block-on-background-width-tablet,
+				var(--uplifters-site-builder-blocks-block-on-background-width)
+			)
+		);
+		min-height: var(
+			--uplifters-site-builder-blocks-block-on-background-height-mobile,
+			var(
+				--uplifters-site-builder-blocks-block-on-background-height-tablet,
+				var(--uplifters-site-builder-blocks-block-on-background-height)
+			)
+		);
+		padding:
+			var(--uplifters-site-builder-blocks-block-on-background-padding-top-mobile, var(--uplifters-site-builder-blocks-block-on-background-padding-top-tablet, var(--uplifters-site-builder-blocks-block-on-background-padding-top)))
+			var(--uplifters-site-builder-blocks-block-on-background-padding-right-mobile, var(--uplifters-site-builder-blocks-block-on-background-padding-right-tablet, var(--uplifters-site-builder-blocks-block-on-background-padding-right)))
+			var(--uplifters-site-builder-blocks-block-on-background-padding-bottom-mobile, var(--uplifters-site-builder-blocks-block-on-background-padding-bottom-tablet, var(--uplifters-site-builder-blocks-block-on-background-padding-bottom)))
+			var(--uplifters-site-builder-blocks-block-on-background-padding-left-mobile, var(--uplifters-site-builder-blocks-block-on-background-padding-left-tablet, var(--uplifters-site-builder-blocks-block-on-background-padding-left)));
+	}
+
+	.uplifters-site-builder-blocks-block-on-background__overlay {
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		pointer-events: none;
+		background-color: var(
+			--uplifters-site-builder-blocks-block-on-background-overlay,
+			rgba(0, 0, 0, 0)
+		);
+	}
+
+	.uplifters-site-builder-blocks-block-on-background__content {
+		position: relative;
+		z-index: 10;
+		width: 100%;
+	}
+}

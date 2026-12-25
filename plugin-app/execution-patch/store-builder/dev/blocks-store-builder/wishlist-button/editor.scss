@@ -1,0 +1,34 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-wishlist-button--editor {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+
+	.uplifters-site-builder-blocks-wishlist-button__toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		box-sizing: border-box;
+		border: 1px solid;
+		line-height: 1.2;
+
+		svg {
+			display: block;
+			flex: none;
+			fill: currentcolor;
+		}
+	}
+
+	.uplifters-site-builder-blocks-wishlist-button__confirm,
+	.uplifters-site-builder-blocks-wishlist-button__notice {
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.4;
+	}
+
+	.uplifters-site-builder-blocks-wishlist-button__notice {
+		color: #6b7280;
+	}
+}

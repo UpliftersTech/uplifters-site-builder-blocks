@@ -1,0 +1,207 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/store-stats",
+	"version": "1.1.0",
+	"title": "Store Stats",
+	"category": "uplifters-site-builder-blocks-store-promotions",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1zm1 12h2V2h-2zm-3 0V7H7v7zm-5 0v-3H2v3z'></path></svg>",
+	"description": "Real numbers about the store, such as orders delivered and average rating.",
+	"keywords": [ "stats", "numbers", "customers", "orders", "trust" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 1000
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"stats": {
+			"type": "array",
+			"default": [
+				{
+					"type": "orders",
+					"show": true,
+					"label": "",
+					"minimum": 0
+				},
+				{
+					"type": "customers",
+					"show": true,
+					"label": "",
+					"minimum": 0
+				},
+				{
+					"type": "rating",
+					"show": true,
+					"label": "",
+					"minimum": 0
+				},
+				{
+					"type": "reviews",
+					"show": false,
+					"label": "",
+					"minimum": 0
+				},
+				{
+					"type": "products",
+					"show": false,
+					"label": "",
+					"minimum": 0
+				},
+				{
+					"type": "years",
+					"show": false,
+					"label": "",
+					"minimum": 0
+				}
+			]
+		},
+		"startDate": {
+			"type": "string",
+			"default": ""
+		},
+		"roundTo": {
+			"type": "string",
+			"enum": [ "none", "10", "100", "1000" ],
+			"default": "100"
+		},
+		"animate": {
+			"type": "boolean",
+			"default": true
+		},
+		"layout": {
+			"type": "string",
+			"enum": [ "row", "grid" ],
+			"default": "row"
+		},
+		"showDividers": {
+			"type": "boolean",
+			"default": true
+		},
+		"columns": {
+			"type": "object",
+			"default": {
+				"desktop": 3,
+				"tablet": 3,
+				"mobile": 1
+			}
+		},
+		"gap": {
+			"type": "object",
+			"default": {
+				"desktop": 32,
+				"tablet": 24,
+				"mobile": 20
+			}
+		},
+		"textAlign": {
+			"type": "object",
+			"default": {
+				"desktop": "center",
+				"tablet": "center",
+				"mobile": "center"
+			}
+		},
+		"bgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "rgba(0,0,0,0)",
+				"tablet": "rgba(0,0,0,0)",
+				"mobile": "rgba(0,0,0,0)"
+			}
+		},
+		"itemBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "rgba(0,0,0,0)",
+				"tablet": "rgba(0,0,0,0)",
+				"mobile": "rgba(0,0,0,0)"
+			}
+		},
+		"dividerColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#e5e7eb",
+				"tablet": "#e5e7eb",
+				"mobile": "#e5e7eb"
+			}
+		},
+		"itemPadding": {
+			"type": "object",
+			"default": {
+				"desktop": 16,
+				"tablet": 14,
+				"mobile": 12
+			}
+		},
+		"itemRadius": {
+			"type": "object",
+			"default": {
+				"desktop": 12,
+				"tablet": 12,
+				"mobile": 12
+			}
+		},
+		"numberFontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"numberFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 44,
+				"tablet": 38,
+				"mobile": 32
+			}
+		},
+		"numberFontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "800",
+				"tablet": "800",
+				"mobile": "800"
+			}
+		},
+		"numberColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"labelFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 15,
+				"tablet": 15,
+				"mobile": 14
+			}
+		},
+		"labelColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#6b7280",
+				"tablet": "#6b7280",
+				"mobile": "#6b7280"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"interactivity": true
+	}
+}

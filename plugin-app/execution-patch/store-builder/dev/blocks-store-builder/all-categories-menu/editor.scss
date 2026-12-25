@@ -1,0 +1,128 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-all-categories-menu--editor {
+	position: relative;
+	display: inline-block;
+	min-height: 44px;
+	line-height: 1.35;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.uplifters-site-builder-blocks-all-categories-menu__button {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+
+		svg {
+			width: 16px;
+			height: 16px;
+			fill: currentcolor;
+		}
+	}
+
+	.uplifters-site-builder-blocks-all-categories-menu__panel {
+		position: absolute;
+		top: calc(100% + 6px);
+		left: 0;
+		z-index: 20;
+		padding: 8px 0;
+		border-radius: 10px;
+	}
+
+	.uplifters-site-builder-blocks-all-categories-menu__list,
+	.uplifters-site-builder-blocks-all-categories-menu__sub {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-all-categories-menu__item {
+		position: relative;
+		margin: 0;
+	}
+
+	.uplifters-site-builder-blocks-all-categories-menu__sub {
+		position: absolute;
+		top: -8px;
+		left: 100%;
+		padding: 8px 0;
+		border-radius: 10px;
+	}
+
+	.uplifters-site-builder-blocks-all-categories-menu__row {
+		display: flex;
+		align-items: center;
+	}
+
+	.uplifters-site-builder-blocks-all-categories-menu__link {
+		display: flex;
+		flex: 1 1 auto;
+		align-items: center;
+		gap: 10px;
+		min-width: 0;
+		padding: 9px 16px;
+
+		img {
+			flex: none;
+			border-radius: 4px;
+			object-fit: cover;
+		}
+	}
+
+	.uplifters-site-builder-blocks-all-categories-menu__thumb {
+		flex: none;
+		border-radius: 4px;
+		background: rgba(17, 24, 39, 0.08);
+	}
+
+	.uplifters-site-builder-blocks-all-categories-menu__name {
+		flex: 1 1 auto;
+	}
+
+	.uplifters-site-builder-blocks-all-categories-menu__count {
+		font-size: 0.85em;
+	}
+
+	.uplifters-site-builder-blocks-all-categories-menu__sub-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		margin-right: 6px;
+
+		svg {
+			width: 12px;
+			height: 12px;
+			fill: currentcolor;
+			transform: rotate(-90deg);
+		}
+	}
+
+	.uplifters-site-builder-blocks-all-categories-menu__note {
+		margin: 0;
+		padding: 8px 16px;
+		color: #757575;
+		font-size: 13px;
+	}
+}
+
+.uplifters-site-builder-blocks-all-categories-menu__exclude {
+	max-height: 280px;
+	margin-bottom: 8px;
+	overflow-y: auto;
+}
+
+.uplifters-site-builder-blocks-all-categories-menu__panel-help {
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+}

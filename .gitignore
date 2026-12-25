@@ -1,4 +1,7 @@
-/node_modules
-/build
-/.perf
+node_modules/
+build/
 *.log
+*.zip
+*.tgz
+.perf/
+.wp-env.override.json

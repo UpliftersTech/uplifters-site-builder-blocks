@@ -1,0 +1,128 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/product-badges",
+	"version": "1.1.0",
+	"title": "Product Badges",
+	"category": "uplifters-site-builder-blocks-store-product",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M3 2v4.586l7 7L14.586 9l-7-7zM2 2a1 1 0 0 1 1-1h4.586a1 1 0 0 1 .707.293l7 7a1 1 0 0 1 0 1.414l-4.586 4.586a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 2 6.586z'></path><path d='M5.5 5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1m0 1a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M1 7.086a1 1 0 0 0 .293.707L8.75 15.25l-.043.043a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 0 7.586V3a1 1 0 0 1 1-1z'></path></svg>",
+	"description": "Sale and New labels on product images.",
+	"keywords": [ "badge", "sale", "label" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 400
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"showSale": {
+			"type": "boolean",
+			"default": true
+		},
+		"saleText": {
+			"type": "string",
+			"default": ""
+		},
+		"showNew": {
+			"type": "boolean",
+			"default": true
+		},
+		"newDays": {
+			"type": "number",
+			"default": 30
+		},
+		"newText": {
+			"type": "string",
+			"default": ""
+		},
+		"position": {
+			"type": "string",
+			"enum": [ "top-left", "top-right", "bottom-left", "bottom-right" ],
+			"default": "top-left"
+		},
+		"shape": {
+			"type": "string",
+			"enum": [ "rounded", "pill", "circle" ],
+			"default": "rounded"
+		},
+		"saleBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#dc2626",
+				"tablet": "#dc2626",
+				"mobile": "#dc2626"
+			}
+		},
+		"saleTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"newBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#2563eb",
+				"tablet": "#2563eb",
+				"mobile": "#2563eb"
+			}
+		},
+		"newTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"fontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"fontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 12,
+				"tablet": 12,
+				"mobile": 11
+			}
+		},
+		"fontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "700",
+				"tablet": "700",
+				"mobile": "700"
+			}
+		},
+		"uppercase": {
+			"type": "boolean",
+			"default": false
+		},
+		"offset": {
+			"type": "object",
+			"default": {
+				"desktop": 12,
+				"tablet": 10,
+				"mobile": 8
+			}
+		}
+	},
+	"supports": {
+		"html": false
+	}
+}

@@ -1,0 +1,134 @@
+// Editor canvas preview only. The site's CSS is generated in render.php,
+// keyed by the attributes; these rules give the preview the same structure,
+// and edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-product-info--editor {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	box-sizing: border-box;
+
+	.uplifters-site-builder-blocks-product-info__price {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 12px;
+		color: var(--uplifters-site-builder-blocks-product-info-price, #111827);
+		font-weight: 700;
+		line-height: 1.2;
+
+		del {
+			color: var(--uplifters-site-builder-blocks-product-info-regular, #9ca3af);
+			font-size: 0.75em;
+			font-weight: 400;
+		}
+
+		ins {
+			text-decoration: none;
+		}
+
+		del ~ ins {
+			margin-left: 6px;
+			color: var(--uplifters-site-builder-blocks-product-info-sale, #dc2626);
+		}
+	}
+
+	.uplifters-site-builder-blocks-product-info__savings {
+		padding: 4px 10px;
+		border-radius: 999px;
+		font-size: 13px;
+		line-height: 1.3;
+	}
+
+	.uplifters-site-builder-blocks-product-info__rating {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.uplifters-site-builder-blocks-product-info__stars {
+		position: relative;
+		display: inline-block;
+		line-height: 1;
+		letter-spacing: 2px;
+
+		&::before {
+			content: "\2605\2605\2605\2605\2605";
+			opacity: 0.25;
+		}
+	}
+
+	.uplifters-site-builder-blocks-product-info__stars-fill {
+		position: absolute;
+		top: 0;
+		left: 0;
+		overflow: hidden;
+		white-space: nowrap;
+
+		&::before {
+			content: "\2605\2605\2605\2605\2605";
+		}
+	}
+
+	.uplifters-site-builder-blocks-product-info__count {
+		font-size: 14px;
+	}
+
+	.uplifters-site-builder-blocks-product-info__description {
+		line-height: 1.6;
+	}
+
+	.uplifters-site-builder-blocks-product-info__description-text > :first-child {
+		margin-top: 0;
+	}
+
+	.uplifters-site-builder-blocks-product-info__description-text > :last-child {
+		margin-bottom: 0;
+	}
+
+	.uplifters-site-builder-blocks-product-info__more {
+		display: inline-block;
+		margin-top: 6px;
+		font-weight: 600;
+		text-decoration: underline;
+	}
+
+	.uplifters-site-builder-blocks-product-info__sku,
+	.uplifters-site-builder-blocks-product-info__stock {
+		margin: 0;
+		font-size: 14px;
+	}
+
+	.uplifters-site-builder-blocks-product-info__sku.is-badge {
+		padding: 3px 10px;
+		border-radius: 6px;
+		font-size: 12px;
+	}
+
+	.uplifters-site-builder-blocks-product-info__stock.is-out-of-stock {
+		color: #b91c1c;
+	}
+
+	.uplifters-site-builder-blocks-product-info__note {
+		margin: 0;
+		color: #9ca3af;
+		font-size: 12px;
+	}
+}
+
+// Inspector: one row per part.
+.uplifters-site-builder-blocks-product-info__setting-row {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin-bottom: 8px;
+
+	> :first-child {
+		flex: 1 1 auto;
+		margin-bottom: 0;
+	}
+
+	.components-base-control__field,
+	.components-toggle-control {
+		margin-bottom: 0;
+	}
+}

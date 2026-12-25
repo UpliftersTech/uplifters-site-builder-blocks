@@ -1,0 +1,203 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/navigation-menu",
+	"version": "1.1.0",
+	"title": "Navigation Menu",
+	"category": "uplifters-site-builder-blocks-header-footer",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M0 1.5A1.5 1.5 0 0 1 1.5 0h13A1.5 1.5 0 0 1 16 1.5v2A1.5 1.5 0 0 1 14.5 5h-13A1.5 1.5 0 0 1 0 3.5zM1.5 1a.5.5 0 0 0-.5.5v2a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 0-.5-.5z'></path><path d='M2 2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5m10.823.323-.396-.396A.25.25 0 0 1 12.604 2h.792a.25.25 0 0 1 .177.427l-.396.396a.25.25 0 0 1-.354 0M0 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm1 3v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2zm14-1V8a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v2zM2 8.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0 4a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5'></path></svg>",
+	"description": "Navigation menu with dropdown submenus, item badges and full keyboard support.",
+	"keywords": [ "menu", "navigation", "header" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 900
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"source": {
+			"type": "string",
+			"enum": [ "navigation", "location" ],
+			"default": "navigation"
+		},
+		"navigationId": {
+			"type": "number",
+			"default": 0
+		},
+		"location": {
+			"type": "string",
+			"default": ""
+		},
+		"openOn": {
+			"type": "string",
+			"enum": [ "hover", "click" ],
+			"default": "hover"
+		},
+		"mobileBreakpoint": {
+			"type": "number",
+			"default": 1024
+		},
+		"mobileBehavior": {
+			"type": "string",
+			"enum": [ "offcanvas", "collapse" ],
+			"default": "offcanvas"
+		},
+		"showBadges": {
+			"type": "boolean",
+			"default": true
+		},
+		"alignment": {
+			"type": "object",
+			"default": {
+				"desktop": "left",
+				"tablet": "left",
+				"mobile": "left"
+			}
+		},
+		"itemGap": {
+			"type": "object",
+			"default": {
+				"desktop": 28,
+				"tablet": 24,
+				"mobile": 20
+			}
+		},
+		"itemPaddingY": {
+			"type": "object",
+			"default": {
+				"desktop": 10,
+				"tablet": 10,
+				"mobile": 10
+			}
+		},
+		"linkColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"hoverColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#2563eb",
+				"tablet": "#2563eb",
+				"mobile": "#2563eb"
+			}
+		},
+		"activeColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#2563eb",
+				"tablet": "#2563eb",
+				"mobile": "#2563eb"
+			}
+		},
+		"dropdownBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"dropdownLinkColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#374151",
+				"tablet": "#374151",
+				"mobile": "#374151"
+			}
+		},
+		"dropdownWidth": {
+			"type": "object",
+			"default": {
+				"desktop": 220,
+				"tablet": 220,
+				"mobile": 220
+			}
+		},
+		"dropdownRadius": {
+			"type": "object",
+			"default": {
+				"desktop": 10,
+				"tablet": 10,
+				"mobile": 10
+			}
+		},
+		"dropdownShadow": {
+			"type": "string",
+			"enum": [ "none", "soft", "strong" ],
+			"default": "soft"
+		},
+		"badgeNewBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#2563eb",
+				"tablet": "#2563eb",
+				"mobile": "#2563eb"
+			}
+		},
+		"badgeSaleBgColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#dc2626",
+				"tablet": "#dc2626",
+				"mobile": "#dc2626"
+			}
+		},
+		"badgeTextColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#ffffff",
+				"tablet": "#ffffff",
+				"mobile": "#ffffff"
+			}
+		},
+		"toggleColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		},
+		"fontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"fontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 15,
+				"tablet": 15,
+				"mobile": 15
+			}
+		},
+		"fontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "500",
+				"tablet": "500",
+				"mobile": "500"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"interactivity": true
+	}
+}

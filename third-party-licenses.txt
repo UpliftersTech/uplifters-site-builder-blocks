@@ -1,10 +1,11 @@
-Uplifters Website Builder Third-Party Software and Asset Notices
-================================================
+Uplifters Site & Store Builder Third-Party Software and Asset Notices
+=====================================================================
 
 This file covers the direct packages, development tools, fonts, and icon
-families identified in the Uplifters Website Builder 1.0.3 source tree. Uplifters Website Builder itself is
-Copyright (C) 2026 Uplifters LLC and is licensed under GNU GPL version 2
-or, at your option, any later version. See license.txt.
+families identified in the Uplifters Site & Store Builder 1.1.0 source tree.
+Uplifters Site & Store Builder itself is Copyright (C) 2026 Uplifters LLC and
+is licensed under GNU GPL version 2 or, at your option, any later version.
+See license.txt.
 
 Package versions below are the ranges declared in package.json. Build-time
 tools are not intended to be included in the published plugin archive.
@@ -15,7 +16,8 @@ tools are not intended to be included in the published plugin archive.
 
 Motion (motion)
 Declared version: ^13.1.1
-Usage: Animation and reduced-motion behavior in the Uplifters Website Builder admin dashboard and block-inserter previews.
+Usage: Animation in the Uplifters Site & Store Builder admin dashboard, through
+Motion for React (motion/react). The block-inserter previews do not use it.
 Copyright: Copyright (c) 2024 Motion B.V.
 License: MIT
 Source: https://github.com/motiondivision/motion
@@ -32,7 +34,7 @@ Source: https://github.com/react-icons/react-icons
 License: https://github.com/react-icons/react-icons/blob/master/LICENSE
 
 React Icons notes that each included icon project retains its own license.
-The icon families used by Uplifters Website Builder are listed in section 4.
+The icon families used by Uplifters Site & Store Builder are listed in section 4.
 
 WordPress Icons (@wordpress/icons)
 Declared version: ^15.5.0
@@ -118,7 +120,7 @@ and at https://www.gnu.org/licenses/old-licenses/gpl-2.0.html.
 
 Gravitas One
 Files:
-  assets/fonts-lib/gravitas-one-lib/gravitas-one-regular.ttf
+  plugin-app/src-pivot/editor-panel/inspector-panel/assets-vendor/fonts-lib/gravitas-one/gravitas-one-regular.ttf
 Copyright: Copyright (c) 2011, Sorkin Type Co (www.sorkintype.com)
 Designer: Riccardo De Franceschi
 Reserved Font Name: Gravitas
@@ -127,14 +129,40 @@ Source: https://github.com/google/fonts/tree/main/ofl/gravitasone
 
 Oswald
 Files:
-  assets/fonts-lib/oswald-lib/oswald-regular.ttf
-  assets/fonts-lib/oswald-lib/oswald-bold.ttf
+  plugin-app/src-pivot/editor-panel/inspector-panel/assets-vendor/fonts-lib/oswald/oswald-regular.ttf
+  plugin-app/src-pivot/editor-panel/inspector-panel/assets-vendor/fonts-lib/oswald/oswald-bold.ttf
 Copyright: Copyright 2016 The Oswald Project Authors
 Source project: https://github.com/googlefonts/OswaldFont
 License: SIL Open Font License 1.1
 Source: https://github.com/google/fonts/tree/main/ofl/oswald
 
-The SIL Open Font License 1.1 text appears in section 8.
+Manrope
+Files:
+  plugin-app/src-pivot/editor-panel/inspector-panel/assets-vendor/fonts-lib/manrope/manrope-variable.woff2
+Copyright: Copyright 2019 The Manrope Project Authors (https://github.com/sharanda/manrope)
+Designer: Mikhail Sharanda
+License: SIL Open Font License 1.1
+Source: https://github.com/google/fonts/tree/main/ofl/manrope
+
+Platypi
+Files:
+  plugin-app/src-pivot/editor-panel/inspector-panel/assets-vendor/fonts-lib/platypi/platypi-variable.woff2
+Copyright: Copyright 2024 The Platypi Project Authors (https://github.com/d-sargent/platypi)
+Designer: David Sargent
+License: SIL Open Font License 1.1
+Source: https://github.com/google/fonts/tree/main/ofl/platypi
+
+Roboto Slab
+Files:
+  plugin-app/src-pivot/editor-panel/inspector-panel/assets-vendor/fonts-lib/roboto-slab/roboto-slab-variable.woff2
+Copyright: Copyright 2018 The Roboto Slab Project Authors (https://github.com/googlefonts/robotoslab)
+Designer: Google
+License: Apache License 2.0
+Source: https://github.com/google/fonts/tree/main/apache/robotoslab
+License text: https://www.apache.org/licenses/LICENSE-2.0
+
+The SIL Open Font License 1.1 text appears in section 8. The Apache License
+2.0 is referenced in section 7.
 
 
 4. Icons used through React Icons
@@ -153,9 +181,17 @@ Bootstrap Icons (react-icons/bs)
 License: MIT
 Project: https://github.com/twbs/icons
 Icons: Bs123, BsArrowsVertical, BsCardChecklist, BsCardHeading, BsCardText,
-BsCaretRightSquare, BsChatText, BsFileEarmarkImage, BsFileRichtext, BsFront,
-BsGeoAlt, BsGlobe, BsGrid, BsImages, BsLayoutSplit, BsNewspaper, BsPeople,
-BsPersonVcard, BsPlay, BsShare, BsViewStacked.
+BsCaretRightSquare, BsCart3, BsChatText, BsCollection, BsFileEarmarkImage,
+BsFileRichtext, BsFront, BsGeoAlt, BsGlobe, BsGrid, BsGrid3X2Gap, BsImages,
+BsLayoutSplit, BsNewspaper, BsPeople, BsPersonVcard, BsPlay, BsShare, BsTag,
+BsViewStacked; BsCash, as inline SVG in Purchase Assurances; and, in Store
+Builder's header, footer and store message blocks, BsArrowCounterclockwise, BsArrowReturnLeft, BsAward, BsChatDots,
+BsChatSquareText, BsCheckCircleFill, BsClock, BsColumnsGap, BsEnvelope,
+BsEnvelopePaper, BsExclamationCircleFill, BsHeadset, BsHeart, BsHouse,
+BsInfoCircleFill, BsLayoutSidebar, BsLayoutTextWindowReverse,
+BsLayoutThreeColumns, BsList, BsListNested, BsLock, BsMenuButtonWide,
+BsPatchCheck, BsPersonCircle, BsSearch, BsShieldCheck, BsShieldLock, BsShop,
+BsTelephone, BsTruck, BsWindowDock, BsWindowStack, BsX, BsXLg.
 
 Font Awesome 5 Free (react-icons/fa)
 Icon license: Creative Commons Attribution 4.0 International (CC BY 4.0)
@@ -175,7 +211,8 @@ this family for the Post Featured Image block.
 Material Design Icons (react-icons/md)
 License: Apache License 2.0
 Project: https://github.com/google/material-design-icons
-Icons: MdOpenInNew, MdOutlineArticle, MdTitle.
+Icons: MdOpenInNew, MdOutlineArticle, MdTitle; and, as inline SVG in Chat
+Buttons, MdPhone, MdSms, MdEmail, MdChat and MdClose.
 
 Remix Icon (react-icons/ri)
 License represented by React Icons 5.7.0: Apache License 2.0
@@ -194,7 +231,15 @@ TfiLayoutTabWindow.
 Simple Icons (react-icons/si)
 License: CC0 1.0 Universal
 Project: https://github.com/simple-icons/simple-icons
-Icons: SiGithub, SiMoleculer, SiTiktok, SiWhatsapp.
+Icons: SiGithub, SiMoleculer, SiTiktok, SiWhatsapp (also, as inline SVG,
+in the Chat Buttons, Order on WhatsApp and Order Confirmation blocks and the
+product cards' WhatsApp button, unaltered); as inline SVG in Chat Buttons,
+unaltered, SiMessenger, SiInstagram, SiTelegram, SiViber, SiLine and
+SiKakaotalk; and, as inline SVG in
+the Trust Badges block's payment icons, SiVisa, SiMastercard,
+SiAmericanexpress, SiDiscover, SiPaypal, SiApplepay, SiGooglepay, SiKlarna,
+SiStripe, SiJcb, SiDinersclub, SiAfterpay, SiSamsungpay, SiAlipay, SiVenmo,
+SiCashapp.
 Simple Icons contains brand glyphs. Brand names and logos remain trademarks of
 their respective owners; inclusion does not imply endorsement.
 
@@ -217,38 +262,40 @@ https://github.com/react-icons/react-icons#icons
 ------------------------------
 
 WordPress Dashicons
-Usage: Uplifters Website Builder dashboard navigation, status, device, search, media, and action
-icons, plus a handful of block-editor toolbar and inspector controls (passed
-as string `icon` props to `@wordpress/components` Button/ToolbarButton/Icon,
-which render them as Dashicons). Names used include admin-home,
-screenoptions, admin-generic, edit-page, arrow-right-alt2, desktop, tablet,
-smartphone, menu-alt3, search, arrow-up-alt2, wordpress, format-image,
+Usage: Uplifters Site & Store Builder dashboard navigation, status, device,
+search, media, and action icons, plus a handful of block-editor toolbar and
+inspector controls (passed as string `icon` props to `@wordpress/components`
+Button/ToolbarButton/Icon, which render them as Dashicons). Names used include
+admin-home, screenoptions, admin-generic, edit-page, arrow-right-alt2, desktop,
+tablet, smartphone, menu-alt3, search, arrow-up-alt2, wordpress, format-image,
 no-alt, saved, plus, undo, and video-alt3.
 Copyright: WordPress Contributors
 License: GNU GPL version 2 or later
 Source: https://developer.wordpress.org/resource/dashicons/
 
 Frontend social icons
-The Social Icons and Social Share blocks contain inline SVG path data for
-Google, Facebook, Instagram, LinkedIn, YouTube, Pinterest, X/Twitter, GitHub,
-WhatsApp, TikTok, Reddit, email, and link symbols. The brand paths correspond
-to the Font Awesome and Simple Icons families already attributed above. Brand
-names and logos remain the property of their respective owners.
+The Social Icons, Social Share Buttons, Chat Buttons and Order on WhatsApp
+blocks (and the product cards' WhatsApp button) contain inline SVG path data
+for Google, Facebook, Instagram, LinkedIn, YouTube, Pinterest, X/Twitter,
+GitHub, WhatsApp, Messenger, Telegram, Viber, LINE, KakaoTalk, TikTok, Reddit,
+phone, SMS, email, and link symbols. The brand paths correspond to the Font
+Awesome and Simple Icons families already attributed above. Brand names and
+logos remain the property of their respective owners.
 
 Generic inline interface SVGs
-Uplifters Website Builder also contains inline SVG markup for search, close, navigation arrows,
-accordion controls, media placeholders, post metadata, slide controls, logo
-placeholders, and shape dividers. These are part of the Uplifters Website Builder source except
-where they reproduce an icon family identified above, in which case the
-upstream notice above applies.
+Uplifters Site & Store Builder also contains inline SVG markup for search,
+close, navigation arrows, accordion controls, media placeholders, post
+metadata, slide controls, logo placeholders, and shape dividers. These are part
+of the Uplifters Site & Store Builder source except where they reproduce an
+icon family identified above, in which case the upstream notice above applies.
 
-Uplifters Website Builder brand artwork
-The Uplifters Website Builder admin-sidebar, dashboard, editor-topbar, plugin-page, and
-block-category brand icons are original Uplifters Website Builder assets and are covered by the
-plugin's GNU GPL version 2 or later license. The mark was redrawn in 1.0.3.
+Uplifters Site & Store Builder brand artwork
+The Uplifters Site & Store Builder admin-sidebar, dashboard, editor-topbar,
+plugin-page, and block-category brand icons are original assets of
+Uplifters Site & Store Builder and are covered by the plugin's GNU GPL version
+2 or later license. The mark was redrawn in 1.0.3.
 The dashboard, editor-topbar, and block-category copies animate the rising
-arrow with plugin-authored CSS keyframes, which are skipped under
-prefers-reduced-motion; the admin-sidebar copy is a single flat path with no
+arrow with plugin-authored CSS keyframes; the admin-sidebar copy is a single flat path with no
 gradient or animation, so WordPress core can recolour it for the admin colour
 scheme. No third-party artwork or animation library is involved.
 

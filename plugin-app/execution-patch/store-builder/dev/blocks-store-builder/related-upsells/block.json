@@ -1,0 +1,105 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/block.json",
+	"apiVersion": 3,
+	"name": "uplifters-site-builder-blocks/related-upsells",
+	"version": "1.1.0",
+	"title": "Related & Upsells",
+	"category": "uplifters-site-builder-blocks-store-product",
+	"icon": "<svg stroke='#D100D1' fill='#D100D1' stroke-width='0' viewBox='0 0 16 16' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M2.5 3.5a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1zm2-2a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1zM0 13a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 16 13V6a1.5 1.5 0 0 0-1.5-1.5h-13A1.5 1.5 0 0 0 0 6zm1.5.5A.5.5 0 0 1 1 13V6a.5.5 0 0 1 .5-.5h13a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-.5.5z'></path></svg>",
+	"description": "Upsell and related products under the product, in a grid.",
+	"keywords": [ "related", "upsells", "recommendations" ],
+	"example": {
+		"attributes": { "preview": true },
+		"viewportWidth": 800
+	},
+	"textdomain": "uplifters-site-builder-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"attributes": {
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"source": {
+			"type": "string",
+			"enum": [ "upsells-related", "upsells", "related" ],
+			"default": "upsells-related"
+		},
+		"perPage": {
+			"type": "number",
+			"default": 4
+		},
+		"columns": {
+			"type": "object",
+			"default": {
+				"desktop": 4,
+				"tablet": 3,
+				"mobile": 2
+			}
+		},
+		"hideOutOfStock": {
+			"type": "boolean",
+			"default": false
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"showWhatsApp": {
+			"type": "boolean",
+			"default": false
+		},
+		"cardStyle": {
+			"type": "string",
+			"enum": [ "classic", "minimal", "boxed" ],
+			"default": "classic"
+		},
+		"gap": {
+			"type": "object",
+			"default": {
+				"desktop": 24,
+				"tablet": 20,
+				"mobile": 12
+			}
+		},
+		"headingFontFamily": {
+			"type": "object",
+			"default": {
+				"desktop": "inherit",
+				"tablet": "inherit",
+				"mobile": "inherit"
+			}
+		},
+		"headingFontSize": {
+			"type": "object",
+			"default": {
+				"desktop": 24,
+				"tablet": 22,
+				"mobile": 20
+			}
+		},
+		"headingFontWeight": {
+			"type": "object",
+			"default": {
+				"desktop": "700",
+				"tablet": "700",
+				"mobile": "700"
+			}
+		},
+		"headingColor": {
+			"type": "object",
+			"default": {
+				"desktop": "#111827",
+				"tablet": "#111827",
+				"mobile": "#111827"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	}
+}

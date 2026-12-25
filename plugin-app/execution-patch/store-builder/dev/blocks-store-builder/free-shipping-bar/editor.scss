@@ -1,0 +1,47 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-free-shipping-bar--editor {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	border: 1px solid;
+	box-sizing: border-box;
+
+	.uplifters-site-builder-blocks-free-shipping-bar__line {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.uplifters-site-builder-blocks-free-shipping-bar__icon {
+		flex: none;
+		display: block;
+		fill: currentcolor;
+	}
+
+	.uplifters-site-builder-blocks-free-shipping-bar__text {
+		margin: 0;
+		line-height: 1.45;
+
+		strong {
+			font-weight: 700;
+		}
+	}
+
+	.uplifters-site-builder-blocks-free-shipping-bar__track {
+		overflow: hidden;
+		border-radius: 999px;
+	}
+
+	.uplifters-site-builder-blocks-free-shipping-bar__fill {
+		height: 100%;
+		border-radius: inherit;
+	}
+
+	.uplifters-site-builder-blocks-free-shipping-bar__notice {
+		margin: 0;
+		padding: 12px;
+		color: #6b7280;
+		text-align: center;
+	}
+}

@@ -1,0 +1,163 @@
+/**
+ * The look of Blocks Frame Drag (blocks-frame-drag.js), in the editor canvas only: the
+ * frame round the block under the pointer (or the selected one) and the tab
+ * with the six-dot drag handle and the delete button standing on its top
+ * border — the site module layouts' own (column-layout/editor.scss): a
+ * magenta line and tab with white icons, the button under the pointer aqua
+ * with a dark icon.
+ *
+ * The overlay sits on the canvas's viewport (position: fixed, moved by
+ * blocks-frame-drag.js every frame), above the blocks; only the tab takes the
+ * pointer.
+ */
+
+$frame: ".uplifters-site-builder-blocks-blocks-frame-drag";
+
+#{$frame}-root {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 9990;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+
+#{$frame} {
+	--uplifters-site-builder-blocks-blocks-frame-drag-line: #d100d1;
+	--uplifters-site-builder-blocks-blocks-frame-drag-hover: #02d8e9;
+	// Top corners of the tab, and the flare at the foot of each side.
+	--uplifters-site-builder-blocks-blocks-frame-drag-radius: 12px;
+	--uplifters-site-builder-blocks-blocks-frame-drag-flare: 14px;
+
+	position: fixed;
+	top: 0;
+	left: 0;
+	box-sizing: border-box;
+	border: 2px solid var(--uplifters-site-builder-blocks-blocks-frame-drag-line);
+	pointer-events: none;
+}
+
+/*
+ * The tab: on the middle of the top border, outside it, its sides flaring into
+ * the line (::before / ::after, a concave quarter circle each), with a soft
+ * shadow clipped at the bottom so none falls on the line.
+ */
+#{$frame}__tab {
+	position: absolute;
+	bottom: 100%;
+	left: 50%;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 3px 8px 2px;
+	border-top-left-radius: var(--uplifters-site-builder-blocks-blocks-frame-drag-radius);
+	border-top-right-radius: var(--uplifters-site-builder-blocks-blocks-frame-drag-radius);
+	background: var(--uplifters-site-builder-blocks-blocks-frame-drag-line);
+	filter: drop-shadow(0 -1px 2px rgba(0, 0, 0, 0.35));
+	clip-path: inset(-12px -40px 0 -40px);
+	transform: translateX(-50%);
+	pointer-events: auto;
+}
+
+#{$frame}__tab::before,
+#{$frame}__tab::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	width: var(--uplifters-site-builder-blocks-blocks-frame-drag-flare);
+	height: var(--uplifters-site-builder-blocks-blocks-frame-drag-flare);
+	pointer-events: none;
+}
+
+#{$frame}__tab::before {
+	right: 100%;
+	background: radial-gradient(circle at 0 0, transparent calc(var(--uplifters-site-builder-blocks-blocks-frame-drag-flare) - 0.5px), var(--uplifters-site-builder-blocks-blocks-frame-drag-line) var(--uplifters-site-builder-blocks-blocks-frame-drag-flare));
+}
+
+#{$frame}__tab::after {
+	left: 100%;
+	background: radial-gradient(circle at 100% 0, transparent calc(var(--uplifters-site-builder-blocks-blocks-frame-drag-flare) - 0.5px), var(--uplifters-site-builder-blocks-blocks-frame-drag-line) var(--uplifters-site-builder-blocks-blocks-frame-drag-flare));
+}
+
+/*
+ * A block at the very top of the canvas would have its tab cut off: there the
+ * tab hangs inside, from the top border, upside down.
+ */
+#{$frame}[data-tab-inside] #{$frame}__tab {
+	top: 0;
+	bottom: auto;
+	border-radius: 0 0 var(--uplifters-site-builder-blocks-blocks-frame-drag-radius) var(--uplifters-site-builder-blocks-blocks-frame-drag-radius);
+	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+	clip-path: inset(0 -40px -12px -40px);
+}
+
+#{$frame}[data-tab-inside] #{$frame}__tab::before,
+#{$frame}[data-tab-inside] #{$frame}__tab::after {
+	top: 0;
+	bottom: auto;
+}
+
+#{$frame}[data-tab-inside] #{$frame}__tab::before {
+	background: radial-gradient(circle at 0 100%, transparent calc(var(--uplifters-site-builder-blocks-blocks-frame-drag-flare) - 0.5px), var(--uplifters-site-builder-blocks-blocks-frame-drag-line) var(--uplifters-site-builder-blocks-blocks-frame-drag-flare));
+}
+
+#{$frame}[data-tab-inside] #{$frame}__tab::after {
+	background: radial-gradient(circle at 100% 100%, transparent calc(var(--uplifters-site-builder-blocks-blocks-frame-drag-flare) - 0.5px), var(--uplifters-site-builder-blocks-blocks-frame-drag-line) var(--uplifters-site-builder-blocks-blocks-frame-drag-flare));
+}
+
+// 20px buttons with white icons on the magenta: the handle 26 × 20 with its
+// dots 1:1 (14 × 8), the cross at 16px.
+#{$frame}__tab .components-button {
+	width: 20px;
+	min-width: 20px;
+	height: 20px;
+	padding: 0;
+	border-radius: 4px;
+	color: #fff;
+}
+
+#{$frame}__tab .components-button svg {
+	width: 16px;
+	height: 16px;
+	fill: currentcolor;
+}
+
+#{$frame}__tab #{$frame}__drag.components-button {
+	width: 26px;
+	min-width: 26px;
+	cursor: grab;
+}
+
+#{$frame}__tab #{$frame}__drag.components-button svg {
+	width: 14px;
+	height: 8px;
+}
+
+// Under the pointer: aqua, with a dark icon (white is hard to see on it).
+#{$frame}__tab .components-button:hover:not(:disabled) {
+	background: var(--uplifters-site-builder-blocks-blocks-frame-drag-hover);
+	color: #1e1e1e;
+}
+
+// What follows the pointer while a block is being dragged.
+#{$frame}__drag-chip {
+	padding: 6px 12px;
+	border-radius: 4px;
+	background: #1e1e1e;
+	color: #fff;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 12px;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+/*
+ * Core's own hover outline (a thin line with a white halo) is left out for the
+ * plugin's blocks: the frame above is their hover line. Selected stays as it
+ * is. (The layouts switch it off for themselves too.)
+ */
+.is-outline-mode .block-editor-block-list__block[data-type^="uplifters-site-builder-blocks/"]:not(.remove-outline).is-hovered:not(.is-selected)::after {
+	outline: none;
+	box-shadow: none;
+}

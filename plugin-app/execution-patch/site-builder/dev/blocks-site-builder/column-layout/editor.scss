@@ -1,0 +1,862 @@
+/**
+ * Editor chrome for the Column Layout block, the same as the Group Layout's
+ * Rows and Columns. Every inner block is one column. The canvas carries no
+ * settings of its own — column count, order, widths, heights and styles are
+ * all in the sidebar — so what is here is the dashed border of the layout, the
+ * empty-column placeholders, the drag/delete tab above the top border, the
+ * hover frames of the layout and of the column under the pointer, every
+ * column's three-dot button and width badge, and the sidebar's column panels.
+ *
+ * The per-instance values — grid tracks, gap, padding, margin, background,
+ * every column's look and height — are inline or in a <style> from edit.js,
+ * because they are attribute-driven.
+ */
+
+$layout: ".column-layout--editor";
+
+/*
+ * The tab, the frame, the badges and a column's line: anywhere over the
+ * layout, but not over another site-module layout in one of the columns,
+ * which shows its own there.
+ */
+$tab-shown: '#{$layout}:hover:not(:has([class*="-layout--editor"]:hover))';
+
+#{$layout} {
+	// The layouts' magenta, every line, tab, button and badge; the aqua is for
+	// what is under the pointer only. (Swapped on 2026-11-24, as on the Group
+	// Layout: aqua was the line, magenta the pointer's.)
+	--column-layout-line: #d100d1;
+	--column-layout-block-line: #02d8e9;
+
+	position: relative;
+	display: grid;
+	align-items: stretch;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	min-height: 140px;
+	border: 1px dashed #c3c4c7;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+/* Each column is one grid cell: it must not spill past its track. */
+#{$layout} > * {
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 100%;
+	margin-top: 0;
+	margin-bottom: 0;
+	margin-block-start: 0;
+	margin-block-end: 0;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+#{$layout} > figure > img {
+	display: block;
+}
+
+/**
+ * Drag handle and delete button of the layout as a whole: a small tab standing
+ * on the middle of the top border, outside it, in the colour of the layout's
+ * hover frame. Hidden until the pointer is over the layout, so the canvas stays
+ * clean.
+ *
+ * Its bottom is the padding box's top, so it covers the outer part of the 3px
+ * hover frame and runs on into the rest: tab and frame are one line. Both
+ * sides curve: rounded at the top, and flaring out into the line at the bottom
+ * (::before / ::after, a concave quarter circle each).
+ *
+ * A soft shadow sets it off from whatever is above it: a drop-shadow, so it
+ * follows the curves, clipped at the bottom so none falls on the frame it
+ * stands on (clip-path comes after the filter).
+ *
+ * It shows at once but goes only after a moment, so the pointer can travel to
+ * it. `visibility` rather than `pointer-events` keeps it clickable for that
+ * moment, since only `visibility` can wait. Above the hover frames and the
+ * columns' buttons.
+ */
+#{$layout} > .column-layout__layout-controls {
+	// Top corners, and the flare at the foot of each side.
+	--column-layout-tab-radius: 12px;
+	--column-layout-tab-flare: 14px;
+
+	position: absolute;
+	bottom: 100%;
+	left: 50%;
+	z-index: 21;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	max-width: none;
+	margin: 0;
+	padding: 3px 8px 2px;
+	border-top-left-radius: var(--column-layout-tab-radius);
+	border-top-right-radius: var(--column-layout-tab-radius);
+	background: var(--column-layout-line, #d100d1);
+	opacity: 0;
+	visibility: hidden;
+	filter: drop-shadow(0 -1px 2px rgba(0, 0, 0, 0.35));
+	clip-path: inset(-12px -40px 0 -40px);
+	transform: translateX(-50%);
+	transition: opacity 0.1s linear 0.3s, visibility 0s linear 0.4s;
+}
+
+#{$layout} > .column-layout__layout-controls::before,
+#{$layout} > .column-layout__layout-controls::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	width: var(--column-layout-tab-flare);
+	height: var(--column-layout-tab-flare);
+	pointer-events: none;
+}
+
+#{$layout} > .column-layout__layout-controls::before {
+	right: 100%;
+	background: radial-gradient(circle at 0 0, transparent calc(var(--column-layout-tab-flare) - 0.5px), var(--column-layout-line, #d100d1) var(--column-layout-tab-flare));
+}
+
+#{$layout} > .column-layout__layout-controls::after {
+	left: 100%;
+	background: radial-gradient(circle at 100% 0, transparent calc(var(--column-layout-tab-flare) - 0.5px), var(--column-layout-line, #d100d1) var(--column-layout-tab-flare));
+}
+
+#{$tab-shown} > .column-layout__layout-controls {
+	opacity: 1;
+	visibility: visible;
+	transition-delay: 0s;
+}
+
+/*
+ * Active and faded, as on the Group Layout. The layout's tab and every
+ * column's three-dot button are its canvas controls. While the layout is
+ * selected (edit.js, .has-active-control) one of them is the active one — a
+ * column's while that column is being edited, else the tab — kept up without
+ * the pointer and clear, on its line, which is kept too; the others still show
+ * on hover as they do, but faded and a little blurred, until the pointer is on
+ * one of them. Each control's line and width badge go with it. Colour plays no
+ * part in it: tab, lines, buttons and badges are all the layouts' magenta, and
+ * only what is under the pointer — a button of the tab, a three-dot button —
+ * turns the layouts' aqua.
+ */
+#{$layout} > .column-layout__layout-controls.is-active {
+	opacity: 1;
+	visibility: visible;
+	transition-delay: 0s;
+}
+
+#{$layout}.has-active-control > .column-layout__layout-controls:not(.is-active):not(:hover) {
+	filter: opacity(0.45) blur(0.8px) drop-shadow(0 -1px 2px rgba(0, 0, 0, 0.35));
+}
+
+/*
+ * 20px buttons in a 64 × 25 tab. The handle is wider than it is tall
+ * (26 × 20) with its dots drawn 1:1 (14 × 8), the cross at 16px.
+ *
+ * The tab is a deep magenta, so the icons are white.
+ */
+.column-layout__layout-controls .components-button {
+	width: 20px;
+	min-width: 20px;
+	height: 20px;
+	padding: 0;
+	border-radius: 4px;
+	color: #fff;
+}
+
+.column-layout__layout-controls .components-button svg {
+	width: 16px;
+	height: 16px;
+}
+
+.column-layout__layout-controls .column-layout__drag.components-button {
+	width: 26px;
+	min-width: 26px;
+	cursor: grab;
+}
+
+.column-layout__layout-controls .column-layout__drag.components-button svg {
+	width: 14px;
+	height: 8px;
+}
+
+/* Both buttons — the six-dot handle and the cross — light up in the layouts'
+ * aqua under the pointer, with dark icons (white is hard to see on the aqua),
+ * on the active tab as well. */
+.column-layout__layout-controls .components-button:hover:not(:disabled) {
+	background: var(--column-layout-block-line, #02d8e9);
+	color: #1e1e1e;
+}
+
+/* What follows the pointer while the layout is being dragged. */
+.column-layout__drag-chip {
+	padding: 6px 12px;
+	border-radius: 4px;
+	background: #1e1e1e;
+	color: #fff;
+	font-size: 12px;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+/**
+ * Hovering marks two separate areas, each with a line of its own, both in the
+ * layouts' magenta:
+ *
+ * 1. The layout — its whole box, padding and gaps included — gets a 3px
+ *    frame, an overlay on its own edge so nothing shifts, together with its
+ *    tab, which stands on the frame's top line. It stays while the tab is
+ *    active.
+ * 2. The one column under the pointer gets a 2px line 3px inside its edge,
+ *    which leaves a gap to the layout's even with no padding or gap.
+ *
+ * A layout inside one of the columns frames itself while the pointer is in it,
+ * and this one then shows neither, as with the tab.
+ */
+#{$tab-shown}::before,
+#{$layout}:has(> .column-layout__layout-controls.is-active)::before {
+	content: "";
+	position: absolute;
+	top: -1px;
+	right: -1px;
+	bottom: -1px;
+	left: -1px;
+	z-index: 10;
+	box-sizing: border-box;
+	border: 3px solid var(--column-layout-line);
+	pointer-events: none;
+}
+
+/*
+ * Active and faded (see the tab, above). While a column is active the layout's
+ * frame still shows on hover, faded and a little blurred like the tab, and
+ * clear again with the pointer on the tab.
+ */
+#{$layout}.has-active-control:not(:has(> .column-layout__layout-controls:is(.is-active, :hover)))::before {
+	filter: opacity(0.45) blur(0.8px);
+}
+
+#{$tab-shown} {
+	outline: none !important;
+}
+
+/*
+ * The column's line is not the column's own outline: a block filling the column
+ * (an image) is drawn over its own outline. It is an element of the layout's
+ * (edit.js, .column-layout__column-frame) in the column's grid track, over the
+ * column, never in the way of the pointer; matched to its column by slot
+ * (data-column-layout-column there, data-slot here), as the three-dot buttons
+ * are (below).
+ */
+#{$layout} > .column-layout__column-frame {
+	position: absolute;
+	top: 3px;
+	right: 3px;
+	bottom: 3px;
+	left: 3px;
+	z-index: 14;
+	box-sizing: border-box;
+	max-width: none;
+	margin: 0;
+	border: 2px solid var(--column-layout-line, #d100d1);
+	visibility: hidden;
+	pointer-events: none;
+}
+
+@for $slot from 1 through 12 {
+	#{$tab-shown}:has(> [data-column-layout-column="#{$slot}"]:hover) > .column-layout__column-frame[data-slot="#{$slot}"],
+	#{$layout}:has(> .column-layout__column-menu[data-slot="#{$slot}"]:hover) > .column-layout__column-frame[data-slot="#{$slot}"] {
+		visibility: visible;
+	}
+}
+
+/*
+ * The picked column of an open column panel (Column Width, Column Height,
+ * Column Styles): the same line, dashed, whether hovered or not. The active
+ * column's line (edit.js, .is-active) stays without the pointer, clear.
+ *
+ * While another control of the layout is active (above) the other columns'
+ * lines still show on hover, faded and a little blurred, each clear again —
+ * its width badge too — with the pointer on its column's three-dot button.
+ */
+#{$layout} > .column-layout__column-frame.is-picked {
+	border-style: dashed;
+	visibility: visible;
+}
+
+#{$layout} > .column-layout__column-frame.is-active {
+	visibility: visible;
+}
+
+#{$layout}.has-active-control > .column-layout__column-frame:not(.is-active) {
+	filter: opacity(0.45) blur(0.8px);
+}
+
+@for $slot from 1 through 12 {
+	#{$layout}.has-active-control:has(> .column-layout__column-menu[data-slot="#{$slot}"]:hover) > .column-layout__column-frame[data-slot="#{$slot}"],
+	#{$layout}.has-active-control:has(> .column-layout__column-menu[data-slot="#{$slot}"]:hover) > .column-layout__width-badge[data-slot="#{$slot}"] > .column-layout__width-badge-label {
+		filter: none;
+	}
+}
+
+/*
+ * Core's own hover outline (a 1.5px ::after with a white halo, on the child's
+ * edge) is switched off for the layout and for its columns: the two frames
+ * above are the hover lines, and core's would sit on top of the column's.
+ * Selected stays as it is, and blocks deeper inside a column keep core's.
+ */
+.is-outline-mode .block-editor-block-list__block#{$layout}:not(.remove-outline).is-hovered:not(.is-selected)::after,
+.is-outline-mode #{$layout} > .block-editor-block-list__block:not(.remove-outline).is-hovered:not(.is-selected)::after {
+	outline: none;
+	box-shadow: none;
+}
+
+/**
+ * Every column's three-dot button: a small magenta tab in the top-right corner of
+ * the column's line (3px inside its edge, 2px wide), shown with that line. It
+ * opens the column in Styles → Column Styles (edit.js).
+ *
+ * Placed in the column's grid track (grid-column / grid-row inline from
+ * edit.js) and absolutely positioned like the badges, so it takes no cell of
+ * the grid; only the button itself takes the pointer. With the pointer on the
+ * button the column is no longer hovered, so the button keeps itself and the
+ * column's line (above) showing.
+ */
+#{$layout} > .column-layout__column-menu {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 16;
+	display: flex;
+	align-items: flex-start;
+	justify-content: flex-end;
+	max-width: none;
+	margin: 0;
+	padding: 3px;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.1s, visibility 0.1s;
+}
+
+@for $slot from 1 through 12 {
+	#{$tab-shown}:has(> [data-column-layout-column="#{$slot}"]:hover) > .column-layout__column-menu[data-slot="#{$slot}"] {
+		opacity: 1;
+		visibility: visible;
+	}
+}
+
+#{$layout} > .column-layout__column-menu:hover {
+	opacity: 1;
+	visibility: visible;
+}
+
+/*
+ * 21 × 23, the size its dots are drawn for (edit.js, columnMenuDots), so they
+ * are shown 1:1. Moved onto whole pixels by --column-layout-menu-shift and
+ * --column-layout-menu-nudge (edit.js, snapColumnMenus).
+ */
+.column-layout__column-menu .column-layout__column-menu-button.components-button {
+	justify-content: center;
+	box-sizing: border-box;
+	width: 21px;
+	min-width: 21px;
+	height: 23px;
+	margin-top: var(--column-layout-menu-nudge, 0);
+	margin-right: var(--column-layout-menu-shift, 0);
+	padding: 0;
+	border: 0;
+	border-radius: 0 0 0 5px;
+	background: var(--column-layout-line, #d100d1);
+	box-shadow: none;
+	color: #fff;
+	pointer-events: auto;
+	cursor: pointer;
+}
+
+/* Magenta with white dots; under the pointer it turns the layouts' aqua with
+ * dark dots (white is hard to see on the aqua), like the tab's buttons. */
+.column-layout__column-menu .column-layout__column-menu-button.components-button:hover:not(:disabled),
+.column-layout__column-menu .column-layout__column-menu-button.components-button:focus:not(:disabled) {
+	background: var(--column-layout-block-line, #02d8e9);
+	color: #1e1e1e;
+	box-shadow: none;
+}
+
+.column-layout__column-menu .column-layout__column-menu-button.components-button svg {
+	display: block;
+	flex: 0 0 auto;
+	width: 21px;
+	height: 23px;
+	fill: currentcolor;
+}
+
+/*
+ * Active and faded (see the tab, above). The active column's button stays up
+ * without the pointer, clear, in its own colour. While another control of the
+ * layout is active, the button still shows on hover, faded and a little
+ * blurred, until the pointer is on it.
+ */
+#{$layout} > .column-layout__column-menu.is-active {
+	opacity: 1;
+	visibility: visible;
+}
+
+#{$layout}.has-active-control > .column-layout__column-menu:not(.is-active) > .column-layout__column-menu-button.components-button:not(:hover) {
+	filter: opacity(0.45) blur(0.8px);
+}
+
+/**
+ * Every column's width, as a small pill in the column's top-left corner (the
+ * middle would cover an empty column's plus), just inside its line. All of
+ * them show together: while the pointer is over the layout, and while Column
+ * Width can be seen in the sidebar (.is-showing-widths, from edit.js), because
+ * its slider resizes a neighbour too.
+ *
+ * Each is placed in its column's grid track (grid-column inline from edit.js)
+ * and absolutely positioned, so the track is its containing block: it stays in
+ * the column's corner as a slider resizes it, and takes no cell of the grid.
+ * In the layouts' magenta with white figures; never in the way of the
+ * pointer.
+ */
+#{$layout} > .column-layout__width-badge,
+#{$layout} > .column-layout__style-badge {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 15;
+	display: flex;
+	align-items: flex-start;
+	justify-content: flex-start;
+	max-width: none;
+	margin: 0;
+	padding: 8px;
+	pointer-events: none;
+}
+
+#{$layout} > .column-layout__width-badge {
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.1s, visibility 0.1s;
+}
+
+#{$tab-shown} > .column-layout__width-badge,
+#{$layout}.is-showing-widths > .column-layout__width-badge {
+	opacity: 1;
+	visibility: visible;
+}
+
+.column-layout__width-badge-label,
+.column-layout__style-badge-label {
+	padding: 2px 8px;
+	border-radius: 10px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	line-height: 16px;
+	white-space: nowrap;
+}
+
+.column-layout__width-badge-label {
+	background: var(--column-layout-line, #d100d1);
+	color: #fff;
+}
+
+/*
+ * Active and faded (see the tab, above), as the column's three-dot button: the
+ * active column's badge (edit.js, .is-active) stays up without the pointer,
+ * clear. While another control of the layout is active, the other badges still
+ * show as they do, faded and a little blurred, each clear again with the
+ * pointer on its column's three-dot button (with the lines, above).
+ */
+#{$layout} > .column-layout__width-badge.is-active {
+	opacity: 1;
+	visibility: visible;
+}
+
+#{$layout}.has-active-control > .column-layout__width-badge:not(.is-active) > .column-layout__width-badge-label {
+	filter: opacity(0.45) blur(0.8px);
+}
+
+/*
+ * The picked column's name, in its top-right corner left of its three-dot
+ * button, while a column panel is open.
+ */
+#{$layout} > .column-layout__style-badge {
+	justify-content: flex-end;
+	padding-right: 32px;
+}
+
+.column-layout__style-badge-label {
+	background: #1e1e1e;
+	color: #fff;
+}
+
+/**
+ * A column with no block in it yet. Its plus opens the inserter, and whatever
+ * is chosen becomes the content of that column.
+ */
+#{$layout} > .column-layout__empty-column {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 96px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 6px;
+	background: #f9f9f9;
+}
+
+/* An empty column given a height (Column Height) takes just that. */
+#{$layout} > .column-layout__empty-column.has-custom-height {
+	min-height: 0;
+	overflow: hidden;
+}
+
+.column-layout__empty-column .column-layout__empty-column-add.components-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	min-width: 56px;
+	padding: 0;
+	border-radius: 8px;
+	color: #1e1e1e;
+}
+
+.column-layout__empty-column .column-layout__empty-column-add.components-button:hover {
+	color: var(--wp-admin-theme-color, #3858e9);
+}
+
+.column-layout__empty-column .column-layout__empty-column-add.components-button svg {
+	width: 44px;
+	height: 44px;
+}
+
+/* A block is being dragged over this empty column: it will land here. */
+#{$layout} > .column-layout__empty-column.is-drop-target {
+	border: 1px solid var(--wp-admin-theme-color, #3858e9);
+	background: color-mix(in srgb, var(--wp-admin-theme-color, #3858e9) 8%, #fff);
+}
+
+.column-layout__empty-column.is-drop-target .column-layout__empty-column-add.components-button {
+	color: var(--wp-admin-theme-color, #3858e9);
+}
+
+/**
+ * While a column panel is open, a click on an empty column picks it (edit.js,
+ * useCanvasColumnPicking; the layout carries data-column-layout-picking
+ * meanwhile): the pointer says so. The plus keeps its own, and a filled column
+ * is a block that a click selects, so it keeps the editor's pointer.
+ */
+#{$layout}[data-column-layout-picking] > .column-layout__empty-column[data-column-layout-column],
+#{$layout}[data-column-layout-picking] > .column-layout__empty-column[data-column-layout-column] *:not(.column-layout__empty-column-add, .column-layout__empty-column-add *) {
+	cursor: pointer;
+}
+
+/**
+ * Settings tab → Stacking and Order → Order, and Styles → Column Styles →
+ * Shadow: an accordion nested in another, drawn as a framed box inside it instead of as a
+ * full-bleed row like its parent.
+ */
+.components-panel__body.column-layout-subpanel {
+	margin: 12px 0 0;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+}
+
+.components-panel__body.column-layout-subpanel--flush {
+	margin: 0;
+}
+
+.components-panel__body.column-layout-subpanel.is-opened {
+	padding: 12px;
+}
+
+.components-panel__body.column-layout-subpanel > .components-panel__body-title {
+	margin: 0;
+}
+
+.components-panel__body.column-layout-subpanel.is-opened > .components-panel__body-title {
+	margin: -12px -12px 12px;
+}
+
+.components-panel__body.column-layout-subpanel .components-panel__body-toggle.components-button {
+	padding: 12px 40px 12px 12px;
+	font-size: 12px;
+}
+
+.components-panel__body.column-layout-subpanel .components-panel__body-toggle.components-button .components-panel__arrow {
+	right: 12px;
+}
+
+.column-layout-subpanel .uplifters-site-builder-blocks-responsive-order {
+	margin-bottom: 0;
+}
+
+.column-layout-panel__note {
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+}
+
+.column-layout-panel__note--after {
+	margin: 12px 0 0;
+}
+
+/*
+ * The column panels' picker: the layout's columns in the order the device
+ * shows them, each drawn with its own look and its number.
+ */
+.column-layout-panel__picker {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
+	gap: 6px;
+	margin: 12px 0 8px;
+}
+
+.column-layout-panel__picker .column-layout-panel__pick.components-button {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 48px;
+	min-width: 0;
+	padding: 6px;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	background: #f6f7f7;
+	box-shadow: none;
+}
+
+.column-layout-panel__picker .column-layout-panel__pick.components-button:hover {
+	border-color: var(--wp-admin-theme-color, #3858e9);
+}
+
+.column-layout-panel__picker .column-layout-panel__pick.components-button.is-active {
+	border-color: var(--wp-admin-theme-color, #3858e9);
+	background: #fff;
+	box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #3858e9);
+}
+
+// The column as it looks: its background, corners and shadow, in small.
+.column-layout-panel__pick-swatch {
+	position: absolute;
+	inset: 6px;
+	border-radius: 2px;
+	background: #fff;
+}
+
+// No background yet: a light check pattern, the usual sign for "none".
+.column-layout-panel__pick-swatch.is-empty {
+	background-color: #fff;
+	background-image:
+		linear-gradient(45deg, #e6e6e6 25%, transparent 25%, transparent 75%, #e6e6e6 75%),
+		linear-gradient(45deg, #e6e6e6 25%, transparent 25%, transparent 75%, #e6e6e6 75%);
+	background-position: 0 0, 4px 4px;
+	background-size: 8px 8px;
+}
+
+.column-layout-panel__pick-number {
+	position: relative;
+	min-width: 18px;
+	padding: 1px 5px;
+	border-radius: 9px;
+	background: rgba(30, 30, 30, 0.82);
+	color: #fff;
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	line-height: 16px;
+	text-align: center;
+}
+
+.column-layout-panel__pick.is-active .column-layout-panel__pick-number {
+	background: var(--wp-admin-theme-color, #3858e9);
+}
+
+/* The picked column's name, with the panel's own buttons beside it. */
+.column-layout-panel__picked {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 30px;
+	margin: 12px 0;
+	padding: 0 0 12px;
+	border-bottom: 1px solid #f0f0f0;
+}
+
+.column-layout-panel__picker + .column-layout-panel__picked {
+	margin-top: 0;
+}
+
+.column-layout-panel__picked-name {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: baseline;
+	gap: 6px;
+	min-width: 0;
+	overflow: hidden;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.column-layout-panel__picked-type {
+	overflow: hidden;
+	color: #757575;
+	font-size: 12px;
+	font-weight: 400;
+	text-overflow: ellipsis;
+}
+
+.column-layout-panel__picked .column-layout-panel__picked-action.components-button {
+	flex: 0 0 auto;
+	width: 30px;
+	height: 30px;
+	min-width: 30px;
+	padding: 0;
+}
+
+/*
+ * Column Width: the row as a bar, a segment per column, the picked one in the
+ * theme colour; then "Width (%)" with its Fit toggle and the slider. Column
+ * Height has the same head line, with Auto.
+ */
+.column-layout-panel__bar {
+	display: flex;
+	gap: 2px;
+	margin: 0 0 12px;
+	overflow: hidden;
+	border-radius: 4px;
+	background: #e0e0e0;
+}
+
+.column-layout-panel__bar-segment {
+	min-width: 0;
+	padding: 6px 4px;
+	overflow: hidden;
+	background: #949494;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-align: center;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.column-layout-panel__bar-segment.is-current {
+	background: var(--wp-admin-theme-color, #3858e9);
+}
+
+.column-layout-panel__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 4px;
+}
+
+.column-layout-panel__head-name {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.column-layout-panel__head .column-layout-panel__head-toggle,
+.column-layout-panel__head .column-layout-panel__head-toggle .components-base-control__field {
+	flex: 0 0 auto;
+	margin: 0;
+}
+
+/*
+ * An Auto column's Height slider shows the height the column has now, faded:
+ * nothing is set yet. Moving it gives the column that height and brings it to
+ * full colour.
+ */
+.column-layout-panel__height.is-auto .components-range-control__root {
+	opacity: 0.55;
+	transition: opacity 0.1s;
+}
+
+.column-layout-panel__height.is-auto:hover .components-range-control__root,
+.column-layout-panel__height.is-auto:focus-within .components-range-control__root {
+	opacity: 1;
+}
+
+.column-layout-panel__count {
+	margin-bottom: 0;
+}
+
+/*
+ * Column Styles: background, corners and shadow of the picked column, each in
+ * a group of its own.
+ */
+.column-layout-panel__style-group {
+	margin: 0 0 16px;
+	padding: 0 0 16px;
+	border-bottom: 1px solid #f0f0f0;
+}
+
+.column-layout-panel__style-group:last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+.column-layout-panel__style-label {
+	margin: 0 0 8px;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.column-layout-panel__style-group .column-layout-panel__clip {
+	margin-top: 12px;
+}
+
+// On tablet and mobile: where an inherited value comes from, or the way back.
+.column-layout-panel__inherit-note {
+	margin: 8px 0 0;
+	color: #757575;
+	font-size: 12px;
+	font-style: italic;
+}
+
+.column-layout-panel__inherit-reset.components-button {
+	height: auto;
+	margin: 8px 0 0;
+	padding: 0;
+	font-size: 12px;
+	gap: 2px;
+}
+
+.column-layout-panel__shadow {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.column-layout-panel__shadow .column-layout-panel__style-label {
+	margin: 4px 0 0;
+}
+
+// Under the range bars, "Same as …" / "Back to …" keep to the left, the gap
+// standing in for their own margin.
+.column-layout-panel__shadow > .column-layout-panel__inherit-note,
+.column-layout-panel__shadow > .column-layout-panel__inherit-reset.components-button {
+	align-self: flex-start;
+	margin-top: 0;
+}

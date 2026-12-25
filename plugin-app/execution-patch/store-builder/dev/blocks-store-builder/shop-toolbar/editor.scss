@@ -1,0 +1,48 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-shop-toolbar--editor {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	box-sizing: border-box;
+	border-style: solid;
+
+	.uplifters-site-builder-blocks-shop-toolbar__content {
+		display: flex;
+		flex: 1 1 auto;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		min-width: 0;
+
+		> * {
+			margin: 0 !important;
+		}
+
+		// The appender sits in the row with the other blocks.
+		> .block-list-appender {
+			position: static;
+		}
+	}
+
+	.uplifters-site-builder-blocks-shop-toolbar__views {
+		display: inline-flex;
+		gap: 4px;
+	}
+
+	.uplifters-site-builder-blocks-shop-toolbar__view {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 38px;
+		height: 38px;
+		border-radius: 8px;
+
+		svg {
+			width: 18px;
+			height: 18px;
+			fill: currentcolor;
+		}
+	}
+}

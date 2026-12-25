@@ -1,0 +1,97 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; edit.js sets the attribute-driven values inline. The
+// preview's success message shows what visitors read after sending.
+.uplifters-site-builder-blocks-contact-form--editor {
+	box-sizing: border-box;
+
+	.uplifters-site-builder-blocks-contact-form__form {
+		display: grid;
+	}
+
+	.uplifters-site-builder-blocks-contact-form__field {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		min-width: 0;
+
+		&.is-message {
+			grid-column: 1 / -1;
+		}
+	}
+
+	.uplifters-site-builder-blocks-contact-form__label {
+		font-weight: 600;
+		line-height: 1.3;
+
+		small {
+			font-weight: 400;
+			opacity: 0.7;
+		}
+
+		&.is-hidden {
+			display: none;
+		}
+	}
+
+	.uplifters-site-builder-blocks-contact-form__input {
+		display: flex;
+		align-items: center;
+		box-sizing: border-box;
+		width: 100%;
+		padding: 0 14px;
+		border-style: solid;
+		opacity: 0.85;
+		pointer-events: none;
+
+		&.is-textarea {
+			align-items: flex-start;
+			padding-top: 12px;
+		}
+	}
+
+	.uplifters-site-builder-blocks-contact-form__consent,
+	.uplifters-site-builder-blocks-contact-form__actions,
+	.uplifters-site-builder-blocks-contact-form__message {
+		grid-column: 1 / -1;
+	}
+
+	.uplifters-site-builder-blocks-contact-form__consent {
+		display: flex;
+		align-items: flex-start;
+		gap: 8px;
+		line-height: 1.45;
+
+		input {
+			flex: none;
+			width: 16px;
+			height: 16px;
+			margin: 2px 0 0;
+			pointer-events: none;
+		}
+	}
+
+	.uplifters-site-builder-blocks-contact-form__actions {
+		display: flex;
+	}
+
+	.uplifters-site-builder-blocks-contact-form__button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		padding: 0 26px;
+		cursor: default;
+	}
+
+	.uplifters-site-builder-blocks-contact-form__message {
+		margin: 0;
+		font-weight: 600;
+		opacity: 0.8;
+	}
+}
+
+.uplifters-site-builder-blocks-contact-form__where {
+	margin: 12px 0 4px;
+	color: #50575e;
+	font-size: 12px;
+}

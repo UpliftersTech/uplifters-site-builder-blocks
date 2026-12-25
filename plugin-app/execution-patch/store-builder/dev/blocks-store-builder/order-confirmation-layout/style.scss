@@ -1,0 +1,9 @@
+/**
+ * Order Confirmation Layout, on the site and in the editor: space under Store
+ * Messages only with a message showing. Its wrapper stays on the page when
+ * empty, so a gap in the Row Layout would always move the breadcrumbs down. The
+ * rest of its CSS comes from its settings (PageFrame).
+ */
+.uplifters-site-builder-blocks-order-confirmation-layout .uplifters-site-builder-blocks-store-messages:has(.uplifters-site-builder-blocks-store-messages__message) {
+	margin-bottom: 12px;
+}

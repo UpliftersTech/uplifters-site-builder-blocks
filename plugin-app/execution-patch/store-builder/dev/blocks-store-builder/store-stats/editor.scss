@@ -1,0 +1,58 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-store-stats--editor {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	&.alignfull {
+		padding-left: var(--wp--style--root--padding-left, 0px);
+		padding-right: var(--wp--style--root--padding-right, 0px);
+	}
+
+	.uplifters-site-builder-blocks-store-stats__list {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-store-stats__item {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		min-width: 0;
+		margin: 0;
+	}
+
+	.uplifters-site-builder-blocks-store-stats__number {
+		display: block;
+		line-height: 1.1;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.uplifters-site-builder-blocks-store-stats__label {
+		display: block;
+		line-height: 1.4;
+	}
+}
+
+// The Stats panel, in the sidebar.
+.uplifters-site-builder-blocks-store-stats__stat-control {
+	margin-bottom: 16px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.uplifters-site-builder-blocks-store-stats__stat-move {
+	display: flex;
+	gap: 4px;
+}
+
+.uplifters-site-builder-blocks-store-stats__panel-help {
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+}

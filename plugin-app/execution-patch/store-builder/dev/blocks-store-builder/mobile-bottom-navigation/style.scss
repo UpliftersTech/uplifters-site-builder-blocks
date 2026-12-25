@@ -1,0 +1,17 @@
+/**
+ * The block's own CSS is generated per instance in render.php and attached
+ * to this stylesheet's handle with wp_add_inline_style().
+ *
+ * One fixed rule lives here: The site module's Scroll To Top, when it sits in a
+ * bottom corner, moves up by the height of the fixed bottom bars
+ * (--uplifters-site-builder-blocks-bottom-offset, kept by the shared overlay
+ * store), so the bars never cover it. It uses the translate property rather
+ * than bottom, so it does not compete with Scroll To Top's own bottom value
+ * and combines with its hover transform. Top placements are left alone, and
+ * Scroll To Top's files are not changed. This stylesheet loads only on pages
+ * with a Mobile Bottom Navigation, the bar that sets the offset.
+ */
+.uplifters-site-builder-blocks-scroll-to-top-wrapper--bottom-left,
+.uplifters-site-builder-blocks-scroll-to-top-wrapper--bottom-right {
+	translate: 0 calc(-1 * var(--uplifters-site-builder-blocks-bottom-offset, 0px));
+}

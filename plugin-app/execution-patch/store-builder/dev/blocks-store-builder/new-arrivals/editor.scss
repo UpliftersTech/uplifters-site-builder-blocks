@@ -1,0 +1,264 @@
+// Editor canvas preview only. The site's CSS is generated in render.php,
+// keyed by the attributes; these rules give the preview the same structure,
+// and edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-new-arrivals--editor {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	// Same as render.php: full width keeps the theme's side padding.
+	&.alignfull {
+		padding-left: var(--wp--style--root--padding-left, 0px);
+		padding-right: var(--wp--style--root--padding-right, 0px);
+	}
+
+	.uplifters-site-builder-blocks-new-arrivals__note {
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.4;
+		opacity: 0.7;
+	}
+
+	.uplifters-site-builder-blocks-new-arrivals__list {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-new-arrivals__item {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border-width: 1px;
+		border-style: solid;
+		overflow: hidden;
+		// Spacing grows with the card, as in render.php.
+		container-type: inline-size;
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	// The card's shadow and hover effect, as in render.php.
+	&.is-shadow-soft .uplifters-site-builder-blocks-new-arrivals__item {
+		box-shadow: 0 4px 14px rgba(17, 24, 39, 0.08);
+	}
+
+	&.is-shadow-strong .uplifters-site-builder-blocks-new-arrivals__item {
+		box-shadow: 0 10px 30px rgba(17, 24, 39, 0.16);
+	}
+
+	&.is-hover-lift .uplifters-site-builder-blocks-new-arrivals__item:hover {
+		transform: translateY(-4px);
+	}
+
+	&.is-hover-lift:not(.is-card-minimal) .uplifters-site-builder-blocks-new-arrivals__item:hover {
+		box-shadow: 0 14px 34px rgba(17, 24, 39, 0.18);
+	}
+
+	&.is-hover-zoom .uplifters-site-builder-blocks-new-arrivals__image img {
+		transition: transform 0.35s ease;
+	}
+
+	&.is-hover-zoom .uplifters-site-builder-blocks-new-arrivals__item:hover .uplifters-site-builder-blocks-new-arrivals__image img {
+		transform: scale(1.06);
+	}
+
+
+	.uplifters-site-builder-blocks-new-arrivals__media {
+		position: relative;
+	}
+
+	.uplifters-site-builder-blocks-new-arrivals__image {
+		display: block;
+		overflow: hidden;
+		background: #f3f4f6;
+
+		img {
+			display: block;
+			width: 100%;
+			margin: 0;
+			object-fit: cover;
+		}
+	}
+
+	.uplifters-site-builder-blocks-new-arrivals__image-placeholder {
+		width: 100%;
+		height: 100%;
+		min-height: 120px;
+		background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 45%, #f5d0fe 100%);
+	}
+
+	.uplifters-site-builder-blocks-new-arrivals__badge {
+		z-index: 1;
+		display: inline-block;
+		padding: 4px 10px;
+		border-radius: 4px;
+		font-size: 12px;
+		font-weight: 600;
+		line-height: 1.4;
+		white-space: nowrap;
+	}
+
+	.uplifters-site-builder-blocks-new-arrivals__body {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		gap: 8px;
+		gap: clamp(8px, 1.6cqi, 14px);
+		padding: 16px;
+		padding: clamp(16px, 4cqi, 32px);
+	}
+
+	.uplifters-site-builder-blocks-new-arrivals__title {
+		margin: 0;
+		font-weight: 600;
+		line-height: 1.35;
+		word-break: break-word;
+	}
+
+	.uplifters-site-builder-blocks-new-arrivals__stars {
+		position: relative;
+		display: inline-block;
+		color: #d1d5db;
+		font-size: 14px;
+		letter-spacing: 2px;
+		line-height: 1;
+
+		&::before {
+			content: "\2605\2605\2605\2605\2605";
+		}
+
+		&::after {
+			content: "\2605\2605\2605\2605\2605";
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: var(--uplifters-site-builder-blocks-product-rating, 0%);
+			overflow: hidden;
+			color: var(--uplifters-site-builder-blocks-product-rating-color, #f59e0b);
+			white-space: nowrap;
+		}
+	}
+
+	.uplifters-site-builder-blocks-new-arrivals__price {
+		font-weight: 600;
+		line-height: 1.4;
+
+		del {
+			margin-right: 6px;
+			font-weight: 400;
+			opacity: 0.6;
+		}
+
+		ins {
+			text-decoration: none;
+		}
+	}
+
+	.uplifters-site-builder-blocks-new-arrivals__actions {
+		margin-top: auto;
+		padding-top: 4px;
+	}
+
+	.uplifters-site-builder-blocks-new-arrivals__button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 10px 18px;
+		padding: clamp(10px, 1.6cqi, 16px) clamp(18px, 3.2cqi, 32px);
+		font-weight: 600;
+		line-height: 1.2;
+	}
+}
+
+// Inspector: the category checkboxes, as in the Product Catalog.
+.uplifters-site-builder-blocks-new-arrivals__category-list {
+	max-height: 220px;
+	overflow-y: auto;
+	padding: 8px;
+	border: 1px solid #e5e7eb;
+	border-radius: 4px;
+
+	.components-base-control,
+	.components-checkbox-control {
+		margin-bottom: 6px;
+	}
+}
+
+.uplifters-site-builder-blocks-new-arrivals__category-empty {
+	margin: 0;
+	color: #6b7280;
+}
+
+// The window a block just added from the inserter asks in (choose-block.js).
+.uplifters-site-builder-blocks-new-arrivals-choose__cards {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+	// Room for a card's lift and focus outline inside the window's scroll area.
+	padding: 6px;
+
+	@media (max-width: 600px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.uplifters-site-builder-blocks-new-arrivals-choose__card {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	background: #fff;
+	color: #111827;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+	&:hover,
+	&:focus-visible {
+		border-color: var(--wp-admin-theme-color, #3858e9);
+		box-shadow: 0 10px 24px rgba(17, 24, 39, 0.12);
+		transform: translateY(-2px);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+		outline-offset: 2px;
+	}
+
+}
+
+.uplifters-site-builder-blocks-new-arrivals-choose__art {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+.uplifters-site-builder-blocks-new-arrivals-choose__text {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 14px 16px 16px;
+}
+
+.uplifters-site-builder-blocks-new-arrivals-choose__title {
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.uplifters-site-builder-blocks-new-arrivals-choose__description {
+	color: #6b7280;
+	font-size: 13px;
+	line-height: 1.45;
+}

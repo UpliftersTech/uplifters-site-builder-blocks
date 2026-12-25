@@ -1,0 +1,202 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-shop-filters--editor {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__open {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 1px solid;
+		font-weight: 600;
+
+		svg {
+			width: 16px;
+			height: 16px;
+			fill: currentcolor;
+		}
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__note {
+		margin: 8px 0 12px;
+		font-size: 12px;
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__form {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__heading {
+		margin: 0 0 10px;
+		line-height: 1.3;
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__options {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		li {
+			margin: 0;
+		}
+
+		&.is-chips {
+			flex-direction: row;
+			flex-wrap: wrap;
+
+			.uplifters-site-builder-blocks-shop-filters__option,
+			.uplifters-site-builder-blocks-shop-filters__link {
+				display: inline-flex;
+				padding: 6px 12px;
+				border: 1px solid;
+				border-radius: 999px;
+			}
+		}
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__option {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		line-height: 1.35;
+
+		input {
+			flex: none;
+			width: 18px;
+			height: 18px;
+			margin: 0;
+			pointer-events: none;
+		}
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__link {
+		line-height: 1.35;
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__select,
+	.uplifters-site-builder-blocks-shop-filters__number {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		min-height: 40px;
+		padding: 6px 10px;
+		border: 1px solid;
+		border-radius: 8px;
+		background: #fff;
+		color: #111827;
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__slider {
+		position: relative;
+		height: 24px;
+		margin: 4px 9px 12px;
+
+		&::before {
+			content: "";
+			position: absolute;
+			top: 50%;
+			left: -9px;
+			right: -9px;
+			height: 4px;
+			border-radius: 999px;
+			background: currentcolor;
+			opacity: 0.18;
+			transform: translateY(-50%);
+		}
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__thumb {
+		position: absolute;
+		top: 50%;
+		width: 18px;
+		height: 18px;
+		border: 2px solid #fff;
+		border-radius: 50%;
+		background: currentcolor;
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+		transform: translate(-50%, -50%);
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__prices {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: end;
+		gap: 8px;
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__price-label {
+		display: block;
+		margin: 0 0 4px;
+		font-size: 12px;
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__dash {
+		padding-bottom: 10px;
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__stars {
+		color: #f59e0b;
+		letter-spacing: 1px;
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__apply {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		padding: 0 20px;
+		font-weight: 700;
+	}
+
+	.uplifters-site-builder-blocks-shop-filters__clear {
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+}
+
+// The Filters panel, in the sidebar.
+.uplifters-site-builder-blocks-shop-filters__filter-control {
+	margin-bottom: 14px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.uplifters-site-builder-blocks-shop-filters__filter-name {
+	margin: 0 0 8px;
+	font-weight: 600;
+}
+
+.uplifters-site-builder-blocks-shop-filters__filter-move {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.uplifters-site-builder-blocks-shop-filters__filter-add {
+	margin-bottom: 14px;
+}
+
+.uplifters-site-builder-blocks-shop-filters__panel-help {
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+}

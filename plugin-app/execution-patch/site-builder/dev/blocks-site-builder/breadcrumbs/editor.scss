@@ -1,0 +1,13 @@
+/**
+ * Breadcrumbs: editor only. The canvas preview is styled inline in edit.js
+ * from the active device's values. The preview links go nowhere, so they
+ * should not look clickable.
+ */
+
+.uplifters-site-builder-blocks-breadcrumbs-editor .uplifters-site-builder-blocks-breadcrumbs__link {
+	cursor: default;
+}
+
+.uplifters-site-builder-blocks-breadcrumbs-editor .uplifters-site-builder-blocks-breadcrumbs__link:hover {
+	color: var(--uplifters-site-builder-blocks-breadcrumbs-hover) !important;
+}

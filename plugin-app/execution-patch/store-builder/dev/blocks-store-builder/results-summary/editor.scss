@@ -1,0 +1,18 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-results-summary--editor {
+	margin: 0;
+	line-height: 1.4;
+
+	.uplifters-site-builder-blocks-results-summary__badge {
+		display: inline-flex;
+		align-items: center;
+		padding: 4px 12px;
+	}
+}
+
+.uplifters-site-builder-blocks-results-summary__panel-help {
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+}

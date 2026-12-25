@@ -1,0 +1,207 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; these rules give the preview the same card structure
+// (ProductCard), and edit.js sets the attribute-driven values inline.
+.uplifters-site-builder-blocks-recently-viewed--editor {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	// Same as render.php: full width keeps the theme's side padding.
+	&.alignfull {
+		padding-left: var(--wp--style--root--padding-left, 0px);
+		padding-right: var(--wp--style--root--padding-right, 0px);
+	}
+
+
+	.uplifters-site-builder-blocks-recently-viewed__list {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-recently-viewed__item {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border-width: 1px;
+		border-style: solid;
+		overflow: hidden;
+	}
+
+	.uplifters-site-builder-blocks-recently-viewed__media {
+		position: relative;
+	}
+
+	.uplifters-site-builder-blocks-recently-viewed__image {
+		display: block;
+		overflow: hidden;
+		background: #f3f4f6;
+
+		img {
+			display: block;
+			width: 100%;
+			margin: 0;
+			object-fit: cover;
+		}
+	}
+
+	.uplifters-site-builder-blocks-recently-viewed__image-placeholder {
+		width: 100%;
+		height: 100%;
+		min-height: 120px;
+		background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 45%, #f5d0fe 100%);
+	}
+
+	.uplifters-site-builder-blocks-recently-viewed__badge {
+		z-index: 1;
+		display: inline-block;
+		padding: 4px 10px;
+		border-radius: 4px;
+		font-size: 12px;
+		font-weight: 600;
+		line-height: 1.4;
+		white-space: nowrap;
+	}
+
+	.uplifters-site-builder-blocks-recently-viewed__wishlist {
+		position: absolute;
+		top: 10px;
+		right: 10px;
+		z-index: 2;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		background: #fff;
+		box-shadow: 0 2px 8px rgba(17, 24, 39, 0.15);
+		color: #111827;
+
+		svg {
+			display: block;
+			width: 18px;
+			height: 18px;
+			fill: currentcolor;
+		}
+	}
+
+	.uplifters-site-builder-blocks-recently-viewed__body {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.uplifters-site-builder-blocks-recently-viewed__title {
+		margin: 0;
+		line-height: 1.35;
+		word-break: break-word;
+	}
+
+	.uplifters-site-builder-blocks-recently-viewed__stars {
+		position: relative;
+		display: inline-block;
+		color: #d1d5db;
+		font-size: 14px;
+		letter-spacing: 2px;
+		line-height: 1;
+
+		&::before {
+			content: "\2605\2605\2605\2605\2605";
+		}
+
+		&::after {
+			content: "\2605\2605\2605\2605\2605";
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: var(--uplifters-site-builder-blocks-product-rating, 0%);
+			overflow: hidden;
+			color: var(--uplifters-site-builder-blocks-product-rating-color, #f59e0b);
+			white-space: nowrap;
+		}
+	}
+
+	.uplifters-site-builder-blocks-recently-viewed__price {
+		font-weight: 600;
+		line-height: 1.4;
+
+		del {
+			margin-right: 6px;
+			font-weight: 400;
+			opacity: 0.6;
+		}
+
+		ins {
+			text-decoration: none;
+		}
+	}
+
+	.uplifters-site-builder-blocks-recently-viewed__actions {
+		margin-top: auto;
+		padding-top: 4px;
+	}
+
+	.uplifters-site-builder-blocks-recently-viewed__button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 10px 18px;
+		font-weight: 600;
+		line-height: 1.2;
+	}
+
+	.uplifters-site-builder-blocks-recently-viewed__heading {
+		margin: 0 0 20px;
+		line-height: 1.25;
+	}
+
+	// Compact list: a small image beside the name, the rating and the price.
+	&.is-list {
+		.uplifters-site-builder-blocks-recently-viewed__item {
+			flex-direction: row;
+			align-items: center;
+		}
+
+		.uplifters-site-builder-blocks-recently-viewed__media {
+			flex: none;
+			width: 88px;
+		}
+
+		.uplifters-site-builder-blocks-recently-viewed__image {
+			aspect-ratio: 1 / 1 !important;
+		}
+
+		.uplifters-site-builder-blocks-recently-viewed__badge,
+		.uplifters-site-builder-blocks-recently-viewed__wishlist,
+		.uplifters-site-builder-blocks-recently-viewed__actions {
+			display: none;
+		}
+
+		.uplifters-site-builder-blocks-recently-viewed__body {
+			gap: 4px;
+			padding: 10px 14px !important;
+		}
+	}
+
+	.uplifters-site-builder-blocks-recently-viewed__help {
+		margin: 16px 0 0;
+		color: #6b7280;
+		font-size: 13px;
+		text-align: center;
+	}
+}
+
+// The panel's help line, in the sidebar.
+.uplifters-site-builder-blocks-recently-viewed__panel-help {
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+}

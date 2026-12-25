@@ -1,0 +1,99 @@
+// Editor canvas preview only. The site's CSS is generated in render.php from
+// the attributes; edit.js sets the attribute-driven values inline. In the
+// editor the bar shows in the flow at phone width, not fixed.
+.uplifters-site-builder-blocks-mobile-bottom-navigation--editor {
+	* {
+		box-sizing: border-box;
+	}
+
+	.uplifters-site-builder-blocks-mobile-bottom-navigation__note {
+		margin: 0 0 8px;
+		color: #757575;
+		font-size: 12px;
+	}
+
+	.uplifters-site-builder-blocks-mobile-bottom-navigation__bar {
+		max-width: 420px;
+		border-top: 1px solid;
+		border-radius: 0 0 12px 12px;
+	}
+
+	.uplifters-site-builder-blocks-mobile-bottom-navigation__list {
+		display: flex;
+		align-items: stretch;
+		justify-content: space-around;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.uplifters-site-builder-blocks-mobile-bottom-navigation__item {
+		flex: 1 1 0;
+		min-width: 0;
+		margin: 0;
+	}
+
+	.uplifters-site-builder-blocks-mobile-bottom-navigation__link {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 3px;
+		height: 100%;
+		padding: 6px 2px;
+		line-height: 1.1;
+	}
+
+	.uplifters-site-builder-blocks-mobile-bottom-navigation__icon {
+		position: relative;
+		display: inline-flex;
+
+		svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+			fill: currentcolor;
+		}
+	}
+
+	.uplifters-site-builder-blocks-mobile-bottom-navigation__label {
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.uplifters-site-builder-blocks-mobile-bottom-navigation__badge {
+		position: absolute;
+		top: -6px;
+		right: -10px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 17px;
+		height: 17px;
+		padding: 0 4px;
+		border-radius: 999px;
+		font-size: 10px;
+		font-weight: 700;
+		line-height: 1;
+	}
+}
+
+.uplifters-site-builder-blocks-mobile-bottom-navigation__item-control {
+	margin-bottom: 14px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.uplifters-site-builder-blocks-mobile-bottom-navigation__item-move {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.uplifters-site-builder-blocks-mobile-bottom-navigation__panel-help {
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+}

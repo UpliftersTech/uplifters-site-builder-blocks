@@ -1,0 +1,238 @@
+/**
+ * Data Table (a table of rows and columns): editor only.
+ *
+ * The site's CSS is generated per instance in render.php. In the canvas,
+ * edit.js sets the active device's values as custom properties on the
+ * block and these rules give the preview the same structure, including the
+ * stacked layout when the active device uses it. The header row stays
+ * visible there, so it can still be edited.
+ */
+
+$prefix: ".uplifters-site-builder-blocks-data-table";
+
+#{$prefix}-editor {
+	box-sizing: border-box;
+	margin-left: 0;
+	margin-right: 0;
+	color: var(--uplifters-site-builder-blocks-table-text);
+	font-size: var(--uplifters-site-builder-blocks-table-font-size);
+	line-height: 1.5;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	#{$prefix}__scroll {
+		width: 100%;
+		overflow-x: auto;
+		border: var(--uplifters-site-builder-blocks-table-border-width) solid var(--uplifters-site-builder-blocks-table-border);
+		border-radius: var(--uplifters-site-builder-blocks-table-radius);
+	}
+
+	&.is-borders-none #{$prefix}__scroll {
+		border: 0;
+	}
+
+	#{$prefix}__table {
+		width: 100%;
+		min-width: var(--uplifters-site-builder-blocks-table-min-width);
+		margin: 0;
+		border: 0;
+		border-collapse: separate;
+		border-spacing: 0;
+	}
+
+	#{$prefix}__table th,
+	#{$prefix}__table td {
+		margin: 0;
+		padding: var(--uplifters-site-builder-blocks-table-pad);
+		border: 0;
+		border-color: var(--uplifters-site-builder-blocks-table-border);
+		border-bottom-width: var(--uplifters-site-builder-blocks-table-border-width);
+		border-right-width: var(--uplifters-site-builder-blocks-table-border-width);
+		vertical-align: top;
+		text-align: left;
+		overflow-wrap: anywhere;
+		min-width: 3em;
+	}
+
+	&.is-borders-rows,
+	&.is-borders-all {
+
+		#{$prefix}__table th,
+		#{$prefix}__table td {
+			border-bottom-style: solid;
+		}
+
+		#{$prefix}__table > :last-child > tr:last-child > * {
+			border-bottom-style: none;
+		}
+	}
+
+	&.is-borders-all #{$prefix}__table tr > :not(:last-child) {
+		border-right-style: solid;
+	}
+
+	#{$prefix}__table thead th {
+		background-color: var(--uplifters-site-builder-blocks-table-head-bg);
+		color: var(--uplifters-site-builder-blocks-table-head-text);
+		font-size: var(--uplifters-site-builder-blocks-table-head-size);
+		font-weight: var(--uplifters-site-builder-blocks-table-head-weight);
+		vertical-align: bottom;
+	}
+
+	&.is-sortable #{$prefix}__table thead th::after {
+		content: " ↕";
+		opacity: 0.5;
+		font-size: 0.85em;
+	}
+
+	#{$prefix}__table tbody th {
+		font-weight: 600;
+	}
+
+	#{$prefix}__table tbody tr {
+		background-color: var(--uplifters-site-builder-blocks-table-row-bg);
+	}
+
+	&.is-striped #{$prefix}__table tbody tr:nth-child(even) {
+		background-color: var(--uplifters-site-builder-blocks-table-stripe-bg);
+	}
+
+	&.is-hover #{$prefix}__table tbody tr:hover {
+		background-color: var(--uplifters-site-builder-blocks-table-hover-bg);
+	}
+
+	#{$prefix}__table tfoot tr {
+		background-color: var(--uplifters-site-builder-blocks-table-foot-bg);
+		font-weight: 600;
+	}
+
+	#{$prefix}__table .is-selected-cell {
+		outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+		outline-offset: -2px;
+	}
+
+	#{$prefix}__caption {
+		padding: 8px 0;
+		color: var(--uplifters-site-builder-blocks-table-caption);
+		font-size: 0.9em;
+		text-align: left;
+		caption-side: bottom;
+	}
+
+	&.is-caption-top #{$prefix}__caption {
+		caption-side: top;
+	}
+
+	#{$prefix}__search {
+		margin: 0 0 12px;
+	}
+
+	#{$prefix}__search-input {
+		width: 100%;
+		max-width: 320px;
+		padding: 8px 12px;
+		border: 1px solid currentcolor;
+		border-radius: 6px;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+	}
+
+	#{$prefix}__editor-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-top: 12px;
+	}
+
+	// Stacked cards, when the active device uses them.
+	&.is-stacked {
+
+		#{$prefix}__scroll {
+			overflow: visible;
+			border: 0;
+			border-radius: 0;
+		}
+
+		#{$prefix}__table {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+			min-width: 0;
+		}
+
+		#{$prefix}__table thead,
+		#{$prefix}__table tbody,
+		#{$prefix}__table tfoot {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+
+		#{$prefix}__caption {
+			display: block;
+			padding: 0;
+			order: 9;
+		}
+
+		&.is-caption-top #{$prefix}__caption {
+			order: -1;
+		}
+
+		#{$prefix}__table tr {
+			display: block;
+			border: var(--uplifters-site-builder-blocks-table-border-width) solid var(--uplifters-site-builder-blocks-table-border);
+			border-radius: var(--uplifters-site-builder-blocks-table-radius);
+			overflow: hidden;
+		}
+
+		&.is-borders-none #{$prefix}__table tr {
+			border: 0;
+		}
+
+		#{$prefix}__table tr > * {
+			display: block;
+			border-right-style: none;
+			text-align: left;
+		}
+
+		#{$prefix}__table tbody > tr > *,
+		#{$prefix}__table tfoot > tr > * {
+			display: grid;
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			gap: 12px;
+		}
+
+		#{$prefix}__table tr > :last-child {
+			border-bottom-style: none;
+		}
+
+		#{$prefix}__table tbody > tr > *::before,
+		#{$prefix}__table tfoot > tr > *::before {
+			content: attr(data-label);
+			font-weight: 600;
+		}
+
+		#{$prefix}__table tbody > tr > [data-label=""],
+		#{$prefix}__table tfoot > tr > [data-label=""] {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		#{$prefix}__table tbody > tr > [data-label=""]::before,
+		#{$prefix}__table tfoot > tr > [data-label=""]::before {
+			display: none;
+		}
+
+		&.has-row-headers #{$prefix}__table tbody > tr > th {
+			grid-template-columns: minmax(0, 1fr);
+			background-color: var(--uplifters-site-builder-blocks-table-head-bg);
+			color: var(--uplifters-site-builder-blocks-table-head-text);
+		}
+
+		&.has-row-headers #{$prefix}__table tbody > tr > th::before {
+			display: none;
+		}
+	}
+}

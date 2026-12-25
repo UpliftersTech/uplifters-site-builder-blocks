@@ -1,0 +1,271 @@
+/**
+ * Editor chrome for the Group Layout block: Rows one under the other, each with
+ * its columns built in (row/editor.scss). The canvas carries no controls of its
+ * own besides its drag/delete tab — the order is in the Settings tab, the row
+ * count in every Row's — so what is left here is the dashed border of the
+ * layout, its hover frame and that tab.
+ *
+ * The per-instance values — gap, padding, margin, border radius, background —
+ * stay inline in edit.js because they are attribute-driven, and the order of
+ * the blocks is set on each of them by useChildOrder.
+ */
+
+$layout: ".uplifters-site-builder-blocks-group-layout--editor";
+
+/*
+ * The tab and the frame: anywhere over the layout, its Rows included (the Row
+ * under the pointer shows its own tab and frame as well, row/editor.scss), but
+ * not over another layout in one of the columns, which shows its own there.
+ */
+$tab-shown: '#{$layout}:hover:not(:has([class*="-layout--editor"]:hover))';
+
+#{$layout} {
+	// The layouts' magenta, every frame, tab and badge. The aqua is for what is
+	// under the pointer only. (Swapped on 2026-11-24: aqua was the line, magenta
+	// the pointer's. The block icons — the Group Layout's, its Row's and
+	// Column's (row/index.js, column/index.js) — are the same magenta.)
+	--group-layout-line: #d100d1;
+	--group-layout-block-line: #02d8e9;
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	border: 1px dashed #c3c4c7;
+}
+
+/**
+ * Every inner block is one row of the layout, laid out with the Gap only. The
+ * editor otherwise stacks extra space on top of it: the block margins the
+ * editor gives each one and the block's own leading/trailing margins.
+ */
+#{$layout} > :not(.group-layout__layout-controls) {
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 100%;
+	margin-top: 0;
+	margin-bottom: 0;
+	margin-block-start: 0;
+	margin-block-end: 0;
+}
+
+/**
+ * Drag handle and delete button of the layout as a whole: a small tab standing
+ * on the middle of the top border, outside it, in the colour of the layout's
+ * hover frame. Hidden until the pointer is over the layout, so the canvas stays
+ * clean.
+ *
+ * Its bottom is the padding box's top, so it covers the outer part of the 3px
+ * hover frame and runs on into the rest: tab and frame are one line.
+ * Both sides curve: rounded at the top, and flaring out into the line at the
+ * bottom (::before / ::after, a concave quarter circle each), so the sides run
+ * into the border instead of meeting it at a corner. Ending on the padding
+ * box's top keeps it clear of the first Row's own tab even with no padding
+ * (row/edit.js, markBadgesUnderTab).
+ *
+ * A soft shadow sets it off from whatever is above it: a drop-shadow, so it
+ * follows the curves, clipped at the bottom so none falls on the frame it
+ * stands on (clip-path comes after the filter).
+ *
+ * It shows at once but goes only after a moment, so the pointer can travel to
+ * it. `visibility` rather than `pointer-events` keeps it clickable for that
+ * moment, since only `visibility` can wait. Above the hover frames (10) and
+ * anything a Row draws.
+ */
+#{$layout} > .group-layout__layout-controls {
+	// Top corners, and the flare at the foot of each side.
+	--group-layout-tab-radius: 12px;
+	--group-layout-tab-flare: 14px;
+
+	position: absolute;
+	bottom: 100%;
+	left: 50%;
+	z-index: 21;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 3px 8px 2px;
+	border-top-left-radius: var(--group-layout-tab-radius);
+	border-top-right-radius: var(--group-layout-tab-radius);
+	background: var(--group-layout-line, #d100d1);
+	opacity: 0;
+	visibility: hidden;
+	filter: drop-shadow(0 -1px 2px rgba(0, 0, 0, 0.35));
+	clip-path: inset(-12px -40px 0 -40px);
+	transform: translateX(-50%);
+	transition: opacity 0.1s linear 0.3s, visibility 0s linear 0.4s;
+}
+
+#{$layout} > .group-layout__layout-controls::before,
+#{$layout} > .group-layout__layout-controls::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	width: var(--group-layout-tab-flare);
+	height: var(--group-layout-tab-flare);
+	pointer-events: none;
+}
+
+#{$layout} > .group-layout__layout-controls::before {
+	right: 100%;
+	background: radial-gradient(circle at 0 0, transparent calc(var(--group-layout-tab-flare) - 0.5px), var(--group-layout-line, #d100d1) var(--group-layout-tab-flare));
+}
+
+#{$layout} > .group-layout__layout-controls::after {
+	left: 100%;
+	background: radial-gradient(circle at 100% 0, transparent calc(var(--group-layout-tab-flare) - 0.5px), var(--group-layout-line, #d100d1) var(--group-layout-tab-flare));
+}
+
+#{$tab-shown} > .group-layout__layout-controls {
+	opacity: 1;
+	visibility: visible;
+	transition-delay: 0s;
+}
+
+/*
+ * Active and faded. The layout's tab, every Row's notch and every Column's
+ * three-dot button (row/editor.scss) are its canvas controls; a click on one
+ * selects its block. The selected block's control is the active one: it stays
+ * up without the pointer, clear, on its frame, which stays too (below). While
+ * one of them is active (edit.js, .has-active-control) the others still show
+ * on hover as they do, but faded and a little blurred, until the pointer is on
+ * one of them. Each area's frame goes with its control, and a column's width
+ * badge with its three-dot button. Only this layout's: a layout in one of the
+ * columns has its own.
+ *
+ * Colour plays no part in it: tabs, frames and badges are all the layouts'
+ * magenta, and only what is under the pointer — a button of the tab, a notch,
+ * a three-dot button — turns the layouts' aqua.
+ */
+#{$layout} > .group-layout__layout-controls.is-active {
+	opacity: 1;
+	visibility: visible;
+	transition-delay: 0s;
+}
+
+#{$layout}.has-active-control > .group-layout__layout-controls:not(.is-active):not(:hover) {
+	filter: opacity(0.45) blur(0.8px) drop-shadow(0 -1px 2px rgba(0, 0, 0, 0.35));
+}
+
+/*
+ * 20px buttons in a 64 × 25 tab (the Rows' are 54 × 24). The handle is
+ * wider than it is tall (26 × 20) with its dots drawn 1:1 (14 × 8), the cross
+ * at 16px.
+ *
+ * The tab is a deep magenta, so the icons are white.
+ */
+.group-layout__layout-controls .components-button {
+	width: 20px;
+	min-width: 20px;
+	height: 20px;
+	padding: 0;
+	border-radius: 4px;
+	color: #fff;
+}
+
+.group-layout__layout-controls .components-button svg {
+	width: 16px;
+	height: 16px;
+}
+
+.group-layout__layout-controls .group-layout__drag.components-button {
+	width: 26px;
+	min-width: 26px;
+	cursor: grab;
+}
+
+.group-layout__layout-controls .group-layout__drag.components-button svg {
+	width: 14px;
+	height: 8px;
+}
+
+/* Both buttons — the six-dot handle and the cross — light up in the layouts'
+ * aqua under the pointer, with dark icons (white is hard to see on the aqua),
+ * on the active tab as well. */
+.group-layout__layout-controls .components-button:hover:not(:disabled) {
+	background: var(--group-layout-block-line, #02d8e9);
+	color: #1e1e1e;
+}
+
+/* What follows the pointer while the layout is being dragged. */
+.group-layout__drag-chip {
+	padding: 6px 12px;
+	border-radius: 4px;
+	background: #1e1e1e;
+	color: #fff;
+	font-size: 12px;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+/**
+ * Hovering anywhere in the layout — its padding, its Rows, their columns and
+ * the blocks in them, the tab — gives it a 3px magenta frame, an overlay on its
+ * own edge so nothing shifts, together with its tab (the same condition), which
+ * stands on the frame's top line. Its Rows draw their own frames inside it, and
+ * a line for the column under the pointer, in the same magenta.
+ *
+ * A layout sitting in one of the columns frames itself while the pointer is in
+ * it, and this one then does not, as with the tab. The frame also stays while
+ * the tab is active (the layout selected), under it.
+ */
+#{$tab-shown}::before,
+#{$layout}:has(> .group-layout__layout-controls.is-active)::before {
+	content: "";
+	position: absolute;
+	top: -1px;
+	right: -1px;
+	bottom: -1px;
+	left: -1px;
+	z-index: 10;
+	box-sizing: border-box;
+	border: 3px solid var(--group-layout-line);
+	pointer-events: none;
+}
+
+/*
+ * Active and faded (see the tab, above). While another control of the layout
+ * is active the frame still shows on hover, faded and a little blurred like
+ * the tab, and clear again with the pointer on the tab.
+ */
+#{$layout}.has-active-control:not(:has(> .group-layout__layout-controls:is(.is-active, :hover)))::before {
+	filter: opacity(0.45) blur(0.8px);
+}
+
+#{$tab-shown} {
+	outline: none !important;
+}
+
+/*
+ * Core's own hover outline (a 1.5px ::after with a white halo) is switched off
+ * for the layout: the frame above is its hover line. Selected stays as it is.
+ */
+.is-outline-mode .block-editor-block-list__block#{$layout}:not(.remove-outline).is-hovered:not(.is-selected)::after {
+	outline: none;
+	box-shadow: none;
+}
+
+/*
+ * While the selection is inside a Group Layout (edit.js,
+ * SELECTION_INSIDE_CLASS) the inserter shows only what can go there: core's
+ * second part, the blocks
+ * that could only go further up — just Page Break — is left out, so selecting
+ * a Row adds no "Design" category to the inserter.
+ */
+body.uplifters-site-builder-blocks-group-layout-has-selection-inside .block-editor-inserter__all-blocks {
+	display: none;
+}
+
+/*
+ * Settings tab → Order, while the layout holds fewer than two Rows, and the
+ * note under it on where Row Count and Column Count are.
+ */
+.group-layout-panel__help {
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+}
+
+.group-layout-panel__help--after {
+	margin: 12px 0 0;
+}

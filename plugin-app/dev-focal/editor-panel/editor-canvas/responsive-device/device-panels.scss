@@ -1,0 +1,26 @@
+/**
+ * In the settings panels of the template frames (layout-frame.js and
+ * page-frame.js): the device a panel's settings are for, and the line that
+ * says where the rest is set.
+ */
+
+.uplifters-site-builder-blocks-responsive-device-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 24px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #f0f6fc;
+	color: #1e1e1e;
+	font-size: 12px;
+	font-weight: 600;
+	margin: 0 0 12px;
+}
+
+.uplifters-site-builder-blocks-layout-frame-note {
+	margin: 0;
+	padding: 0 16px 16px;
+	color: #757575;
+	font-size: 12px;
+}
